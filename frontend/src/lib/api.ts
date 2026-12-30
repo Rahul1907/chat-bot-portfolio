@@ -1,7 +1,7 @@
 /**
  * Typed API service layer for the FastAPI backend.
  *
- * Uses `NEXT_PUBLIC_API_BASE_URL` from `.env.local`. All resume consolidation
+ * Uses `BACKEND_API_BASE_URL` from `.env.local`. All resume consolidation
  * and AI reasoning stay exclusively on the backend.
  */
 
@@ -25,7 +25,7 @@ const DEV_API_BASE_URL = "http://localhost:8000";
 const REQUEST_TIMEOUT_MS = 60_000;
 
 export function getApiBaseUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
+  const configured = process.env.BACKEND_API_BASE_URL?.trim();
   if (configured && configured.length > 0) {
     return configured.replace(/\/+$/, "");
   }
@@ -39,7 +39,7 @@ function buildApiUrl(path: string): string {
   const base = getApiBaseUrl();
   if (!base) {
     throw new ApiError(
-      "NEXT_PUBLIC_API_BASE_URL is not configured in this environment. Set it in Vercel Environment Variables and redeploy."
+      "BACKEND_API_BASE_URL is not configured in this environment. Set it in Vercel Environment Variables and redeploy."
     );
   }
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -74,7 +74,7 @@ async function fetchWithTimeout(
       throw new ApiError("Request timed out while waiting for the backend API.");
     }
     throw new ApiError(
-      "Could not reach the backend API. Check NEXT_PUBLIC_API_BASE_URL and ensure the server is running."
+      "Could not reach the backend API. Check BACKEND_API_BASE_URL and ensure the server is running."
     );
   } finally {
     clearTimeout(timer);
