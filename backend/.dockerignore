@@ -1,0 +1,26 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Tests & docs (not needed inside production image)
+tests/
+README.md
+
+# Local temporary build artifacts & source PDFs
+# Note: keep knowledge_base/consolidated_resume.* and build_report.json included!
+knowledge_base/.tmp_*
+knowledge_base/last_failed_build_report.json
+resumes/
+
+# Git & editor files
+.git/
+.gitignore
+.vscode/
