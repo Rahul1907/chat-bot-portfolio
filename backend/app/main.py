@@ -15,7 +15,7 @@ from typing import Any
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import Response, StreamingResponse
 
 from app.chat_service import PortfolioChatService
 from app.config import Settings, get_settings
@@ -227,6 +227,28 @@ def create_app(
             headers={
                 "Content-Disposition": f'attachment; filename="{filename}"',
                 "Cache-Control": "no-store",
+            },
+        )
+
+    @app.post("/api/v1/chat/stream")
+    def v1_chat_stream(
+        payload: V1ChatRequest,
+        chat_svc: PortfolioChatService = Depends(get_chat_service),
+    ) -> StreamingResponse:
+        """Stream live chat tokens via Server-Sent Events (SSE)."""
+        # Verify profile exists BEFORE opening the SSE stream so 503 returns cleanly.
+        try:
+            chat_svc.get_profile_loader().load()
+        except KnowledgeBaseNotReadyError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+        return StreamingResponse(
+            chat_svc.stream_v1_sse(payload),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
             },
         )
 

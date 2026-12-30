@@ -105,6 +105,7 @@ export interface ChatMessageItem extends ConversationTurn {
   evidence?: string[];
   sources?: SourceReference[];
   resumeRoleRequest?: string | null;
+  isStreaming?: boolean;
   error?: boolean;
 }
 

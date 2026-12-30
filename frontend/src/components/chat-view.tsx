@@ -394,7 +394,15 @@ export function ChatView() {
                       <span>request failed</span>
                     </div>
                   )}
-                  <p className="whitespace-pre-wrap break-words">{msg.content}</p>
+                  <p className="whitespace-pre-wrap break-words">
+                    {msg.content}
+                    {msg.isStreaming && (
+                      <span
+                        className="terminal-cursor ml-0.5"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </p>
                 </div>
 
                 {/* Inline role-specific PDF download action when visitor asks for a role resume */}
@@ -520,23 +528,18 @@ export function ChatView() {
             </div>
           ))}
 
-          {isSending && (
-            <div className="flex items-center gap-3.5">
-              <div
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border border-[#21262d] bg-[#0d1117] font-display text-xs font-extrabold text-[#e6edf3]"
-                aria-hidden="true"
-              >
-                r<span className="text-[#58a6ff]">.</span>
-              </div>
-              <div className="flex items-center gap-2 font-mono text-xs text-[#8b949e]">
+          {isSending &&
+            messages.length > 0 &&
+            messages[messages.length - 1]?.role === "assistant" &&
+            !messages[messages.length - 1]?.content && (
+              <div className="flex items-center gap-2 pl-10 font-mono text-xs text-[#8b949e]">
                 <Loader2
                   className="h-3.5 w-3.5 animate-spin text-[#58a6ff]"
                   aria-hidden="true"
                 />
-                <span>querying consolidated knowledge base...</span>
+                <span>thinking...</span>
               </div>
-            </div>
-          )}
+            )}
         </div>
       </div>
 

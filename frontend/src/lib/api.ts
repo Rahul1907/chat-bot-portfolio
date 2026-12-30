@@ -518,6 +518,123 @@ export async function sendChatMessage(
   };
 }
 
+export interface StreamChatHandlers {
+  onToken: (chunk: string) => void;
+  onDone: (meta: {
+    sources_used?: string[];
+    knowledge_base_generated_at?: string;
+    resume_role_request?: string | null;
+  }) => void;
+}
+
+/**
+ * Consume Server-Sent Events (`text/event-stream`) from `POST /api/v1/chat/stream`.
+ * Throws `ApiError` if the endpoint fails or emits an error event.
+ */
+export async function streamChatMessage(
+  message: string,
+  conversationHistory: ConversationTurn[],
+  handlers: StreamChatHandlers
+): Promise<void> {
+  const payload: ChatApiRequest = {
+    message,
+    conversation_history: conversationHistory,
+  };
+  const response = await fetchWithTimeout(
+    `${getApiBaseUrl()}/api/v1/chat/stream`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "text/event-stream",
+      },
+      body: JSON.stringify(payload),
+    },
+    120_000
+  );
+
+  if (!response.ok) {
+    throw new ApiError(await extractErrorMessage(response), response.status);
+  }
+  if (!response.body) {
+    throw new ApiError("Streaming is not supported by this browser response.");
+  }
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder("utf-8");
+  let buffer = "";
+  let receivedDone = false;
+
+  const handleEventLine = (rawLine: string) => {
+    const line = rawLine.trim();
+    if (!line.startsWith("data:")) return;
+    const jsonText = line.slice(5).trim();
+    if (!jsonText) return;
+
+    let event: Record<string, unknown>;
+    try {
+      event = JSON.parse(jsonText) as Record<string, unknown>;
+    } catch {
+      return;
+    }
+
+    if (event.type === "token" && typeof event.text === "string") {
+      handlers.onToken(event.text);
+    } else if (event.type === "error") {
+      throw new ApiError(
+        typeof event.message === "string"
+          ? event.message
+          : "Streaming response failed."
+      );
+    } else if (event.type === "done") {
+      receivedDone = true;
+      handlers.onDone({
+        sources_used: Array.isArray(event.sources_used)
+          ? event.sources_used.map(String).filter(Boolean)
+          : undefined,
+        knowledge_base_generated_at:
+          typeof event.knowledge_base_generated_at === "string"
+            ? event.knowledge_base_generated_at
+            : undefined,
+        resume_role_request:
+          typeof event.resume_role_request === "string" &&
+          event.resume_role_request.trim()
+            ? event.resume_role_request.trim()
+            : null,
+      });
+    }
+  };
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      const parts = buffer.split(/\r?\n\r?\n/);
+      buffer = parts.pop() ?? "";
+      for (const block of parts) {
+        for (const line of block.split(/\r?\n/)) {
+          handleEventLine(line);
+        }
+      }
+    }
+
+    // Flush any remaining trailing SSE line.
+    if (buffer.trim()) {
+      for (const line of buffer.split(/\r?\n/)) {
+        handleEventLine(line);
+      }
+    }
+
+    if (!receivedDone) {
+      handlers.onDone({});
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function analyzeJobText(
   jobDescription: string,
   includeResumeComparison: boolean

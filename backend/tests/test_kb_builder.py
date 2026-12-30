@@ -980,5 +980,99 @@ def test_master_profile_loader_and_reportlab_pdf_generation(tmp_path: Path) -> N
     assert len(dl.content) > 1000
 
 
+def test_nvidia_sse_streaming_filters_think_blocks(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """Verify NVIDIA SSE token streaming strips split `<think>...</think>` blocks."""
+    import httpx
+
+    from app.llm.nvidia_provider import NvidiaProvider
+    from app.profile_loader import ProfileLoader
+
+    sse_lines = [
+        'data: {"choices":[{"delta":{"content":"<thi"}}]}',
+        'data: {"choices":[{"delta":{"content":"nk>secret reasoning</thi"}}]}',
+        'data: {"choices":[{"delta":{"content":"nk>Rahul "}}]}',
+        'data: {"choices":[{"delta":{"content":"used AWS SQS."}}]}',
+        "data: [DONE]",
+    ]
+
+    class FakeStreamResponse:
+        status_code = 200
+        reason_phrase = "OK"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def iter_lines(self):
+            yield from sse_lines
+
+    class FakeHttpxClient:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def stream(self, method: str, url: str, headers: dict, json: dict):
+            assert json["stream"] is True
+            return FakeStreamResponse()
+
+    monkeypatch.setattr(httpx, "Client", FakeHttpxClient)
+
+    provider = NvidiaProvider(
+        api_key="nvapi-test",
+        model="nvidia/nemotron-3.5-super-vl-120b-a12b",
+    )
+    chunks = list(
+        provider.stream_chat(
+            system_prompt="Rules",
+            history=[],
+            user_message="AWS SQS?",
+        )
+    )
+    combined = "".join(chunks)
+    assert "<think>" not in combined
+    assert "secret reasoning" not in combined
+    assert combined == "Rahul used AWS SQS."
+
+    # Verify FastAPI /api/v1/chat/stream SSE endpoint end-to-end
+    backend_root = Path(__file__).resolve().parent.parent
+    settings = Settings(
+        backend_root=backend_root,
+        data_dir=backend_root / "data",
+        prompts_dir=backend_root / "prompts",
+        resumes_dir=tmp_path / "resumes",
+        knowledge_base_dir=tmp_path / "kb",
+    )
+    loader = ProfileLoader(settings)
+    svc = PortfolioChatService(settings, profile_loader=loader, llm_provider=provider)
+    client = TestClient(create_app(settings=settings, chat_service=svc))
+
+    resp = client.post(
+        "/api/v1/chat/stream",
+        json={"message": "Give me a MERN stack resume", "conversation_history": []},
+    )
+    assert resp.status_code == 200
+    assert "text/event-stream" in resp.headers["content-type"]
+    events = [
+        json.loads(line[5:].strip())
+        for line in resp.text.splitlines()
+        if line.startswith("data:")
+    ]
+    assert "".join(e["text"] for e in events if e["type"] == "token") == "Rahul used AWS SQS."
+    done = next(e for e in events if e["type"] == "done")
+    assert done["resume_role_request"] == "MERN Stack Developer"
+    assert done["sources_used"] == ["master_profile.md"]
+
+
+
 
 

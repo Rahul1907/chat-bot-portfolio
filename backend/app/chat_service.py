@@ -8,7 +8,10 @@ assistant — zero resume selector!
 
 from __future__ import annotations
 
+import json
 import logging
+import re
+from collections.abc import Iterator
 
 from pydantic import ValidationError
 
@@ -27,6 +30,31 @@ from app.schemas import (
 )
 
 logger = logging.getLogger(__name__)
+
+_ROLE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bmern\b", re.IGNORECASE), "MERN Stack Developer"),
+    (re.compile(r"\bfront[\s-]?end\b", re.IGNORECASE), "Senior Frontend Engineer"),
+    (re.compile(r"\bback[\s-]?end\b", re.IGNORECASE), "Senior Backend Engineer"),
+    (re.compile(r"\bfull[\s-]?stack\b", re.IGNORECASE), "Senior Full Stack Software Engineer"),
+    (re.compile(r"\bnode\.?js\b", re.IGNORECASE), "Senior Backend Engineer (Node.js)"),
+    (re.compile(r"\breact|next\.?js\b", re.IGNORECASE), "Senior Frontend Engineer (React / Next.js)"),
+]
+
+
+def detect_resume_role_request(message: str) -> str | None:
+    """Lightweight detector for explicit role-specific resume download requests."""
+    lower = message.lower()
+    if not re.search(r"\b(resume|cv)\b", lower):
+        return None
+    if not re.search(
+        r"\b(give|send|get|download|generate|build|create|need|want|make|tailor|pdf|share|for)\b",
+        lower,
+    ):
+        return None
+    for pattern, role in _ROLE_PATTERNS:
+        if pattern.search(lower):
+            return role
+    return "Senior Full Stack Software Engineer"
 
 
 class PortfolioChatService:
@@ -154,5 +182,53 @@ class PortfolioChatService:
                 sources=[],
                 sources_used=fallback.sources_used,
                 knowledge_base_generated_at=fallback.knowledge_base_generated_at,
-                resume_role_request=None,
+                resume_role_request=detect_resume_role_request(request.message),
             )
+
+    def stream_v1_sse(self, request: V1ChatRequest) -> Iterator[str]:
+        """Yield Server-Sent Events (`data: {...}\\n\\n`) with live LLM tokens."""
+        context_text, source_files, generated_at = self._load_context()
+        prompt_template = load_prompt_template(
+            self._settings.prompts_dir, "chat_system.txt"
+        )
+        system_prompt = prompt_template.format(knowledge_base=context_text)
+        role_request = detect_resume_role_request(request.message)
+
+        provider = self._get_provider()
+        emitted_any = False
+
+        try:
+            for chunk in provider.stream_chat(
+                system_prompt=system_prompt,
+                history=request.conversation_history,
+                user_message=request.message,
+            ):
+                if not chunk:
+                    continue
+                emitted_any = True
+                event = {"type": "token", "text": chunk}
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+        except LLMProviderError as exc:
+            logger.error("LLM streaming error: %s", exc)
+            err_event = {
+                "type": "error",
+                "message": "The chat model is temporarily unavailable. Please try again shortly.",
+            }
+            yield f"data: {json.dumps(err_event)}\n\n"
+            return
+
+        if not emitted_any:
+            err_event = {
+                "type": "error",
+                "message": "The model returned an empty response. Please try again.",
+            }
+            yield f"data: {json.dumps(err_event)}\n\n"
+            return
+
+        done_event = {
+            "type": "done",
+            "sources_used": source_files,
+            "knowledge_base_generated_at": generated_at,
+            "resume_role_request": role_request,
+        }
+        yield f"data: {json.dumps(done_event, ensure_ascii=False)}\n\n"

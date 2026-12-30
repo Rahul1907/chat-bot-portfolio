@@ -14,7 +14,7 @@ from __future__ import annotations
 import logging
 import time
 from abc import ABC, abstractmethod
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import TypeVar
 
 from pydantic import BaseModel
@@ -132,3 +132,21 @@ class LLMProvider(ABC):
         user_message: str,
     ) -> str:
         """Generate a grounded chat reply using the given system prompt and history."""
+
+    def stream_chat(
+        self,
+        *,
+        system_prompt: str,
+        history: list[ChatMessage],
+        user_message: str,
+    ) -> Iterator[str]:
+        """Yield chat reply chunks as they are generated.
+
+        Providers that support native token streaming override this method.
+        Others fall back cleanly to yielding the full `generate_chat()` result.
+        """
+        yield self.generate_chat(
+            system_prompt=system_prompt,
+            history=history,
+            user_message=user_message,
+        )

@@ -23,6 +23,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections.abc import Iterator
 from typing import Any
 
 import httpx
@@ -327,3 +328,136 @@ class NvidiaProvider(LLMProvider):
             max_retries=self._max_retries,
             provider_name=self.provider_name,
         )
+
+    def stream_chat(
+        self,
+        *,
+        system_prompt: str,
+        history: list[ChatMessage],
+        user_message: str,
+    ) -> Iterator[str]:
+        """Stream chat completion tokens directly from NVIDIA's SSE endpoint.
+
+        Also suppresses any `<think>...</think>` reasoning spans on the fly so
+        raw model scratchpad text is never shown to visitors.
+        """
+        messages = [{"role": "system", "content": system_prompt}]
+        for msg in history:
+            messages.append({"role": msg.role, "content": msg.content})
+        messages.append({"role": "user", "content": user_message})
+
+        payload: dict[str, Any] = {
+            "model": self.model_name,
+            "temperature": self._temperature,
+            "max_tokens": min(self._max_tokens, 2048),
+            "stream": True,
+            "messages": messages,
+        }
+        self._apply_thinking_setting(payload)
+
+        url = f"{self._base_url}/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream",
+        }
+
+        yield from self._stream_request(url, headers, payload, allow_thinking_retry=True)
+
+    def _stream_request(
+        self,
+        url: str,
+        headers: dict[str, str],
+        payload: dict[str, Any],
+        *,
+        allow_thinking_retry: bool,
+    ) -> Iterator[str]:
+        in_think = False
+        pending = ""
+
+        try:
+            with httpx.Client(timeout=self._timeout_seconds) as client:
+                with client.stream("POST", url, headers=headers, json=payload) as response:
+                    if response.status_code >= 400:
+                        body = response.read().decode("utf-8", errors="replace").strip()[:600]
+                        if (
+                            allow_thinking_retry
+                            and "chat_template_kwargs" in payload
+                            and "chat_template_kwargs" in body.lower()
+                        ):
+                            logger.warning(
+                                "NVIDIA model '%s' rejected chat_template_kwargs during stream; retrying without it.",
+                                self.model_name,
+                            )
+                            retry_payload = dict(payload)
+                            retry_payload.pop("chat_template_kwargs", None)
+                            yield from self._stream_request(
+                                url, headers, retry_payload, allow_thinking_retry=False
+                            )
+                            return
+                        raise LLMProviderError(
+                            f"NVIDIA API streaming error {response.status_code}: {body or response.reason_phrase}"
+                        )
+
+                    for raw_line in response.iter_lines():
+                        if not raw_line:
+                            continue
+                        if not raw_line.startswith("data:"):
+                            continue
+                        data_str = raw_line[5:].strip()
+                        if not data_str:
+                            continue
+                        if data_str == "[DONE]":
+                            break
+
+                        try:
+                            chunk = json.loads(data_str)
+                        except json.JSONDecodeError:
+                            continue
+
+                        choices = chunk.get("choices") or []
+                        if not choices:
+                            continue
+                        delta = choices[0].get("delta") or {}
+                        token = delta.get("content")
+                        if not isinstance(token, str) or not token:
+                            continue
+
+                        # Filter `<think>...</think>` blocks safely across chunk boundaries.
+                        pending += token
+                        while pending:
+                            if in_think:
+                                end_idx = pending.find("</think>")
+                                if end_idx == -1:
+                                    # Keep tail in case `</think>` spans chunks.
+                                    pending = pending[-8:] if len(pending) > 8 else pending
+                                    break
+                                pending = pending[end_idx + len("</think>"):]
+                                in_think = False
+                            else:
+                                start_idx = pending.find("<think>")
+                                if start_idx != -1:
+                                    if start_idx > 0:
+                                        yield pending[:start_idx]
+                                    pending = pending[start_idx + len("<think>"):]
+                                    in_think = True
+                                else:
+                                    # Hold back a possible partial `<think` prefix at the edge.
+                                    tag_start = pending.rfind("<")
+                                    if (
+                                        tag_start != -1
+                                        and "<think>".startswith(pending[tag_start:])
+                                    ):
+                                        if tag_start > 0:
+                                            yield pending[:tag_start]
+                                        pending = pending[tag_start:]
+                                        break
+                                    yield pending
+                                    pending = ""
+
+            if pending and not in_think:
+                yield pending
+        except LLMProviderError:
+            raise
+        except httpx.HTTPError as exc:
+            raise LLMProviderError(f"NVIDIA streaming request failed: {exc}") from exc
