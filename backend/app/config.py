@@ -65,6 +65,12 @@ class Settings:
     prompts_dir: Path = field(
         default_factory=lambda: _resolve_path(os.getenv("PROMPTS_DIR"), "prompts")
     )
+    data_dir: Path = field(
+        default_factory=lambda: _resolve_path(os.getenv("DATA_DIR"), "data")
+    )
+    auto_resume_threshold: int = field(
+        default_factory=lambda: int(os.getenv("AUTO_RESUME_THRESHOLD", "75"))
+    )
 
     # LLM provider selection ("nvidia", "groq", "gemini", or "openai")
     llm_provider: str = field(
@@ -178,6 +184,10 @@ class Settings:
     @property
     def last_failed_report_path(self) -> Path:
         return self.knowledge_base_dir / "last_failed_build_report.json"
+
+    @property
+    def master_profile_path(self) -> Path:
+        return self.data_dir / "master_profile.md"
 
 
 def get_settings() -> Settings:

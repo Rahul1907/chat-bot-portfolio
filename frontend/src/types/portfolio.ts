@@ -104,6 +104,7 @@ export interface ChatMessageItem extends ConversationTurn {
   timestamp: string;
   evidence?: string[];
   sources?: SourceReference[];
+  resumeRoleRequest?: string | null;
   error?: boolean;
 }
 
@@ -118,6 +119,7 @@ export interface ChatApiResponse {
   sources?: SourceReference[];
   sources_used?: string[];
   knowledge_base_generated_at?: string;
+  resume_role_request?: string | null;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -148,6 +150,54 @@ export interface JobAnalysisResult {
   improvement_suggestions: string[];
   resume_comparisons?: ResumeVariantComparison[];
   source_title?: string;
+  analysis_id?: string | null;
+  suggested_role_title?: string | null;
+  auto_resume_threshold?: number;
+  auto_generate_eligible?: boolean;
+}
+
+export interface TailoredResume {
+  full_name: string;
+  headline: string;
+  location?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  links: Array<{ label: string; url: string }>;
+  summary: string;
+  skills: Array<{ category: string; items: string[] }>;
+  experience: Array<{
+    title: string;
+    company: string;
+    location?: string | null;
+    duration: string;
+    bullets: string[];
+    technologies: string[];
+  }>;
+  projects: Array<{
+    name: string;
+    role?: string | null;
+    url?: string | null;
+    description: string;
+    impact: string;
+    technologies: string[];
+  }>;
+  achievements: string[];
+  education: Array<{
+    degree: string;
+    institution: string;
+    duration: string;
+    details: string[];
+  }>;
+  omitted_requirements: string[];
+}
+
+export interface GenerateResumeResponse {
+  resume_id: string;
+  filename: string;
+  download_url: string;
+  target_role: string;
+  tailored_resume: TailoredResume;
+  source_mode: string;
 }
 
 export type AnalyzeInputMode = "text" | "url" | "pdf";

@@ -13,6 +13,7 @@ import {
   Upload,
 } from "lucide-react";
 
+import { TailoredResumePreview } from "@/components/tailored-resume-preview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -24,8 +25,13 @@ import {
   analyzeJobPdf,
   analyzeJobText,
   analyzeJobUrl,
+  generateTailoredResume,
 } from "@/lib/api";
-import type { AnalyzeInputMode, JobAnalysisResult } from "@/types/portfolio";
+import type {
+  AnalyzeInputMode,
+  GenerateResumeResponse,
+  JobAnalysisResult,
+} from "@/types/portfolio";
 
 const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
@@ -46,6 +52,38 @@ export function JobAnalyzerSection() {
   const [error, setError] = React.useState<string | null>(null);
   const [statusMessage, setStatusMessage] = React.useState("");
   const [result, setResult] = React.useState<JobAnalysisResult | null>(null);
+
+  const [isGeneratingPdf, setIsGeneratingPdf] = React.useState(false);
+  const [pdfError, setPdfError] = React.useState<string | null>(null);
+  const [generatedResume, setGeneratedResume] =
+    React.useState<GenerateResumeResponse | null>(null);
+
+  async function triggerTailoredPdf(analysis: JobAnalysisResult) {
+    setPdfError(null);
+    setGeneratedResume(null);
+    setIsGeneratingPdf(true);
+    try {
+      const targetRole =
+        analysis.suggested_role_title ||
+        analysis.source_title ||
+        "Senior Full Stack Software Engineer";
+      const response = await generateTailoredResume({
+        target_role: targetRole,
+        analysis_id: analysis.analysis_id,
+        job_description: mode === "text" ? jdText.trim() : undefined,
+      });
+      setGeneratedResume(response);
+      setStatusMessage("Tailored PDF resume is ready to download.");
+    } catch (err) {
+      setPdfError(
+        err instanceof ApiError
+          ? err.message
+          : "Could not automatically build tailored PDF resume."
+      );
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  }
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     setError(null);
@@ -98,7 +136,9 @@ export function JobAnalyzerSection() {
     }
 
     setIsAnalyzing(true);
-    setStatusMessage("Analyzing job description against consolidated resume...");
+    setPdfError(null);
+    setGeneratedResume(null);
+    setStatusMessage("Analyzing job description against master profile...");
 
     try {
       let analysis: JobAnalysisResult;
@@ -110,9 +150,19 @@ export function JobAnalyzerSection() {
         analysis = await analyzeJobPdf(pdfFile!, includeComparison);
       }
       setResult(analysis);
+      const threshold = analysis.auto_resume_threshold ?? 75;
+      const eligible =
+        analysis.auto_generate_eligible ??
+        analysis.overall_match_score >= threshold;
       setStatusMessage(
         `Analysis complete. Overall match score: ${analysis.overall_match_score} percent.`
       );
+      setIsAnalyzing(false);
+
+      // Automatically build a tailored ReportLab PDF when match score >= threshold (75%).
+      if (eligible) {
+        void triggerTailoredPdf(analysis);
+      }
     } catch (err) {
       const msg =
         err instanceof ApiError
@@ -120,7 +170,6 @@ export function JobAnalyzerSection() {
           : "Unable to analyze the job description. Please try again.";
       setError(msg);
       setStatusMessage("Analysis failed.");
-    } finally {
       setIsAnalyzing(false);
     }
   }
@@ -314,6 +363,62 @@ export function JobAnalyzerSection() {
               )}
             </div>
           </div>
+
+          {/* Auto-triggered tailored PDF resume (>= 75% match) or manual build option */}
+          {isGeneratingPdf && (
+            <div className="flex items-center gap-3 rounded-[8px] border border-[#58a6ff]/35 bg-[#58a6ff]/[0.07] px-5 py-4 font-mono text-xs text-[#e6edf3]">
+              <Loader2
+                className="h-4 w-4 shrink-0 animate-spin text-[#58a6ff]"
+                aria-hidden="true"
+              />
+              <span>
+                Strong match ({result.overall_match_score}% ≥{" "}
+                {result.auto_resume_threshold ?? 75}%) — automatically building
+                your tailored PDF resume with ReportLab...
+              </span>
+            </div>
+          )}
+
+          {pdfError && !isGeneratingPdf && (
+            <div className="flex flex-col gap-3 rounded-[8px] border border-[#f85149]/35 bg-[#f85149]/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-mono text-xs text-[#ffa198]">{pdfError}</p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void triggerTailoredPdf(result)}
+              >
+                Retry PDF Build
+              </Button>
+            </div>
+          )}
+
+          {generatedResume && (
+            <TailoredResumePreview
+              generated={generatedResume}
+              badgeLabel={`auto-generated (${result.overall_match_score}% match)`}
+            />
+          )}
+
+          {!isGeneratingPdf &&
+            !generatedResume &&
+            result.overall_match_score < (result.auto_resume_threshold ?? 75) && (
+              <div className="flex flex-col gap-3 rounded-[8px] border border-[#21262d] bg-[#0d1117] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="font-mono text-xs text-[#8b949e]">
+                  Match is below the {result.auto_resume_threshold ?? 75}%
+                  auto-build threshold. You can still generate a tailored PDF
+                  manually.
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => void triggerTailoredPdf(result)}
+                >
+                  Generate PDF Anyway
+                </Button>
+              </div>
+            )}
 
           {/* 3-column breakdown */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">

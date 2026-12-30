@@ -450,6 +450,8 @@ class V1HealthResponse(BaseModel):
     status: str = "ok"
     knowledge_base_ready: bool
     generated_at: str | None = None
+    source_mode: str | None = None
+    auto_resume_threshold: int = 75
 
 
 class V1ChatRequest(BaseModel):
@@ -479,6 +481,10 @@ class V1ChatStructuredDraft(BaseModel):
     reply: str
     evidence: list[str] = Field(default_factory=list)
     sources: list[V1ChatSource] = Field(default_factory=list)
+    resume_role_request: str | None = Field(
+        default=None,
+        description="Set when the visitor asks to generate/download a role-specific resume.",
+    )
 
 
 class V1ChatResponse(BaseModel):
@@ -491,6 +497,7 @@ class V1ChatResponse(BaseModel):
     sources: list[V1ChatSource] = Field(default_factory=list)
     sources_used: list[str] = Field(default_factory=list)
     knowledge_base_generated_at: str
+    resume_role_request: str | None = None
 
 
 class AnalyzeTextRequest(BaseModel):
@@ -549,4 +556,106 @@ class JobAnalysisResult(BaseModel):
     improvement_suggestions: list[str] = Field(default_factory=list)
     resume_comparisons: list[ResumeVariantComparison] = Field(default_factory=list)
     source_title: str | None = None
+    analysis_id: str | None = None
+    suggested_role_title: str | None = None
+    auto_resume_threshold: int = 75
+    auto_generate_eligible: bool = False
+
+
+# ---------------------------------------------------------------------------
+# 8. Role-specific tailored resume generator schemas (ReportLab PDF output)
+# ---------------------------------------------------------------------------
+
+class TailoredSkillGroup(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    category: str
+    items: list[str] = Field(default_factory=list)
+
+
+class TailoredExperience(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    company: str
+    location: str | None = None
+    duration: str
+    bullets: list[str] = Field(default_factory=list)
+    technologies: list[str] = Field(default_factory=list)
+
+
+class TailoredProject(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str
+    role: str | None = None
+    url: str | None = None
+    description: str
+    impact: str = ""
+    technologies: list[str] = Field(default_factory=list)
+
+
+class TailoredEducation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    degree: str
+    institution: str
+    duration: str
+    details: list[str] = Field(default_factory=list)
+
+
+class TailoredResumeLink(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    url: str
+
+
+class TailoredResume(BaseModel):
+    """Structured output returned by the LLM and rendered deterministically to PDF."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    full_name: str
+    headline: str
+    location: str | None = None
+    email: str | None = None
+    phone: str | None = None
+    links: list[TailoredResumeLink] = Field(default_factory=list)
+    summary: str
+    skills: list[TailoredSkillGroup] = Field(default_factory=list)
+    experience: list[TailoredExperience] = Field(default_factory=list)
+    projects: list[TailoredProject] = Field(default_factory=list)
+    achievements: list[str] = Field(default_factory=list)
+    education: list[TailoredEducation] = Field(default_factory=list)
+    omitted_requirements: list[str] = Field(
+        default_factory=list,
+        description="JD skills/requirements intentionally excluded because they are not in master_profile.md.",
+    )
+
+
+class GenerateResumeRequest(BaseModel):
+    """Request payload for `POST /api/v1/resume/generate`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    target_role: str = Field(min_length=2, max_length=160)
+    job_description: str | None = Field(default=None, max_length=35000)
+    analysis_id: str | None = Field(
+        default=None,
+        description="Optional ID returned by /api/v1/analyze/* to reuse extracted JD text.",
+    )
+
+
+class GenerateResumeResponse(BaseModel):
+    """Response payload for `POST /api/v1/resume/generate`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    resume_id: str
+    filename: str
+    download_url: str
+    target_role: str
+    tailored_resume: TailoredResume
+    source_mode: str
 

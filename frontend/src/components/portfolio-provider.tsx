@@ -106,6 +106,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
               "I did not receive a reply from the backend. Please try again.",
             timestamp: new Date().toISOString(),
             evidence: response.evidence,
+            resumeRoleRequest: response.resume_role_request ?? null,
             sources:
               response.sources && response.sources.length > 0
                 ? response.sources

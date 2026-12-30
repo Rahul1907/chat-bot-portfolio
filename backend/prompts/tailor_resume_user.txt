@@ -1,0 +1,11 @@
+Tailor a concise, ATS-friendly resume from the master profile below.
+
+<target_role>
+{target_role}
+</target_role>
+
+{job_description_block}
+
+<master_profile>
+{master_profile}
+</master_profile>

@@ -90,6 +90,7 @@ def _make_settings(tmp_path: Path) -> Settings:
     kb_dir.mkdir(exist_ok=True)
     return Settings(
         backend_root=backend_root,
+        data_dir=tmp_path / "data",
         resumes_dir=resumes_dir,
         knowledge_base_dir=kb_dir,
         prompts_dir=backend_root / "prompts",
@@ -825,6 +826,159 @@ def test_v1_endpoints_resume_chat_and_jd_analyzer(tmp_path: Path) -> None:
         json={"url": "http://127.0.0.1:9999/secret", "include_resume_comparison": False},
     )
     assert bad_url.status_code == 400
+
+
+def test_master_profile_loader_and_reportlab_pdf_generation(tmp_path: Path) -> None:
+    """Verify master_profile.md loading, JD >= 75% auto-eligibility, and ReportLab PDF download."""
+    from app.jd_analyzer import JobDescriptionAnalyzer
+    from app.profile_loader import ProfileLoader
+    from app.resume_generator import ResumeGeneratorService
+
+    backend_root = Path(__file__).resolve().parent.parent
+    settings = Settings(
+        backend_root=backend_root,
+        data_dir=backend_root / "data",
+        prompts_dir=backend_root / "prompts",
+        resumes_dir=tmp_path / "resumes",
+        knowledge_base_dir=tmp_path / "kb",
+        auto_resume_threshold=75,
+        llm_provider="fake",
+    )
+
+    loader = ProfileLoader(settings)
+    loaded = loader.load()
+    assert loaded.source_mode == "master_profile"
+    assert loaded.resume_payload["profile"]["full_name"] == "Rahul Khanchandani"
+    assert len(loaded.resume_payload["experience"]) == 3
+    assert len(loaded.resume_payload["education"]) == 2
+
+    tailored_payload = {
+        "full_name": "Rahul Khanchandani",
+        "headline": "MERN Stack Developer",
+        "location": "Ahmedabad, India",
+        "email": "rahul.19797@gmail.com",
+        "phone": "+91 79841 37059",
+        "links": [{"label": "GitHub", "url": "https://github.com/Rahul1907"}],
+        "summary": "Senior full-stack engineer with 6+ years building React and Node.js applications.",
+        "skills": [{"category": "MERN", "items": ["MongoDB", "Express.js", "React", "Node.js"]}],
+        "experience": [
+            {
+                "title": "Senior Software Engineer",
+                "company": "AppVentory",
+                "location": "Ahmedabad, India",
+                "duration": "Sep 2023 – Aug 2026",
+                "bullets": ["Cut peak CPU from 90% to 30% using AWS SQS."],
+                "technologies": ["Node.js", "MongoDB", "AWS SQS"],
+            }
+        ],
+        "projects": [
+            {
+                "name": "Portfolio Website",
+                "role": "Designer & Developer",
+                "url": "https://therahulyoudontknow.vercel.app",
+                "description": "Personal portfolio built with Next.js.",
+                "impact": "Static export deployed on Vercel.",
+                "technologies": ["Next.js", "TypeScript"],
+            }
+        ],
+        "achievements": ["Reduced production bugs by 40% through TDD."],
+        "education": [
+            {
+                "degree": "MSc (Information Technology)",
+                "institution": "DA-IICT, Gandhinagar, India",
+                "duration": "Jul 2018 – May 2020",
+                "details": [],
+            }
+        ],
+        "omitted_requirements": ["Kubernetes"],
+    }
+
+    jd_payload = {
+        "overall_match_score": 84,
+        "summary": "Strong MERN overlap.",
+        "matching_skills": ["MongoDB", "Express.js", "React", "Node.js"],
+        "partial_matches": [],
+        "missing_or_unverified": ["Kubernetes"],
+        "relevant_experience_and_projects": [],
+        "improvement_suggestions": ["Highlight SQS pipeline metrics."],
+        "resume_comparisons": [],
+        "suggested_role_title": "MERN Stack Developer",
+    }
+
+    chat_payload = {
+        "reply": "Sure — I can prepare a tailored MERN Stack Developer resume PDF for you.",
+        "evidence": ["Built React, Node.js, Express.js, and MongoDB systems."],
+        "sources": [{"source_file": "master_profile.md", "page_number": 1, "excerpt": "MongoDB"}],
+        "resume_role_request": "MERN Stack Developer",
+    }
+
+    chat_svc = PortfolioChatService(
+        settings,
+        profile_loader=loader,
+        llm_provider=FakeLLMProvider(structured_response=json.dumps(chat_payload)),
+    )
+    jd_svc = JobDescriptionAnalyzer(
+        settings,
+        profile_loader=loader,
+        llm_provider=FakeLLMProvider(structured_response=json.dumps(jd_payload)),
+    )
+    gen_llm = FakeLLMProvider(structured_response=json.dumps(tailored_payload))
+    gen_svc = ResumeGeneratorService(
+        settings, profile_loader=loader, llm_provider=gen_llm
+    )
+
+    client = TestClient(
+        create_app(
+            settings=settings,
+            chat_service=chat_svc,
+            jd_analyzer=jd_svc,
+            resume_generator=gen_svc,
+        )
+    )
+
+    # /api/v1/health reports master_profile mode & threshold 75
+    health = client.get("/api/v1/health").json()
+    assert health["source_mode"] == "master_profile"
+    assert health["auto_resume_threshold"] == 75
+
+    # /api/v1/resume serves parsed master_profile.md
+    resume = client.get("/api/v1/resume").json()
+    assert resume["source_mode"] == "master_profile"
+    assert resume["profile"]["full_name"] == "Rahul Khanchandani"
+
+    # Chat detects resume role request
+    chat_res = client.post(
+        "/api/v1/chat/message",
+        json={"message": "Give me a MERN stack resume", "conversation_history": []},
+    ).json()
+    assert chat_res["resume_role_request"] == "MERN Stack Developer"
+    assert chat_res["sources"][0]["source_file"] == "master_profile.md"
+
+    # JD >= 75% sets auto_generate_eligible=True and caches JD by analysis_id
+    analysis = client.post(
+        "/api/v1/analyze/text",
+        json={"job_description": "Hiring a Senior MERN Stack Developer skilled in React, Node.js, MongoDB, Express.js, and Kubernetes."},
+    ).json()
+    assert analysis["auto_generate_eligible"] is True
+    assert analysis["analysis_id"]
+
+    # Generate PDF reusing analysis_id
+    gen_res = client.post(
+        "/api/v1/resume/generate",
+        json={"target_role": analysis["suggested_role_title"], "analysis_id": analysis["analysis_id"]},
+    )
+    assert gen_res.status_code == 200
+    gen_data = gen_res.json()
+    assert "<job_description>" in gen_llm.last_user_prompt
+    assert gen_data["tailored_resume"]["omitted_requirements"] == ["Kubernetes"]
+
+    # Download produces valid ReportLab PDF bytes
+    dl = client.get(gen_data["download_url"])
+    assert dl.status_code == 200
+    assert dl.headers["content-type"] == "application/pdf"
+    assert dl.content.startswith(b"%PDF-")
+    assert len(dl.content) > 1000
+
 
 
 

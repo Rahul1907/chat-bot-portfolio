@@ -19,6 +19,8 @@ import ipaddress
 import logging
 import re
 import socket
+import uuid
+from collections import OrderedDict
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
@@ -30,6 +32,7 @@ from app.config import Settings
 from app.kb_builder import _strip_markdown_fences, load_prompt_template
 from app.kb_loader import KnowledgeBaseLoader
 from app.llm import LLMProvider, LLMProviderError, create_llm_provider
+from app.profile_loader import ProfileLoader
 from app.schemas import JobAnalysisResult, RawSourceDocument
 
 logger = logging.getLogger(__name__)
@@ -215,23 +218,48 @@ def _format_comparison_block(
 
 
 class JobDescriptionAnalyzer:
-    """Compares a job description strictly against the consolidated knowledge base."""
+    """Compares a job description strictly against the unified profile / KB."""
 
     def __init__(
         self,
         settings: Settings,
         *,
         kb_loader: KnowledgeBaseLoader | None = None,
+        profile_loader: ProfileLoader | None = None,
         llm_provider: LLMProvider | None = None,
     ) -> None:
         self._settings = settings
-        self._kb_loader = kb_loader or KnowledgeBaseLoader(settings)
+        self._kb_loader = kb_loader
+        self._profile_loader = profile_loader or (
+            None if kb_loader is not None else ProfileLoader(settings)
+        )
         self._llm_provider = llm_provider
+        # Bounded in-memory cache so URL/PDF JDs can immediately feed PDF generation.
+        self._jd_cache: OrderedDict[str, str] = OrderedDict()
 
     def _get_provider(self) -> LLMProvider:
         if self._llm_provider is None:
             self._llm_provider = create_llm_provider(self._settings)
         return self._llm_provider
+
+    def get_cached_jd(self, analysis_id: str) -> str | None:
+        text = self._jd_cache.get(analysis_id)
+        if text is not None:
+            self._jd_cache.move_to_end(analysis_id)
+        return text
+
+    def _store_jd(self, analysis_id: str, text: str) -> None:
+        self._jd_cache[analysis_id] = text
+        self._jd_cache.move_to_end(analysis_id)
+        while len(self._jd_cache) > 25:
+            self._jd_cache.popitem(last=False)
+
+    def _load_source(self) -> tuple[str, list[RawSourceDocument]]:
+        if self._profile_loader is not None:
+            loaded = self._profile_loader.load()
+            return loaded.context_text, loaded.raw_sources
+        loaded_kb = (self._kb_loader or KnowledgeBaseLoader(self._settings)).load()
+        return loaded_kb.context_text, loaded_kb.kb.raw_sources
 
     def analyze_text(
         self,
@@ -247,7 +275,7 @@ class JobDescriptionAnalyzer:
             )
         cleaned_jd = cleaned_jd[:MAX_JD_CHARS]
 
-        loaded = self._kb_loader.load()
+        context_text, raw_sources = self._load_source()
         system_prompt = load_prompt_template(
             self._settings.prompts_dir, "analyze_jd_system.txt"
         )
@@ -255,11 +283,11 @@ class JobDescriptionAnalyzer:
             self._settings.prompts_dir, "analyze_jd_user.txt"
         )
         comparison_block = _format_comparison_block(
-            loaded.kb.raw_sources, include_resume_comparison
+            raw_sources, include_resume_comparison
         )
         user_prompt = user_template.format(
             job_description=cleaned_jd,
-            knowledge_base=loaded.context_text,
+            knowledge_base=context_text,
             comparison_block=comparison_block,
         )
 
@@ -279,9 +307,25 @@ class JobDescriptionAnalyzer:
                 "The analysis model returned an invalid structured response. Please try again."
             ) from exc
 
-        if source_title and not result.source_title:
-            result = result.model_copy(update={"source_title": source_title})
-        if not include_resume_comparison:
-            result = result.model_copy(update={"resume_comparisons": []})
+        analysis_id = uuid.uuid4().hex[:12]
+        self._store_jd(analysis_id, cleaned_jd)
+        threshold = self._settings.auto_resume_threshold
+        suggested_role = (
+            result.suggested_role_title
+            or result.source_title
+            or source_title
+            or "Target Software Engineering Role"
+        )
 
-        return result
+        updates: dict = {
+            "analysis_id": analysis_id,
+            "auto_resume_threshold": threshold,
+            "auto_generate_eligible": result.overall_match_score >= threshold,
+            "suggested_role_title": suggested_role,
+        }
+        if source_title and not result.source_title:
+            updates["source_title"] = source_title
+        if not include_resume_comparison:
+            updates["resume_comparisons"] = []
+
+        return result.model_copy(update=updates)

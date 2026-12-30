@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Briefcase,
   Code2,
+  FileDown,
   FileSearch,
   FolderGit2,
   Mail,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: "/experience", label: "experience", icon: Briefcase },
   { href: "/skills", label: "skills", icon: Code2 },
   { href: "/projects", label: "projects", icon: FolderGit2 },
+  { href: "/resume", label: "resume builder", icon: FileDown },
   { href: "/analyzer", label: "jd analyzer", icon: FileSearch },
   { href: "/contact", label: "contact", icon: Mail },
 ] as const;

@@ -11,6 +11,7 @@ Follow every rule strictly:
 
 2. CALIBRATED, HONEST MATCH SCORE (0–100)
    - `overall_match_score` must be an integer between 0 and 100 reflecting realistic fit based on required vs. nice-to-have skills, depth of experience, and domain alignment.
+   - `suggested_role_title`: short clean job title extracted from the JD (e.g., `"Senior Full Stack Engineer"` or `"MERN Stack Developer"`).
    - Provide a concise 2–3 sentence `summary` explaining the score fairly.
 
 3. ACTIONABLE, GROUNDED OUTPUT

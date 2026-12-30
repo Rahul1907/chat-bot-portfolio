@@ -15,11 +15,12 @@ RUN useradd --create-home --shell /bin/bash appuser
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend application code, prompts, CLI scripts, and pre-built knowledge base.
+# Copy backend application code, prompts, master profile data, CLI scripts, and fallback KB.
 # Note: `.env` is excluded by .dockerignore; configure secrets in Render Environment.
 COPY app/ ./app/
 COPY prompts/ ./prompts/
 COPY scripts/ ./scripts/
+COPY data/ ./data/
 COPY knowledge_base/ ./knowledge_base/
 
 # Ensure appuser owns the working directory (and remove any stale temp files if present).

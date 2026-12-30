@@ -5,8 +5,11 @@ pydantic>=2.9.0
 python-dotenv>=1.0.1
 python-multipart>=0.0.12
 
-# PDF extraction (PyMuPDF — import as `pymupdf`)
+# PDF extraction & generation
+# PyMuPDF (import as `pymupdf`) for reading uploaded JD PDFs
+# ReportLab (pure Python, zero system libs) for generating downloadable tailored resumes
 PyMuPDF>=1.24.10
+reportlab>=4.2.0
 
 # Direct LLM SDKs (no LangChain / LangGraph)
 # Default provider is Groq; Gemini and OpenAI are also supported via LLM_PROVIDER.

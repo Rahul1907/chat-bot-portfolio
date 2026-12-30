@@ -9,6 +9,7 @@ import type {
   ChatApiRequest,
   ChatApiResponse,
   ConversationTurn,
+  GenerateResumeResponse,
   HealthStatus,
   JobAnalysisResult,
   PortfolioData,
@@ -442,6 +443,16 @@ function normalizeAnalysisPayload(raw: Record<string, unknown>): JobAnalysisResu
     ),
     resume_comparisons: resumeComparisons,
     source_title: typeof raw.source_title === "string" ? raw.source_title : undefined,
+    analysis_id: typeof raw.analysis_id === "string" ? raw.analysis_id : null,
+    suggested_role_title:
+      typeof raw.suggested_role_title === "string"
+        ? raw.suggested_role_title
+        : null,
+    auto_resume_threshold:
+      typeof raw.auto_resume_threshold === "number"
+        ? raw.auto_resume_threshold
+        : 75,
+    auto_generate_eligible: Boolean(raw.auto_generate_eligible),
   };
 }
 
@@ -500,6 +511,10 @@ export async function sendChatMessage(
       typeof data.knowledge_base_generated_at === "string"
         ? data.knowledge_base_generated_at
         : undefined,
+    resume_role_request:
+      typeof data.resume_role_request === "string" && data.resume_role_request.trim()
+        ? data.resume_role_request.trim()
+        : null,
   };
 }
 
@@ -546,4 +561,28 @@ export async function analyzeJobPdf(
     body: formData,
   });
   return normalizeAnalysisPayload(data);
+}
+
+export async function generateTailoredResume(params: {
+  target_role: string;
+  job_description?: string;
+  analysis_id?: string | null;
+}): Promise<GenerateResumeResponse> {
+  return requestJson<GenerateResumeResponse>("/api/v1/resume/generate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      target_role: params.target_role,
+      job_description: params.job_description || undefined,
+      analysis_id: params.analysis_id || undefined,
+    }),
+  });
+}
+
+export function getResumeDownloadUrl(downloadPath: string): string {
+  if (downloadPath.startsWith("http://") || downloadPath.startsWith("https://")) {
+    return downloadPath;
+  }
+  const normalized = downloadPath.startsWith("/") ? downloadPath : `/${downloadPath}`;
+  return `${getApiBaseUrl()}${normalized}`;
 }

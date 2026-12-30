@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   AlertCircle,
   ArrowUp,
+  Download,
   FileText,
   Loader2,
   RotateCcw,
@@ -12,8 +13,14 @@ import {
 import { usePortfolio } from "@/components/portfolio-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  ApiError,
+  generateTailoredResume,
+  getResumeDownloadUrl,
+} from "@/lib/api";
 import { SUGGESTED_CHAT_QUESTIONS } from "@/lib/placeholder-data";
 import { cn } from "@/lib/utils";
+import type { GenerateResumeResponse } from "@/types/portfolio";
 
 function formatTime(iso: string): string {
   try {
@@ -42,6 +49,34 @@ export function ChatView() {
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [input, setInput] = React.useState("");
+  const [generatedByMsg, setGeneratedByMsg] = React.useState<
+    Record<string, GenerateResumeResponse>
+  >({});
+  const [generatingMsgId, setGeneratingMsgId] = React.useState<string | null>(
+    null
+  );
+  const [resumeActionError, setResumeActionError] = React.useState<
+    Record<string, string>
+  >({});
+
+  async function handleChatResumeGenerate(msgId: string, role: string) {
+    setGeneratingMsgId(msgId);
+    setResumeActionError((prev) => ({ ...prev, [msgId]: "" }));
+    try {
+      const res = await generateTailoredResume({ target_role: role });
+      setGeneratedByMsg((prev) => ({ ...prev, [msgId]: res }));
+    } catch (err) {
+      setResumeActionError((prev) => ({
+        ...prev,
+        [msgId]:
+          err instanceof ApiError
+            ? err.message
+            : "Could not generate resume PDF.",
+      }));
+    } finally {
+      setGeneratingMsgId(null);
+    }
+  }
 
   // Auto-resize textarea up to 160px for a natural ChatGPT composer feel.
   React.useEffect(() => {
@@ -259,6 +294,59 @@ export function ChatView() {
                   )}
                   <p className="whitespace-pre-wrap break-words">{msg.content}</p>
                 </div>
+
+                {/* Inline role-specific PDF download action when visitor asks for a role resume */}
+                {msg.role === "assistant" &&
+                  !msg.error &&
+                  msg.resumeRoleRequest && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      {generatedByMsg[msg.id] ? (
+                        <Button asChild size="sm">
+                          <a
+                            href={getResumeDownloadUrl(
+                              generatedByMsg[msg.id].download_url
+                            )}
+                            download={generatedByMsg[msg.id].filename}
+                          >
+                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                            Download {generatedByMsg[msg.id].target_role} PDF
+                          </a>
+                        </Button>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          disabled={generatingMsgId === msg.id}
+                          onClick={() =>
+                            void handleChatResumeGenerate(
+                              msg.id,
+                              msg.resumeRoleRequest!
+                            )
+                          }
+                        >
+                          {generatingMsgId === msg.id ? (
+                            <>
+                              <Loader2
+                                className="h-3.5 w-3.5 animate-spin"
+                                aria-hidden="true"
+                              />
+                              Building {msg.resumeRoleRequest} PDF...
+                            </>
+                          ) : (
+                            <>
+                              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                              Generate {msg.resumeRoleRequest} Resume PDF
+                            </>
+                          )}
+                        </Button>
+                      )}
+                      {resumeActionError[msg.id] && (
+                        <span className="font-mono text-[11px] text-[#ffa198]">
+                          {resumeActionError[msg.id]}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                 {/* Expandable Evidence & Source References */}
                 {msg.role === "assistant" &&
