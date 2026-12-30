@@ -7,12 +7,15 @@ import {
   Download,
   FileText,
   Loader2,
+  Mic,
   RotateCcw,
+  Square,
 } from "lucide-react";
 
 import { usePortfolio } from "@/components/portfolio-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useVoiceInput } from "@/hooks/use-voice-input";
 import {
   ApiError,
   generateTailoredResume,
@@ -33,6 +36,12 @@ function formatTime(iso: string): string {
   }
 }
 
+function formatElapsed(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
 export function ChatView() {
   const {
     apiOnline,
@@ -49,6 +58,16 @@ export function ChatView() {
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const [input, setInput] = React.useState("");
+  const inputRef = React.useRef(input);
+  React.useEffect(() => {
+    inputRef.current = input;
+  }, [input]);
+
+  const voice = useVoiceInput({
+    onTranscript: setInput,
+    getInitialText: () => inputRef.current,
+  });
+
   const [generatedByMsg, setGeneratedByMsg] = React.useState<
     Record<string, GenerateResumeResponse>
   >({});
@@ -95,10 +114,23 @@ export function ChatView() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (voice.isListening) {
+      voice.stop();
+    }
+    voice.clearError();
     const trimmed = input.trim();
     if (!trimmed || isSending) return;
     setInput("");
     await sendMessage(trimmed);
+  }
+
+  function handleResetChat() {
+    if (voice.isListening) {
+      voice.stop();
+    }
+    voice.clearError();
+    setInput("");
+    resetChat();
   }
 
   // IME-safe Enter-to-submit (prevents prematurely submitting CJK/IME conversions).
@@ -123,18 +155,60 @@ export function ChatView() {
       <label htmlFor={inputId} className="sr-only">
         Ask a question about Rahul Khanchandani&apos;s experience
       </label>
-      <div className="flex items-end gap-2 rounded-[8px] border border-[#21262d] bg-[#0d1117] p-2 transition-colors focus-within:border-[#58a6ff]/60">
+      <div
+        className={cn(
+          "flex items-end gap-2 rounded-[8px] border bg-[#0d1117] p-2 transition-colors",
+          voice.isListening
+            ? "border-[#f85149]/70"
+            : "border-[#21262d] focus-within:border-[#58a6ff]/60"
+        )}
+      >
         <textarea
           ref={textareaRef}
           id={inputId}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            if (voice.error) voice.clearError();
+            setInput(e.target.value);
+          }}
           onKeyDown={handleKeyDown}
           rows={1}
           disabled={isSending}
-          placeholder="Ask about Rahul's architecture, AWS SQS, React/Next.js, or projects..."
+          placeholder={
+            voice.isListening
+              ? "Listening... speak your question now"
+              : "Ask about Rahul's architecture, AWS SQS, React/Next.js, or projects..."
+          }
           className="max-h-40 min-h-[40px] flex-1 resize-none bg-transparent px-2.5 py-2 font-mono text-sm leading-6 text-[#e6edf3] placeholder:text-[#484f58] focus:outline-none disabled:opacity-50"
         />
+
+        <button
+          type="button"
+          onClick={voice.toggle}
+          disabled={isSending || !voice.isSupported}
+          aria-label={voice.isListening ? "Stop voice recording" : "Start voice recording"}
+          aria-pressed={voice.isListening}
+          title={
+            !voice.isSupported
+              ? "Voice input requires Chrome, Edge, or Safari"
+              : voice.isListening
+                ? "Stop recording"
+                : "Speak your question"
+          }
+          className={cn(
+            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+            voice.isListening
+              ? "border-[#f85149]/60 bg-[#f85149]/15 text-[#f85149] hover:bg-[#f85149]/25"
+              : "border-[#21262d] bg-[#161b22] text-[#8b949e] hover:border-[#58a6ff]/50 hover:text-[#58a6ff]"
+          )}
+        >
+          {voice.isListening ? (
+            <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+          ) : (
+            <Mic className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
         <Button
           type="submit"
           size="icon"
@@ -150,10 +224,38 @@ export function ChatView() {
         </Button>
       </div>
 
+      {voice.error && (
+        <p
+          role="alert"
+          className="mt-2 flex items-center justify-between gap-2 rounded-[4px] border border-[#f85149]/30 bg-[#f85149]/10 px-2.5 py-1.5 font-mono text-[11px] text-[#ffa198]"
+        >
+          <span>{voice.error}</span>
+          <button
+            type="button"
+            onClick={voice.clearError}
+            className="shrink-0 text-[10px] underline hover:text-[#e6edf3] cursor-pointer"
+          >
+            dismiss
+          </button>
+        </p>
+      )}
+
       <div className="mt-2.5 flex items-center justify-between gap-2 px-1 font-mono text-[10px] text-[#484f58]">
-        <span>
-          enter to send · shift+enter for newline
-        </span>
+        {voice.isListening ? (
+          <span
+            role="status"
+            aria-live="polite"
+            className="inline-flex items-center gap-2 text-[#f85149]"
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#f85149] animate-pulse"
+              aria-hidden="true"
+            />
+            listening · {formatElapsed(voice.elapsedSeconds)} · click stop or press enter to send
+          </span>
+        ) : (
+          <span>enter to send · shift+enter for newline</span>
+        )}
         <span className="hidden sm:inline">
           {apiOnline === false
             ? "backend unreachable"
@@ -225,7 +327,7 @@ export function ChatView() {
           type="button"
           variant="ghost"
           size="sm"
-          onClick={resetChat}
+          onClick={handleResetChat}
           className="font-mono text-xs font-normal"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
