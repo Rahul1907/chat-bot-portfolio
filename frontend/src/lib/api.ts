@@ -21,13 +21,29 @@ import type {
 } from "@/types/portfolio";
 import { PLACEHOLDER_PORTFOLIO } from "@/lib/placeholder-data";
 
-const DEFAULT_API_BASE_URL = "http://localhost:8000";
+const DEV_API_BASE_URL = "http://localhost:8000";
 const REQUEST_TIMEOUT_MS = 60_000;
 
 export function getApiBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  const base = configured && configured.length > 0 ? configured : DEFAULT_API_BASE_URL;
-  return base.replace(/\/+$/, "");
+  if (configured && configured.length > 0) {
+    return configured.replace(/\/+$/, "");
+  }
+  if (process.env.NODE_ENV !== "production") {
+    return DEV_API_BASE_URL;
+  }
+  return "";
+}
+
+function buildApiUrl(path: string): string {
+  const base = getApiBaseUrl();
+  if (!base) {
+    throw new ApiError(
+      "NEXT_PUBLIC_API_BASE_URL is not configured in this environment. Set it in Vercel Environment Variables and redeploy."
+    );
+  }
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${normalizedPath}`;
 }
 
 export class ApiError extends Error {
@@ -82,7 +98,7 @@ async function extractErrorMessage(response: Response): Promise<string> {
 }
 
 async function requestJson<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const url = `${getApiBaseUrl()}${path}`;
+  const url = buildApiUrl(path);
   const response = await fetchWithTimeout(url, options);
   if (!response.ok) {
     throw new ApiError(await extractErrorMessage(response), response.status);
@@ -541,7 +557,7 @@ export async function streamChatMessage(
     conversation_history: conversationHistory,
   };
   const response = await fetchWithTimeout(
-    `${getApiBaseUrl()}/api/v1/chat/stream`,
+    buildApiUrl("/api/v1/chat/stream"),
     {
       method: "POST",
       headers: {
@@ -700,6 +716,7 @@ export function getResumeDownloadUrl(downloadPath: string): string {
   if (downloadPath.startsWith("http://") || downloadPath.startsWith("https://")) {
     return downloadPath;
   }
+  const base = getApiBaseUrl();
   const normalized = downloadPath.startsWith("/") ? downloadPath : `/${downloadPath}`;
-  return `${getApiBaseUrl()}${normalized}`;
+  return base ? `${base}${normalized}` : normalized;
 }
