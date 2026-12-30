@@ -29,7 +29,7 @@ class OpenAIProvider(LLMProvider):
         api_key: str,
         model: str,
         temperature: float = 0.0,
-        max_tokens: int = 8192,
+        max_tokens: int = 81920,
         timeout_seconds: float = 120.0,
         max_retries: int = 2,
     ) -> None:

@@ -69,7 +69,7 @@ class NvidiaProvider(LLMProvider):
         model: str,
         base_url: str = DEFAULT_NVIDIA_BASE_URL,
         temperature: float = 0.0,
-        max_tokens: Optional[int],
+        max_tokens: int = 81920,
         timeout_seconds: float = 120.0,
         max_retries: int = 2,
         structured_output_mode: str = "auto",
@@ -189,9 +189,8 @@ class NvidiaProvider(LLMProvider):
         schema_json = json.dumps(response_model.model_json_schema(), indent=2)
         enriched_system_prompt = (
             f"{system_prompt}\n\n"
-            "IMPORTANT: Respond ONLY with a single compact, minified valid JSON object "
-            "(no pretty-printing whitespace, no markdown fences, no commentary before or "
-            "after the JSON) that strictly conforms to this JSON Schema:\n"
+            "IMPORTANT: Respond ONLY with a single valid JSON object (no markdown fences, "
+            "no commentary before or after the JSON) that strictly conforms to this JSON Schema:\n"
             f"{schema_json}"
         )
 

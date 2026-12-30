@@ -1,25 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --card: #ffffff;
-  --card-foreground: #0a0a0a;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #0a0a0a;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
-  --muted: #f5f5f5;
-  --muted-foreground: #525252;
-  --accent: #f5f5f5;
-  --accent-foreground: #0a0a0a;
-  --destructive: #991b1b;
-  --destructive-foreground: #fafafa;
-  --border: #e5e5e5;
-  --input: #d4d4d4;
-  --ring: #0a0a0a;
+  /* Palette matched to https://therahulyoudontknow.vercel.app/ */
+  --bg: #080c10;
+  --bg-2: #0d1117;
+  --bg-3: #161b22;
+  --border: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+  --accent: #58a6ff;
+  --accent-2: #3fb950;
+  --accent-coral: #f78166;
+  --accent-purple: #d2a8ff;
+  --accent-glow: #58a6ff26;
+
+  /* Map to shadcn/ui semantic variables */
+  --background: var(--bg);
+  --foreground: var(--text-primary);
+  --card: var(--bg-2);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-2);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent);
+  --primary-foreground: #080c10;
+  --secondary: var(--bg-3);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-3);
+  --muted-foreground: var(--text-secondary);
+  --accent-bg: var(--bg-3);
+  --accent-fg: var(--text-primary);
+  --destructive: #f85149;
+  --destructive-foreground: #080c10;
+  --input: var(--border);
+  --ring: var(--accent);
   --radius: 0.5rem;
 }
 
@@ -36,41 +50,93 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent-bg);
+  --color-accent-foreground: var(--accent-fg);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  color-scheme: dark;
+  background-color: var(--bg);
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
   overflow-x: hidden;
 }
 
-/* Native accessible match-score progress bar (separate pseudo-element rules) */
+/* Subtle engineering grid background inspired by therahulyoudontknow.vercel.app */
+.bg-terminal-grid {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(88, 166, 255, 0.08), transparent 70%),
+    linear-gradient(rgba(33, 38, 45, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 38, 45, 0.4) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Selection colors */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Slim 4px dark scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Terminal cursor blink */
+@keyframes rk-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 0.55ch;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: rk-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+/* Native accessible match-score progress bar (dark mode) */
 progress.match-progress {
   appearance: none;
   border: 0 solid;
   overflow: clip;
   border-radius: 9999px;
-  background: #e5e5e5;
+  background: var(--bg-3);
   height: 0.5rem;
   width: 100%;
   container-type: inline-size;
@@ -81,27 +147,27 @@ progress.match-progress::-webkit-progress-bar {
 }
 
 progress.match-progress::-webkit-progress-value {
-  background: #0a0a0a;
+  background: var(--accent);
   border-radius: 9999px;
   transition: inline-size 0.35s ease;
 }
 
 progress.match-progress::-moz-progress-bar {
-  background: #0a0a0a;
+  background: var(--accent);
   border-radius: 9999px;
   transition: inline-size 0.35s ease;
 }
 
-/* Accessible tab underline driven by data/aria state (never color alone) */
+/* Accessible tab underline driven by aria-selected (never color alone) */
 [role="tab"][aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 2px solid #0a0a0a;
+  border-block-end: 2px solid var(--accent);
 }
 
-/* Focus ring consistency for keyboard accessibility */
+/* Keyboard focus visibility */
 :focus-visible {
-  outline: 2px solid #0a0a0a;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

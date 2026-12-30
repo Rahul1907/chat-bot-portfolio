@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T07:35:11.625148+00:00",
+  "generated_at": "2026-12-30T08:04:25.088676+00:00",
   "llm_provider": "nvidia",
   "llm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
   "profile": {
@@ -140,6 +140,11 @@
               "source_file": "fullstack_resume.pdf",
               "page_number": 1,
               "excerpt": "Designed MongoDB collections"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "improving query response times"
             }
           ]
         },
@@ -149,12 +154,12 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "centralized structured JSON logging with Pino"
+              "excerpt": "centralized structured JSON logging"
             },
             {
               "source_file": "fullstack_resume.pdf",
               "page_number": 2,
-              "excerpt": "centralized structured JSON logging with Pino"
+              "excerpt": "centralized structured JSON logging"
             }
           ]
         },
@@ -184,12 +189,12 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Automated application builds with AWS CodeBuild"
+              "excerpt": "Automated application builds"
             },
             {
               "source_file": "fullstack_resume.pdf",
               "page_number": 2,
-              "excerpt": "Automated React application builds with AWS CodeBuild"
+              "excerpt": "Automated React application builds"
             }
           ]
         },
@@ -254,7 +259,7 @@
             {
               "source_file": "frontend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Set up and maintained GitHub Actions CI/CD"
+              "excerpt": "Set up and maintained GitHub Actions"
             }
           ]
         },
@@ -264,7 +269,7 @@
             {
               "source_file": "frontend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Integrated Claude (Anthropic) and OpenAI Codex"
+              "excerpt": "Integrated Claude and OpenAI Codex"
             }
           ]
         },
@@ -294,7 +299,17 @@
             {
               "source_file": "fullstack_resume.pdf",
               "page_number": 2,
-              "excerpt": "adding request-level audit logs"
+              "excerpt": "centralized structured JSON logging"
+            }
+          ]
+        },
+        {
+          "text": "Automated React application builds with AWS CodeBuild, using AWS Secrets Manager to handle secret keys and build-time configuration securely.",
+          "source_refs": [
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Automated React application builds"
             }
           ]
         }
@@ -305,6 +320,7 @@
         "Express.js",
         "MongoDB",
         "GraphQL",
+        "Apollo Server",
         "Socket.IO",
         "AWS SQS",
         "AWS EC2",
@@ -327,17 +343,17 @@
         {
           "source_file": "backend_resume.pdf",
           "page_number": 1,
-          "excerpt": "Tech: TypeScript, Node.js"
+          "excerpt": "Senior Software Engineer, AppVentory"
         },
         {
           "source_file": "frontend_resume.pdf",
           "page_number": 1,
-          "excerpt": "Stack: TypeScript, Next.js"
+          "excerpt": "Senior Software Engineer | AppVentory"
         },
         {
           "source_file": "fullstack_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Tech: TypeScript, Node.js"
+          "page_number": 1,
+          "excerpt": "Senior Software Engineer, AppVentory"
         }
       ]
     },
@@ -356,12 +372,12 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Implemented Redis-backed JWT session"
+              "excerpt": "Redis-backed JWT session authentication"
             },
             {
               "source_file": "fullstack_resume.pdf",
               "page_number": 2,
-              "excerpt": "Implemented Redis-backed JWT session"
+              "excerpt": "Redis-backed JWT session authentication"
             }
           ]
         },
@@ -486,7 +502,7 @@
           ]
         },
         {
-          "text": "Handled a data-heavy platform with large record sets; implemented virtual list rendering (windowing) using react-window to display only visible DOM rows, drastically improving scroll performance and reducing initial load times.",
+          "text": "Implemented virtual list rendering (windowing) using react-window to display only visible DOM rows, drastically improving scroll performance and reducing initial load times.",
           "source_refs": [
             {
               "source_file": "frontend_resume.pdf",
@@ -501,7 +517,7 @@
           ]
         },
         {
-          "text": "Developed interactive KPI dashboards using Nivo Charts; optimized API calls using Intersection Observer-based lazy fetching — chart data loads only when the component enters the viewport, eliminating unnecessary network requests on page load.",
+          "text": "Developed interactive KPI dashboards using Nivo Charts; optimized API calls using Intersection Observer-based lazy fetching.",
           "source_refs": [
             {
               "source_file": "frontend_resume.pdf",
@@ -549,30 +565,31 @@
         "Redux Toolkit",
         "Nivo Charts",
         "react-window",
-        "Figma"
+        "Figma",
+        "Intersection Observer"
       ],
       "source_refs": [
         {
           "source_file": "backend_resume.pdf",
           "page_number": 1,
-          "excerpt": "Tech: TypeScript, Node.js"
+          "excerpt": "Software Engineer, Magenta Connect"
         },
         {
           "source_file": "frontend_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Stack: TypeScript, React"
+          "page_number": 1,
+          "excerpt": "Software Engineer | Magenta Connect"
         },
         {
           "source_file": "fullstack_resume.pdf",
           "page_number": 2,
-          "excerpt": "Tech: TypeScript, Node.js"
+          "excerpt": "Software Engineer, Magenta Connect"
         }
       ]
     },
     {
       "id": "exp-3",
       "company": "Lucent Innovation",
-      "title": "Frontend Engineer",
+      "title": "Junior Software Engineer",
       "location": "Ahmedabad, India (Remote)",
       "start_date": "Aug 2020",
       "end_date": "Jun 2021",
@@ -599,7 +616,7 @@
             {
               "source_file": "frontend_resume.pdf",
               "page_number": 2,
-              "excerpt": "improving Lighthouse scores from 55"
+              "excerpt": "improving Lighthouse scores from 55 to 80+"
             },
             {
               "source_file": "fullstack_resume.pdf",
@@ -609,7 +626,7 @@
           ]
         },
         {
-          "text": "Reduced redundant network calls with memoization and client-side caching of API responses, and built responsive, mobile-first UIs with debounced search, throttled infinite scroll, and skeleton loading states.",
+          "text": "Reduced redundant network calls with memoization and client-side caching of API responses, and built responsive, mobile-first UIs with debounced search, throttled infinite scroll and skeleton loading states.",
           "source_refs": [
             {
               "source_file": "backend_resume.pdf",
@@ -673,17 +690,17 @@
         {
           "source_file": "backend_resume.pdf",
           "page_number": 1,
-          "excerpt": "Tech: JavaScript, Node.js"
+          "excerpt": "Junior Software Engineer, Lucent Innovation"
         },
         {
           "source_file": "frontend_resume.pdf",
           "page_number": 2,
-          "excerpt": "Stack: JavaScript, React"
+          "excerpt": "Frontend Engineer | Lucent Innovation"
         },
         {
           "source_file": "fullstack_resume.pdf",
           "page_number": 2,
-          "excerpt": "Tech: JavaScript, React"
+          "excerpt": "Frontend Engineer, Lucent Innovation"
         }
       ]
     }
@@ -716,7 +733,7 @@
         {
           "source_file": "frontend_resume.pdf",
           "page_number": 2,
-          "excerpt": "TypeScript, Chrome Extension API"
+          "excerpt": "User Productivity Chrome Extension"
         }
       ]
     },
@@ -748,7 +765,7 @@
         {
           "source_file": "frontend_resume.pdf",
           "page_number": 2,
-          "excerpt": "Next.js, TypeScript, Tailwind CSS"
+          "excerpt": "Portfolio Website"
         }
       ]
     }
@@ -764,7 +781,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Languages: TypeScript"
+              "excerpt": "TypeScript"
             }
           ]
         },
@@ -777,7 +794,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "JavaScript (ES6+)"
+              "excerpt": "JavaScript"
             }
           ]
         },
@@ -788,7 +805,29 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Languages: TypeScript, JavaScript, SQL"
+              "excerpt": "SQL"
+            }
+          ]
+        },
+        {
+          "name": "HTML5",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "HTML5"
+            }
+          ]
+        },
+        {
+          "name": "CSS3",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "CSS3"
             }
           ]
         }
@@ -800,14 +839,15 @@
         {
           "name": "React",
           "aliases_seen": [
+            "ReactJS",
             "React.js",
-            "ReactJS"
+            "React.js"
           ],
           "source_refs": [
             {
-              "source_file": "frontend_resume.pdf",
+              "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Frameworks: React.js"
+              "excerpt": "React"
             }
           ]
         },
@@ -820,40 +860,7 @@
             {
               "source_file": "frontend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Frameworks: React.js, Next.js"
-            }
-          ]
-        },
-        {
-          "name": "HTML5",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "HTML5, CSS3, SCSS"
-            }
-          ]
-        },
-        {
-          "name": "CSS3",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "HTML5, CSS3, SCSS"
-            }
-          ]
-        },
-        {
-          "name": "SCSS",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "HTML5, CSS3, SCSS"
+              "excerpt": "Next.js"
             }
           ]
         },
@@ -906,7 +913,8 @@
         {
           "name": "Material-UI",
           "aliases_seen": [
-            "Material UI"
+            "Material UI",
+            "Material-UI"
           ],
           "source_refs": [
             {
@@ -939,19 +947,6 @@
               "excerpt": "Nivo Charts"
             }
           ]
-        },
-        {
-          "name": "WebSockets",
-          "aliases_seen": [
-            "WebSocket"
-          ],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "WebSockets, RBAC"
-            }
-          ]
         }
       ]
     },
@@ -967,7 +962,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Backend: Node.js"
+              "excerpt": "Node.js"
             }
           ]
         },
@@ -985,6 +980,7 @@
         {
           "name": "REST APIs",
           "aliases_seen": [
+            "RESTful APIs",
             "RESTful APIs"
           ],
           "source_refs": [
@@ -1002,7 +998,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "GraphQL (Apollo Server)"
+              "excerpt": "GraphQL"
             }
           ]
         },
@@ -1013,7 +1009,18 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "GraphQL (Apollo Server)"
+              "excerpt": "Apollo Server"
+            }
+          ]
+        },
+        {
+          "name": "WebSockets",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "WebSockets"
             }
           ]
         },
@@ -1024,7 +1031,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "WebSockets (Socket.IO)"
+              "excerpt": "Socket.IO"
             }
           ]
         },
@@ -1062,7 +1069,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Databases: MongoDB"
+              "excerpt": "MongoDB"
             }
           ]
         },
@@ -1100,17 +1107,6 @@
               "excerpt": "Redis"
             }
           ]
-        },
-        {
-          "name": "Redis Session Management",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Redis Session Management"
-            }
-          ]
         }
       ]
     },
@@ -1124,7 +1120,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS (SQS, EC2"
+              "excerpt": "AWS"
             }
           ]
         },
@@ -1135,7 +1131,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS SQS"
+              "excerpt": "SQS"
             }
           ]
         },
@@ -1146,7 +1142,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS EC2"
+              "excerpt": "EC2"
             }
           ]
         },
@@ -1157,7 +1153,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS CloudWatch"
+              "excerpt": "CloudWatch"
             }
           ]
         },
@@ -1168,7 +1164,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS CodeBuild"
+              "excerpt": "CodeBuild"
             }
           ]
         },
@@ -1179,7 +1175,7 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "AWS Secrets Manager"
+              "excerpt": "Secrets Manager"
             }
           ]
         },
@@ -1204,45 +1200,34 @@
               "excerpt": "Git"
             }
           ]
-        },
-        {
-          "name": "GitHub Actions",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "GitHub Actions"
-            }
-          ]
-        },
-        {
-          "name": "Webpack",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Webpack"
-            }
-          ]
-        },
-        {
-          "name": "Vite",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Vite"
-            }
-          ]
         }
       ]
     },
     {
-      "category": "Testing",
+      "category": "Tools",
       "items": [
+        {
+          "name": "Pino",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Pino"
+            }
+          ]
+        },
+        {
+          "name": "Sentry",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Sentry"
+            }
+          ]
+        },
         {
           "name": "Jest",
           "aliases_seen": [],
@@ -1250,59 +1235,10 @@
             {
               "source_file": "backend_resume.pdf",
               "page_number": 1,
-              "excerpt": "Testing: Jest"
+              "excerpt": "Jest"
             }
           ]
         },
-        {
-          "name": "TDD",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "TDD"
-            }
-          ]
-        },
-        {
-          "name": "Unit Testing",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Unit Testing"
-            }
-          ]
-        },
-        {
-          "name": "Integration Testing",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Integration Testing"
-            }
-          ]
-        },
-        {
-          "name": "React Testing Library",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "frontend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "React Testing Library"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "category": "Tools & Practices",
-      "items": [
         {
           "name": "Claude",
           "aliases_seen": [],
@@ -1324,150 +1260,6 @@
               "excerpt": "OpenAI Codex"
             }
           ]
-        },
-        {
-          "name": "AI-Assisted Development",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "AI-Assisted Development"
-            }
-          ]
-        },
-        {
-          "name": "Agile",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Agile"
-            }
-          ]
-        },
-        {
-          "name": "Scrum",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Scrum"
-            }
-          ]
-        },
-        {
-          "name": "Code Reviews",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Code Reviews"
-            }
-          ]
-        },
-        {
-          "name": "Technical Mentorship",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Technical Mentorship"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "category": "Observability",
-      "items": [
-        {
-          "name": "Pino Structured Logging",
-          "aliases_seen": [
-            "Pino Logging"
-          ],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Pino Structured Logging"
-            }
-          ]
-        },
-        {
-          "name": "Sentry",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Sentry"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "category": "API Design and Security",
-      "items": [
-        {
-          "name": "Swagger / OpenAPI",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Swagger / OpenAPI"
-            }
-          ]
-        },
-        {
-          "name": "Rate Limiting",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Rate Limiting"
-            }
-          ]
-        },
-        {
-          "name": "Request Validation",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "Request Validation"
-            }
-          ]
-        },
-        {
-          "name": "JWT Authentication",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "JWT Authentication"
-            }
-          ]
-        },
-        {
-          "name": "RBAC",
-          "aliases_seen": [],
-          "source_refs": [
-            {
-              "source_file": "backend_resume.pdf",
-              "page_number": 1,
-              "excerpt": "RBAC"
-            }
-          ]
         }
       ]
     }
@@ -1476,7 +1268,7 @@
     {
       "id": "ach-1",
       "title": "Reduced production bugs by 40% through TDD",
-      "description": "Reduced production bugs by 40% through TDD.",
+      "description": "Reduced production bugs by 40% through Test-Driven Development.",
       "date": null,
       "issuer": null,
       "source_refs": [
@@ -1518,8 +1310,8 @@
     },
     {
       "id": "ach-3",
-      "title": "Reduced Mean Time to Detection (MTTD) for critical bugs by 50%",
-      "description": "Integrated Sentry error monitoring with custom alerting, reducing Mean Time to Detection (MTTD) for critical bugs by 50%.",
+      "title": "Reduced Mean Time to Detection (MTTD) by 50%",
+      "description": "Integrated Sentry error monitoring with custom alerting, reducing MTTD for critical bugs by 50%.",
       "date": null,
       "issuer": null,
       "source_refs": [
@@ -1572,7 +1364,7 @@
       "id": "edu-2",
       "institution": "Gujarat University, Ahmedabad, India",
       "degree": "Bachelor of Computer Applications (BCA)",
-      "field_of_study": null,
+      "field_of_study": "Computer Applications",
       "start_date": "Jul 2015",
       "end_date": "May 2018",
       "details": [],
@@ -1652,34 +1444,6 @@
         "RESTful APIs"
       ],
       "note": ""
-    },
-    {
-      "canonical": "React-Flow",
-      "variants_seen": [
-        "React Flow"
-      ],
-      "note": ""
-    },
-    {
-      "canonical": "Material-UI",
-      "variants_seen": [
-        "Material UI"
-      ],
-      "note": ""
-    },
-    {
-      "canonical": "Nivo Charts",
-      "variants_seen": [
-        "NivoCharts"
-      ],
-      "note": ""
-    },
-    {
-      "canonical": "Pino Structured Logging",
-      "variants_seen": [
-        "Pino Logging"
-      ],
-      "note": ""
     }
   ],
   "conflicts": [
@@ -1687,7 +1451,7 @@
       "id": "conflict-1",
       "category": "profile",
       "field_or_entity": "Headline",
-      "description": "Backend resume uses 'Senior Backend Engineer (Node.js)', frontend uses 'Senior Frontend Engineer | React | Next.js | TypeScript', fullstack uses 'Senior Full Stack Software Developer'.",
+      "description": "Backend resume lists 'Senior Backend Engineer (Node.js)', frontend lists 'Senior Frontend Engineer | React | Next.js | TypeScript', fullstack lists 'Senior Full Stack Software Developer'.",
       "values": [
         {
           "value": "Senior Backend Engineer (Node.js)",
@@ -1713,8 +1477,8 @@
     {
       "id": "conflict-2",
       "category": "metric",
-      "field_or_entity": "Lighthouse score improvement at Lucent Innovation",
-      "description": "Backend and fullstack resumes state Lighthouse scores from 55 to 80+, frontend states 55 to 85+.",
+      "field_or_entity": "Lighthouse score improvement",
+      "description": "Backend and fullstack resumes state Lighthouse scores improved from 55 to 80+, frontend resume states 55 to 85+.",
       "values": [
         {
           "value": "55 to 80+",
@@ -1725,8 +1489,8 @@
         {
           "value": "55 to 85+",
           "source_file": "frontend_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Lighthouse scores from 55 to 85+"
+          "page_number": 1,
+          "excerpt": "Lighthouse scores of 85+"
         },
         {
           "value": "55 to 80+",
@@ -1736,49 +1500,19 @@
         }
       ],
       "needs_manual_review": true
-    },
-    {
-      "id": "conflict-3",
-      "category": "experience",
-      "field_or_entity": "Job title at Lucent Innovation",
-      "description": "Backend resume lists 'Junior Software Engineer', frontend and fullstack list 'Frontend Engineer'.",
-      "values": [
-        {
-          "value": "Junior Software Engineer",
-          "source_file": "backend_resume.pdf",
-          "page_number": 1,
-          "excerpt": "Junior Software Engineer, Lucent Innovation"
-        },
-        {
-          "value": "Frontend Engineer",
-          "source_file": "frontend_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Frontend Engineer | Lucent Innovation"
-        },
-        {
-          "value": "Frontend Engineer",
-          "source_file": "fullstack_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Frontend Engineer, Lucent Innovation"
-        }
-      ],
-      "needs_manual_review": true
     }
   ],
   "warnings": [
-    "Phone number formatting varies slightly across resumes (+91 79841 37059 vs +91 7984 137059).",
-    "Portfolio link appears only in frontend resume; backend and fullstack list 'Portfolio' without a URL.",
+    "Phone number formatting varies slightly across resumes (+91 79841 37059 vs +91 7984 137059) but appears to be the same number.",
+    "Backend resume end date for AppVentory role is listed as Aug 2026, which is a future date relative to typical resume creation; recorded as stated.",
+    "Excerpt at experience[0].responsibilities[12] not found verbatim in 'frontend_resume.pdf' p.1: \"Integrated Claude and OpenAI Codex\"",
     "Excerpt at experience[1].responsibilities[7] not found verbatim in 'frontend_resume.pdf' p.2: \"cutting UI development time by 35%\"",
-    "Excerpt at experience[2] not found verbatim in 'backend_resume.pdf' p.1: \"Tech: JavaScript, Node.js\"",
+    "Excerpt at experience[2] not found verbatim in 'backend_resume.pdf' p.1: \"Junior Software Engineer, Lucent Innovation\"",
     "Excerpt at experience[2].responsibilities[0] not found verbatim in 'backend_resume.pdf' p.1: \"Developed RESTful CRUD APIs\"",
     "Excerpt at experience[2].responsibilities[1] not found verbatim in 'backend_resume.pdf' p.1: \"Raised e-commerce Lighthouse scores\"",
     "Excerpt at experience[2].responsibilities[2] not found verbatim in 'backend_resume.pdf' p.1: \"Reduced redundant network calls\"",
-    "Excerpt at skills[0].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"Languages: TypeScript, JavaScript, SQL\"",
-    "Excerpt at skills[4].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"AWS EC2\"",
-    "Excerpt at skills[4].items[3] not found verbatim in 'backend_resume.pdf' p.1: \"AWS CloudWatch\"",
-    "Excerpt at conflicts[1].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Lighthouse scores from 55 to 80+\"",
-    "Excerpt at conflicts[1].values[1] not found verbatim in 'frontend_resume.pdf' p.2: \"Lighthouse scores from 55 to 85+\"",
-    "Excerpt at conflicts[2].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Junior Software Engineer, Lucent Innovation\""
+    "Excerpt at skills[1].items[0] not found verbatim in 'backend_resume.pdf' p.1: \"React\"",
+    "Excerpt at conflicts[1].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Lighthouse scores from 55 to 80+\""
   ],
   "source_references": [
     {
@@ -1820,19 +1554,19 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Tech: TypeScript, Node.js",
+      "excerpt": "Senior Software Engineer, AppVentory",
       "claim_path": "experience[0]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Stack: TypeScript, Next.js",
+      "excerpt": "Senior Software Engineer | AppVentory",
       "claim_path": "experience[0]"
     },
     {
       "source_file": "fullstack_resume.pdf",
-      "page_number": 2,
-      "excerpt": "Tech: TypeScript, Node.js",
+      "page_number": 1,
+      "excerpt": "Senior Software Engineer, AppVentory",
       "claim_path": "experience[0]"
     },
     {
@@ -1896,15 +1630,21 @@
       "claim_path": "experience[0].responsibilities[3]"
     },
     {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "improving query response times",
+      "claim_path": "experience[0].responsibilities[3]"
+    },
+    {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "centralized structured JSON logging with Pino",
+      "excerpt": "centralized structured JSON logging",
       "claim_path": "experience[0].responsibilities[4]"
     },
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "centralized structured JSON logging with Pino",
+      "excerpt": "centralized structured JSON logging",
       "claim_path": "experience[0].responsibilities[4]"
     },
     {
@@ -1928,13 +1668,13 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Automated application builds with AWS CodeBuild",
+      "excerpt": "Automated application builds",
       "claim_path": "experience[0].responsibilities[6]"
     },
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "Automated React application builds with AWS CodeBuild",
+      "excerpt": "Automated React application builds",
       "claim_path": "experience[0].responsibilities[6]"
     },
     {
@@ -1982,13 +1722,13 @@
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Set up and maintained GitHub Actions CI/CD",
+      "excerpt": "Set up and maintained GitHub Actions",
       "claim_path": "experience[0].responsibilities[11]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Integrated Claude (Anthropic) and OpenAI Codex",
+      "excerpt": "Integrated Claude and OpenAI Codex",
       "claim_path": "experience[0].responsibilities[12]"
     },
     {
@@ -2006,37 +1746,43 @@
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "adding request-level audit logs",
+      "excerpt": "centralized structured JSON logging",
       "claim_path": "experience[0].responsibilities[15]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Automated React application builds",
+      "claim_path": "experience[0].responsibilities[16]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Tech: TypeScript, Node.js",
+      "excerpt": "Software Engineer, Magenta Connect",
       "claim_path": "experience[1]"
     },
     {
       "source_file": "frontend_resume.pdf",
-      "page_number": 2,
-      "excerpt": "Stack: TypeScript, React",
+      "page_number": 1,
+      "excerpt": "Software Engineer | Magenta Connect",
       "claim_path": "experience[1]"
     },
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "Tech: TypeScript, Node.js",
+      "excerpt": "Software Engineer, Magenta Connect",
       "claim_path": "experience[1]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Implemented Redis-backed JWT session",
+      "excerpt": "Redis-backed JWT session authentication",
       "claim_path": "experience[1].responsibilities[0]"
     },
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "Implemented Redis-backed JWT session",
+      "excerpt": "Redis-backed JWT session authentication",
       "claim_path": "experience[1].responsibilities[0]"
     },
     {
@@ -2180,19 +1926,19 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Tech: JavaScript, Node.js",
+      "excerpt": "Junior Software Engineer, Lucent Innovation",
       "claim_path": "experience[2]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 2,
-      "excerpt": "Stack: JavaScript, React",
+      "excerpt": "Frontend Engineer | Lucent Innovation",
       "claim_path": "experience[2]"
     },
     {
       "source_file": "fullstack_resume.pdf",
       "page_number": 2,
-      "excerpt": "Tech: JavaScript, React",
+      "excerpt": "Frontend Engineer, Lucent Innovation",
       "claim_path": "experience[2]"
     },
     {
@@ -2210,7 +1956,7 @@
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 2,
-      "excerpt": "improving Lighthouse scores from 55",
+      "excerpt": "improving Lighthouse scores from 55 to 80+",
       "claim_path": "experience[2].responsibilities[1]"
     },
     {
@@ -2258,7 +2004,7 @@
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 2,
-      "excerpt": "TypeScript, Chrome Extension API",
+      "excerpt": "User Productivity Chrome Extension",
       "claim_path": "projects[0]"
     },
     {
@@ -2270,7 +2016,7 @@
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 2,
-      "excerpt": "Next.js, TypeScript, Tailwind CSS",
+      "excerpt": "Portfolio Website",
       "claim_path": "projects[1]"
     },
     {
@@ -2282,103 +2028,91 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Languages: TypeScript",
+      "excerpt": "TypeScript",
       "claim_path": "skills[0].items[0]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "JavaScript (ES6+)",
+      "excerpt": "JavaScript",
       "claim_path": "skills[0].items[1]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Languages: TypeScript, JavaScript, SQL",
+      "excerpt": "SQL",
       "claim_path": "skills[0].items[2]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Frameworks: React.js",
+      "excerpt": "HTML5",
+      "claim_path": "skills[0].items[3]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "CSS3",
+      "claim_path": "skills[0].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "React",
       "claim_path": "skills[1].items[0]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Frameworks: React.js, Next.js",
+      "excerpt": "Next.js",
       "claim_path": "skills[1].items[1]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "HTML5, CSS3, SCSS",
+      "excerpt": "Redux Toolkit",
       "claim_path": "skills[1].items[2]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "HTML5, CSS3, SCSS",
+      "excerpt": "React Query",
       "claim_path": "skills[1].items[3]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "HTML5, CSS3, SCSS",
+      "excerpt": "React-Flow",
       "claim_path": "skills[1].items[4]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Redux Toolkit",
+      "excerpt": "react-window",
       "claim_path": "skills[1].items[5]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "React Query",
+      "excerpt": "Material-UI",
       "claim_path": "skills[1].items[6]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "React-Flow",
+      "excerpt": "Tailwind CSS",
       "claim_path": "skills[1].items[7]"
     },
     {
       "source_file": "frontend_resume.pdf",
       "page_number": 1,
-      "excerpt": "react-window",
-      "claim_path": "skills[1].items[8]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Material-UI",
-      "claim_path": "skills[1].items[9]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Tailwind CSS",
-      "claim_path": "skills[1].items[10]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
       "excerpt": "Nivo Charts",
-      "claim_path": "skills[1].items[11]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "WebSockets, RBAC",
-      "claim_path": "skills[1].items[12]"
+      "claim_path": "skills[1].items[8]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Backend: Node.js",
+      "excerpt": "Node.js",
       "claim_path": "skills[2].items[0]"
     },
     {
@@ -2396,37 +2130,43 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "GraphQL (Apollo Server)",
+      "excerpt": "GraphQL",
       "claim_path": "skills[2].items[3]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "GraphQL (Apollo Server)",
+      "excerpt": "Apollo Server",
       "claim_path": "skills[2].items[4]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "WebSockets (Socket.IO)",
+      "excerpt": "WebSockets",
       "claim_path": "skills[2].items[5]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Puppeteer",
+      "excerpt": "Socket.IO",
       "claim_path": "skills[2].items[6]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Cron Jobs",
+      "excerpt": "Puppeteer",
       "claim_path": "skills[2].items[7]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Databases: MongoDB",
+      "excerpt": "Cron Jobs",
+      "claim_path": "skills[2].items[8]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "MongoDB",
       "claim_path": "skills[3].items[0]"
     },
     {
@@ -2450,43 +2190,37 @@
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Redis Session Management",
-      "claim_path": "skills[3].items[4]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "AWS (SQS, EC2",
+      "excerpt": "AWS",
       "claim_path": "skills[4].items[0]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "AWS SQS",
+      "excerpt": "SQS",
       "claim_path": "skills[4].items[1]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "AWS EC2",
+      "excerpt": "EC2",
       "claim_path": "skills[4].items[2]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "AWS CloudWatch",
+      "excerpt": "CloudWatch",
       "claim_path": "skills[4].items[3]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "AWS CodeBuild",
+      "excerpt": "CodeBuild",
       "claim_path": "skills[4].items[4]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "AWS Secrets Manager",
+      "excerpt": "Secrets Manager",
       "claim_path": "skills[4].items[5]"
     },
     {
@@ -2502,136 +2236,34 @@
       "claim_path": "skills[4].items[7]"
     },
     {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "GitHub Actions",
-      "claim_path": "skills[4].items[8]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Webpack",
-      "claim_path": "skills[4].items[9]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Vite",
-      "claim_path": "skills[4].items[10]"
-    },
-    {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Testing: Jest",
+      "excerpt": "Pino",
       "claim_path": "skills[5].items[0]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "TDD",
+      "excerpt": "Sentry",
       "claim_path": "skills[5].items[1]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Unit Testing",
+      "excerpt": "Jest",
       "claim_path": "skills[5].items[2]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
-      "excerpt": "Integration Testing",
-      "claim_path": "skills[5].items[3]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "React Testing Library",
-      "claim_path": "skills[5].items[4]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
       "excerpt": "Claude",
-      "claim_path": "skills[6].items[0]"
+      "claim_path": "skills[5].items[3]"
     },
     {
       "source_file": "backend_resume.pdf",
       "page_number": 1,
       "excerpt": "OpenAI Codex",
-      "claim_path": "skills[6].items[1]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "AI-Assisted Development",
-      "claim_path": "skills[6].items[2]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Agile",
-      "claim_path": "skills[6].items[3]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Scrum",
-      "claim_path": "skills[6].items[4]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Code Reviews",
-      "claim_path": "skills[6].items[5]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Technical Mentorship",
-      "claim_path": "skills[6].items[6]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Pino Structured Logging",
-      "claim_path": "skills[7].items[0]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Sentry",
-      "claim_path": "skills[7].items[1]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Swagger / OpenAPI",
-      "claim_path": "skills[8].items[0]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Rate Limiting",
-      "claim_path": "skills[8].items[1]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Request Validation",
-      "claim_path": "skills[8].items[2]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "JWT Authentication",
-      "claim_path": "skills[8].items[3]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "RBAC",
-      "claim_path": "skills[8].items[4]"
+      "claim_path": "skills[5].items[4]"
     },
     {
       "source_file": "backend_resume.pdf",
@@ -2743,8 +2375,8 @@
     },
     {
       "source_file": "frontend_resume.pdf",
-      "page_number": 2,
-      "excerpt": "Lighthouse scores from 55 to 85+",
+      "page_number": 1,
+      "excerpt": "Lighthouse scores of 85+",
       "claim_path": "conflicts[1].values[1]"
     },
     {
@@ -2752,24 +2384,6 @@
       "page_number": 2,
       "excerpt": "Lighthouse scores from 55 to 80+",
       "claim_path": "conflicts[1].values[2]"
-    },
-    {
-      "source_file": "backend_resume.pdf",
-      "page_number": 1,
-      "excerpt": "Junior Software Engineer, Lucent Innovation",
-      "claim_path": "conflicts[2].values[0]"
-    },
-    {
-      "source_file": "frontend_resume.pdf",
-      "page_number": 2,
-      "excerpt": "Frontend Engineer | Lucent Innovation",
-      "claim_path": "conflicts[2].values[1]"
-    },
-    {
-      "source_file": "fullstack_resume.pdf",
-      "page_number": 2,
-      "excerpt": "Frontend Engineer, Lucent Innovation",
-      "claim_path": "conflicts[2].values[2]"
     }
   ],
   "raw_sources": [

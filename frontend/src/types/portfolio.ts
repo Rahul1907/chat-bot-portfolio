@@ -42,12 +42,33 @@ export interface ProjectItem {
   isPlaceholder?: boolean;
 }
 
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  field_of_study?: string | null;
+  duration: string;
+  details?: string[];
+}
+
+export interface ProfileConflict {
+  id: string;
+  field_or_entity: string;
+  description: string;
+  values: Array<{
+    value: string;
+    source_file: string;
+    page_number: number;
+  }>;
+}
+
 export interface ProfileSummary {
   name: string;
   title: string;
   introduction: string;
   location?: string | null;
   email?: string | null;
+  phone?: string | null;
   links?: Array<{ label: string; url: string }>;
 }
 
@@ -56,6 +77,8 @@ export interface PortfolioData {
   experience: ExperienceItem[];
   skills: SkillGroup[];
   projects: ProjectItem[];
+  education?: EducationItem[];
+  conflicts?: ProfileConflict[];
   sourceFiles?: string[];
   generatedAt?: string | null;
   isPlaceholder: boolean;

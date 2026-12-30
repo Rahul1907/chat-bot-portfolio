@@ -111,7 +111,13 @@ uvicorn app.main:app --reload
 Endpoints:
 - `GET /health`
 - `GET /api/knowledge-base/status`
-- `POST /api/chat` with body `{"message": "...", "history": []}` (intentionally has **no** resume selector).
+- `POST /api/chat` with body `{"message": "...", "history": []}` (no resume selector)
+- `GET /api/v1/health`
+- `GET /api/v1/resume` (returns consolidated resume KB for the frontend)
+- `POST /api/v1/chat/message` with body `{"message": "...", "conversation_history": []}` (returns `reply`, `evidence`, `sources`)
+- `POST /api/v1/analyze/text` with `{"job_description": "...", "include_resume_comparison": false}`
+- `POST /api/v1/analyze/url` with `{"url": "https://...", "include_resume_comparison": false}`
+- `POST /api/v1/analyze/pdf` (`multipart/form-data` with `file` and `include_resume_comparison`)
 
 ## Running Tests (offline)
 

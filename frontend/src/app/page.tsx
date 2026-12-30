@@ -1,5 +1,5 @@
-import { PortfolioShell } from "@/components/portfolio-shell";
+import { ChatView } from "@/components/chat-view";
 
 export default function HomePage() {
-  return <PortfolioShell />;
+  return <ChatView />;
 }

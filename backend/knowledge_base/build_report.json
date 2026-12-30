@@ -1,7 +1,7 @@
 {
   "status": "success",
-  "started_at": "2026-12-30T07:33:25.169364+00:00",
-  "completed_at": "2026-12-30T07:35:11.625936+00:00",
+  "started_at": "2026-12-30T08:02:52.063753+00:00",
+  "completed_at": "2026-12-30T08:04:25.089845+00:00",
   "resumes_dir": "C:\\Projects\\chat-bot-portfolio\\backend\\resumes",
   "output_dir": "C:\\Projects\\chat-bot-portfolio\\backend\\knowledge_base",
   "llm_provider": "nvidia",
@@ -42,7 +42,7 @@
       "id": "conflict-1",
       "category": "profile",
       "field_or_entity": "Headline",
-      "description": "Backend resume uses 'Senior Backend Engineer (Node.js)', frontend uses 'Senior Frontend Engineer | React | Next.js | TypeScript', fullstack uses 'Senior Full Stack Software Developer'.",
+      "description": "Backend resume lists 'Senior Backend Engineer (Node.js)', frontend lists 'Senior Frontend Engineer | React | Next.js | TypeScript', fullstack lists 'Senior Full Stack Software Developer'.",
       "values": [
         {
           "value": "Senior Backend Engineer (Node.js)",
@@ -68,8 +68,8 @@
     {
       "id": "conflict-2",
       "category": "metric",
-      "field_or_entity": "Lighthouse score improvement at Lucent Innovation",
-      "description": "Backend and fullstack resumes state Lighthouse scores from 55 to 80+, frontend states 55 to 85+.",
+      "field_or_entity": "Lighthouse score improvement",
+      "description": "Backend and fullstack resumes state Lighthouse scores improved from 55 to 80+, frontend resume states 55 to 85+.",
       "values": [
         {
           "value": "55 to 80+",
@@ -80,8 +80,8 @@
         {
           "value": "55 to 85+",
           "source_file": "frontend_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Lighthouse scores from 55 to 85+"
+          "page_number": 1,
+          "excerpt": "Lighthouse scores of 85+"
         },
         {
           "value": "55 to 80+",
@@ -91,58 +91,28 @@
         }
       ],
       "needs_manual_review": true
-    },
-    {
-      "id": "conflict-3",
-      "category": "experience",
-      "field_or_entity": "Job title at Lucent Innovation",
-      "description": "Backend resume lists 'Junior Software Engineer', frontend and fullstack list 'Frontend Engineer'.",
-      "values": [
-        {
-          "value": "Junior Software Engineer",
-          "source_file": "backend_resume.pdf",
-          "page_number": 1,
-          "excerpt": "Junior Software Engineer, Lucent Innovation"
-        },
-        {
-          "value": "Frontend Engineer",
-          "source_file": "frontend_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Frontend Engineer | Lucent Innovation"
-        },
-        {
-          "value": "Frontend Engineer",
-          "source_file": "fullstack_resume.pdf",
-          "page_number": 2,
-          "excerpt": "Frontend Engineer, Lucent Innovation"
-        }
-      ],
-      "needs_manual_review": true
     }
   ],
   "warnings": [
-    "Phone number formatting varies slightly across resumes (+91 79841 37059 vs +91 7984 137059).",
-    "Portfolio link appears only in frontend resume; backend and fullstack list 'Portfolio' without a URL.",
+    "Phone number formatting varies slightly across resumes (+91 79841 37059 vs +91 7984 137059) but appears to be the same number.",
+    "Backend resume end date for AppVentory role is listed as Aug 2026, which is a future date relative to typical resume creation; recorded as stated.",
+    "Excerpt at experience[0].responsibilities[12] not found verbatim in 'frontend_resume.pdf' p.1: \"Integrated Claude and OpenAI Codex\"",
     "Excerpt at experience[1].responsibilities[7] not found verbatim in 'frontend_resume.pdf' p.2: \"cutting UI development time by 35%\"",
-    "Excerpt at experience[2] not found verbatim in 'backend_resume.pdf' p.1: \"Tech: JavaScript, Node.js\"",
+    "Excerpt at experience[2] not found verbatim in 'backend_resume.pdf' p.1: \"Junior Software Engineer, Lucent Innovation\"",
     "Excerpt at experience[2].responsibilities[0] not found verbatim in 'backend_resume.pdf' p.1: \"Developed RESTful CRUD APIs\"",
     "Excerpt at experience[2].responsibilities[1] not found verbatim in 'backend_resume.pdf' p.1: \"Raised e-commerce Lighthouse scores\"",
     "Excerpt at experience[2].responsibilities[2] not found verbatim in 'backend_resume.pdf' p.1: \"Reduced redundant network calls\"",
-    "Excerpt at skills[0].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"Languages: TypeScript, JavaScript, SQL\"",
-    "Excerpt at skills[4].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"AWS EC2\"",
-    "Excerpt at skills[4].items[3] not found verbatim in 'backend_resume.pdf' p.1: \"AWS CloudWatch\"",
-    "Excerpt at conflicts[1].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Lighthouse scores from 55 to 80+\"",
-    "Excerpt at conflicts[1].values[1] not found verbatim in 'frontend_resume.pdf' p.2: \"Lighthouse scores from 55 to 85+\"",
-    "Excerpt at conflicts[2].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Junior Software Engineer, Lucent Innovation\""
+    "Excerpt at skills[1].items[0] not found verbatim in 'backend_resume.pdf' p.1: \"React\"",
+    "Excerpt at conflicts[1].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Lighthouse scores from 55 to 80+\""
   ],
   "counts": {
     "experience_count": 3,
     "project_count": 2,
-    "skill_count": 59,
+    "skill_count": 40,
     "achievement_count": 3,
     "education_count": 2,
-    "conflict_count": 3,
-    "source_reference_count": 165
+    "conflict_count": 2,
+    "source_reference_count": 145
   },
   "error_message": null
 }

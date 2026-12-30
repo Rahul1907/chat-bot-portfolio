@@ -1,38 +1,33 @@
-# Portfolio Frontend — Rahul Khanchandani
+# Portfolio Frontend — Rahul Khanchandani (`rk.`)
 
-Minimalist Next.js App Router portfolio website powered by a single consolidated resume knowledge base, featuring an interactive AI resume chatbot and a recruiter-facing Job Description Analyzer.
+ChatGPT-style AI resume portfolio inspired by [therahulyoudontknow.vercel.app](https://therahulyoudontknow.vercel.app/).
+
+The main screen (`/`) is strictly the **AI resume chatbot** powered by a single consolidated knowledge base. All other sections live on dedicated sidebar navigation routes while keeping your conversation history intact.
+
+## Routes
+- `/` — Pure full-viewport AI resume chatbot (no resume selector, evidence & sources)
+- `/about` — Narrative bio, key-value profile table, education & review notes
+- `/experience` — Timeline of roles, achievements, and tech stacks
+- `/skills` — Normalized skill category cards
+- `/projects` — Selected work cards with highlighted impact pills
+- `/analyzer` — Recruiter Job Description Analyzer (Paste Text / Job URL / Upload PDF)
+- `/contact` — Direct contact links loaded from the consolidated KB
 
 ## Stack
 - Next.js App Router (TypeScript)
-- Tailwind CSS v4
-- shadcn/ui primitives (`new-york`, neutral monochrome palette)
-- Lucide icons
+- Tailwind CSS v4 (dark terminal palette: `#080c10`, `#0d1117`, `#161b22`, `#58a6ff`, `#3fb950`)
+- Typography: `Syne` (display) + `DM Mono` (body/UI)
+- shadcn/ui primitives + Lucide icons
 
 ## Setup
-
-From inside `frontend/`:
-
 ```bash
+cd frontend
 npm install
 copy .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-### Environment Variable
-Configure the backend API URL in `.env.local`:
-
+Set the backend URL in `.env.local`:
 ```env
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
-
-## Backend Endpoints Used
-- `GET /api/v1/health`
-- `GET /api/v1/resume`
-- `POST /api/v1/chat/message` — sends `{ "message": "...", "conversation_history": [] }`
-- `POST /api/v1/analyze/text`
-- `POST /api/v1/analyze/url`
-- `POST /api/v1/analyze/pdf`
-
-When the backend is unavailable, Experience, Skills, and Projects display clearly labeled placeholders without inventing achievements or metrics.

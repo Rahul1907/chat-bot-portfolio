@@ -284,10 +284,49 @@ function normalizeResumePayload(raw: Record<string, unknown>): PortfolioData {
         .filter(Boolean)
     : undefined;
 
+  const educationRaw = Array.isArray(raw.education) ? raw.education : [];
+  const education = educationRaw.map((entry, idx) => {
+    const obj = (entry ?? {}) as Record<string, unknown>;
+    return {
+      id: String(obj.id ?? `edu-${idx + 1}`),
+      institution: String(obj.institution ?? "Institution unspecified"),
+      degree: String(obj.degree ?? "Degree unspecified"),
+      field_of_study:
+        typeof obj.field_of_study === "string" ? obj.field_of_study : null,
+      duration:
+        typeof obj.duration === "string" && obj.duration.trim()
+          ? obj.duration.trim()
+          : formatDateRange(obj.start_date, obj.end_date),
+      details: Array.isArray(obj.details)
+        ? obj.details.map(String).filter(Boolean)
+        : [],
+    };
+  });
+
+  const conflictsRaw = Array.isArray(raw.conflicts) ? raw.conflicts : [];
+  const conflicts = conflictsRaw
+    .filter((c): c is Record<string, unknown> => !!c && typeof c === "object")
+    .map((c, idx) => ({
+      id: String(c.id ?? `conflict-${idx + 1}`),
+      field_or_entity: String(c.field_or_entity ?? "Profile detail"),
+      description: String(c.description ?? ""),
+      values: Array.isArray(c.values)
+        ? c.values
+            .filter((v): v is Record<string, unknown> => !!v && typeof v === "object")
+            .map((v) => ({
+              value: String(v.value ?? ""),
+              source_file: String(v.source_file ?? ""),
+              page_number: typeof v.page_number === "number" ? v.page_number : 1,
+            }))
+        : [],
+    }));
+
   return {
     isPlaceholder: false,
     generatedAt: typeof raw.generated_at === "string" ? raw.generated_at : null,
     sourceFiles: rawSources,
+    education,
+    conflicts,
     profile: {
       name:
         typeof profileObj.full_name === "string" && profileObj.full_name.trim()
@@ -307,6 +346,7 @@ function normalizeResumePayload(raw: Record<string, unknown>): PortfolioData {
           : PLACEHOLDER_PORTFOLIO.profile.introduction,
       location: typeof profileObj.location === "string" ? profileObj.location : null,
       email: typeof profileObj.email === "string" ? profileObj.email : null,
+      phone: typeof profileObj.phone === "string" ? profileObj.phone : null,
       links: Array.isArray(profileObj.links)
         ? profileObj.links
             .filter((l): l is Record<string, unknown> => !!l && typeof l === "object")

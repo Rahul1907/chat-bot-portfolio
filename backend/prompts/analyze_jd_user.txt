@@ -1,0 +1,11 @@
+Analyze the following job description against the candidate's consolidated knowledge base.
+
+<job_description>
+{job_description}
+</job_description>
+
+<consolidated_knowledge_base>
+{knowledge_base}
+</consolidated_knowledge_base>
+
+{comparison_block}

@@ -618,7 +618,7 @@ def test_nvidia_provider_base_url_thinking_strip_and_fallback(
     assert len(requests_seen) == 2
     assert requests_seen[0][0] == "https://integrate.api.nvidia.com/v1/chat/completions"
     assert requests_seen[0][1]["Authorization"] == "Bearer nvapi-test"
-    assert requests_seen[0][2]["max_tokens"] == 8192
+    assert requests_seen[0][2]["max_tokens"] == 81920
     assert requests_seen[0][2]["response_format"] == {"type": "json_object"}
     assert requests_seen[0][2]["chat_template_kwargs"] == {"enable_thinking": False}
     assert "response_format" not in requests_seen[1][2]
@@ -667,7 +667,7 @@ def test_nvidia_reports_reasoning_token_exhaustion(
     provider = NvidiaProvider(
         api_key="nvapi-test",
         model="nvidia/nemotron-3.5-super-vl-120b-a12b",
-        # max_tokens=8192,
+        max_tokens=81920,
         max_retries=0,
     )
     with pytest.raises(LLMProviderError, match="reasoning/thinking"):
@@ -676,5 +676,155 @@ def test_nvidia_reports_reasoning_token_exhaustion(
             user_prompt="Resume text",
             response_model=ConsolidatedResumeDraft,
         )
+
+
+def test_v1_endpoints_resume_chat_and_jd_analyzer(tmp_path: Path) -> None:
+    """Verify all /api/v1/* endpoints expected by the Next.js frontend."""
+    from app.jd_analyzer import JobDescriptionAnalyzer
+
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+    assert (
+        build_knowledge_base(
+            settings,
+            llm_provider=FakeLLMProvider(
+                structured_response=json.dumps(_valid_draft_payload())
+            ),
+        )[0].status
+        == "success"
+    )
+
+    chat_payload = {
+        "reply": "Alex built React dashboards and FastAPI services.",
+        "evidence": ["Built React dashboards at Acme Corp."],
+        "sources": [
+            {
+                "source_file": "frontend_resume.pdf",
+                "page_number": 1,
+                "excerpt": "Built React dashboards",
+            },
+            {
+                "source_file": "hallucinated.pdf",
+                "page_number": 1,
+                "excerpt": "should be filtered out",
+            },
+        ],
+    }
+    chat_llm = FakeLLMProvider(structured_response=json.dumps(chat_payload))
+    chat_service = PortfolioChatService(settings, llm_provider=chat_llm)
+
+    analysis_payload = {
+        "overall_match_score": 82,
+        "summary": "Strong React and FastAPI overlap.",
+        "matching_skills": ["React", "FastAPI", "PostgreSQL"],
+        "partial_matches": ["Cloud deployment experience not detailed"],
+        "missing_or_unverified": ["Kubernetes"],
+        "relevant_experience_and_projects": [
+            {
+                "title": "DevTrack",
+                "type": "project",
+                "relevance": "Built with React and FastAPI.",
+            }
+        ],
+        "improvement_suggestions": ["Clarify Kubernetes experience if applicable."],
+        "resume_comparisons": [
+            {
+                "resume_name": "fullstack_resume.pdf",
+                "match_score": 85,
+                "strengths": ["Covers both React and FastAPI"],
+                "gaps": ["Missing Kubernetes"],
+                "notes": "Best fit for this role.",
+            }
+        ],
+    }
+    jd_llm = FakeLLMProvider(structured_response=json.dumps(analysis_payload))
+    analyzer = JobDescriptionAnalyzer(
+        settings, kb_loader=chat_service.get_kb_loader(), llm_provider=jd_llm
+    )
+
+    client = TestClient(
+        create_app(settings=settings, chat_service=chat_service, jd_analyzer=analyzer)
+    )
+
+    # 1. GET /api/v1/health
+    health = client.get("/api/v1/health")
+    assert health.status_code == 200
+    assert health.json()["knowledge_base_ready"] is True
+
+    # 2. GET /api/v1/resume (omits raw page text from browser payload)
+    resume = client.get("/api/v1/resume")
+    assert resume.status_code == 200
+    resume_data = resume.json()
+    assert resume_data["profile"]["full_name"] == "Alex Rivera"
+    assert "pages" not in resume_data["raw_sources"][0]
+
+    # 3. POST /api/v1/chat/message (filters out unknown source citations)
+    chat_resp = client.post(
+        "/api/v1/chat/message",
+        json={"message": "What has Alex built?", "conversation_history": []},
+    )
+    assert chat_resp.status_code == 200
+    body = chat_resp.json()
+    assert body["evidence"] == ["Built React dashboards at Acme Corp."]
+    assert [s["source_file"] for s in body["sources"]] == ["frontend_resume.pdf"]
+
+    # Rejects resume selector field
+    assert (
+        client.post(
+            "/api/v1/chat/message",
+            json={
+                "message": "Hi",
+                "conversation_history": [],
+                "resume_type": "backend",
+            },
+        ).status_code
+        == 422
+    )
+
+    # 4. POST /api/v1/analyze/text (without comparison strips comparisons + omits raw resumes)
+    jd_no_cmp = client.post(
+        "/api/v1/analyze/text",
+        json={
+            "job_description": "Seeking a Senior Full Stack Engineer skilled in React, FastAPI, PostgreSQL, and Kubernetes.",
+            "include_resume_comparison": False,
+        },
+    )
+    assert jd_no_cmp.status_code == 200
+    assert jd_no_cmp.json()["resume_comparisons"] == []
+    assert "<original_resumes>" not in jd_llm.last_user_prompt
+
+    # 5. POST /api/v1/analyze/text (with comparison includes original resumes)
+    jd_with_cmp = client.post(
+        "/api/v1/analyze/text",
+        json={
+            "job_description": "Seeking a Senior Full Stack Engineer skilled in React, FastAPI, PostgreSQL, and Kubernetes.",
+            "include_resume_comparison": True,
+        },
+    )
+    assert jd_with_cmp.status_code == 200
+    assert len(jd_with_cmp.json()["resume_comparisons"]) == 1
+    assert "<original_resumes>" in jd_llm.last_user_prompt
+
+    # 6. POST /api/v1/analyze/pdf
+    pdf_path = tmp_path / "sample_jd.pdf"
+    _create_pdf(
+        pdf_path,
+        ["Senior Full Stack Engineer role requiring React, FastAPI, and PostgreSQL experience."],
+    )
+    pdf_resp = client.post(
+        "/api/v1/analyze/pdf",
+        files={"file": ("sample_jd.pdf", pdf_path.read_bytes(), "application/pdf")},
+        data={"include_resume_comparison": "false"},
+    )
+    assert pdf_resp.status_code == 200
+    assert pdf_resp.json()["overall_match_score"] == 82
+
+    # 7. POST /api/v1/analyze/url rejects localhost/private URLs
+    bad_url = client.post(
+        "/api/v1/analyze/url",
+        json={"url": "http://127.0.0.1:9999/secret", "include_resume_comparison": False},
+    )
+    assert bad_url.status_code == 400
+
 
 

@@ -436,3 +436,117 @@ class KnowledgeBaseStatusResponse(BaseModel):
     source_files: list[str] = Field(default_factory=list)
     conflict_count: int = 0
     error: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# 7. Versioned `/api/v1/*` schemas (matching the Next.js portfolio frontend)
+# ---------------------------------------------------------------------------
+
+class V1HealthResponse(BaseModel):
+    """Response for `GET /api/v1/health`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    status: str = "ok"
+    knowledge_base_ready: bool
+    generated_at: str | None = None
+
+
+class V1ChatRequest(BaseModel):
+    """Request payload for `POST /api/v1/chat/message` (no resume selector!)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(min_length=1, max_length=4000)
+    conversation_history: list[ChatMessage] = Field(default_factory=list, max_length=20)
+
+
+class V1ChatSource(BaseModel):
+    """Compact citation returned by `/api/v1/chat/message`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source_file: str
+    page_number: int | None = Field(default=None, ge=1)
+    excerpt: str | None = Field(default=None)
+
+
+class V1ChatStructuredDraft(BaseModel):
+    """Structured LLM output contract for evidence-backed chat responses."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    reply: str
+    evidence: list[str] = Field(default_factory=list)
+    sources: list[V1ChatSource] = Field(default_factory=list)
+
+
+class V1ChatResponse(BaseModel):
+    """Response payload for `POST /api/v1/chat/message`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    reply: str
+    evidence: list[str] = Field(default_factory=list)
+    sources: list[V1ChatSource] = Field(default_factory=list)
+    sources_used: list[str] = Field(default_factory=list)
+    knowledge_base_generated_at: str
+
+
+class AnalyzeTextRequest(BaseModel):
+    """Request payload for `POST /api/v1/analyze/text`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    job_description: str = Field(min_length=20, max_length=40000)
+    include_resume_comparison: bool = False
+
+
+class AnalyzeUrlRequest(BaseModel):
+    """Request payload for `POST /api/v1/analyze/url`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    url: str = Field(min_length=8, max_length=2048)
+    include_resume_comparison: bool = False
+
+
+class RelevantItemMatch(BaseModel):
+    """One experience or project highlighted as relevant to the analyzed JD."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    type: Literal["experience", "project"]
+    relevance: str
+
+
+class ResumeVariantComparison(BaseModel):
+    """Optional fit comparison against one original PDF resume (analyzer only)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    resume_name: str
+    match_score: int = Field(ge=0, le=100)
+    strengths: list[str] = Field(default_factory=list)
+    gaps: list[str] = Field(default_factory=list)
+    notes: str = ""
+
+
+class JobAnalysisResult(BaseModel):
+    """Validated structured response for all `/api/v1/analyze/*` endpoints."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    overall_match_score: int = Field(ge=0, le=100)
+    summary: str = ""
+    matching_skills: list[str] = Field(default_factory=list)
+    partial_matches: list[str] = Field(default_factory=list)
+    missing_or_unverified: list[str] = Field(default_factory=list)
+    relevant_experience_and_projects: list[RelevantItemMatch] = Field(
+        default_factory=list
+    )
+    improvement_suggestions: list[str] = Field(default_factory=list)
+    resume_comparisons: list[ResumeVariantComparison] = Field(default_factory=list)
+    source_title: str | None = None
+
