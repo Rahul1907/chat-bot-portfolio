@@ -1,0 +1,5 @@
+Consolidate the following {document_count} resume PDF(s) into ONE structured professional knowledge base following all system instructions.
+
+Source filenames discovered: {filenames}
+
+{documents_block}

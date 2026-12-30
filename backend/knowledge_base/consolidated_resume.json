@@ -1,0 +1,2834 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-30T07:35:11.625148+00:00",
+  "llm_provider": "nvidia",
+  "llm_model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "profile": {
+    "full_name": "RAHUL KHANCHANDANI",
+    "headline": "Senior Full Stack Software Developer",
+    "summary": "Senior full-stack engineer with 6+ years of experience building scalable, high-performance web applications with React, Next.js, TypeScript, and Node.js. Built a real-time analytics platform with under 200 ms latency, cut peak server CPU from 90% to 30% with an AWS SQS event-driven architecture, and reduced production bugs by 40% through TDD.",
+    "email": "rahul.19797@gmail.com",
+    "phone": "+91 79841 37059",
+    "location": "Ahmedabad, India",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "linkedin.com/in/rahul1907",
+        "source_refs": [
+          {
+            "source_file": "backend_resume.pdf",
+            "page_number": 1,
+            "excerpt": "linkedin.com/in/rahul1907"
+          }
+        ]
+      },
+      {
+        "label": "GitHub",
+        "url": "github.com/Rahul1907",
+        "source_refs": [
+          {
+            "source_file": "backend_resume.pdf",
+            "page_number": 1,
+            "excerpt": "github.com/Rahul1907"
+          }
+        ]
+      },
+      {
+        "label": "Portfolio",
+        "url": "therahulyoudontknow.vercel.app",
+        "source_refs": [
+          {
+            "source_file": "frontend_resume.pdf",
+            "page_number": 1,
+            "excerpt": "therahulyoudontknow.vercel.app"
+          }
+        ]
+      }
+    ],
+    "source_refs": [
+      {
+        "source_file": "backend_resume.pdf",
+        "page_number": 1,
+        "excerpt": "RAHUL KHANCHANDANI"
+      },
+      {
+        "source_file": "frontend_resume.pdf",
+        "page_number": 1,
+        "excerpt": "Rahul Khanchandani"
+      },
+      {
+        "source_file": "fullstack_resume.pdf",
+        "page_number": 1,
+        "excerpt": "RAHUL KHANCHANDANI"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": "exp-1",
+      "company": "AppVentory",
+      "title": "Senior Software Engineer",
+      "location": "Ahmedabad, India",
+      "start_date": "Sep 2023",
+      "end_date": "Aug 2026",
+      "employment_type": null,
+      "responsibilities": [
+        {
+          "text": "Re-architected synchronous Puppeteer PDF generation into an asynchronous AWS SQS pipeline, cutting peak CPU utilization from 90% to 30% (CloudWatch) and keeping the API responsive under load, with reports emailed automatically.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "cut peak CPU utilization from 90% to 30%"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "cutting peak CPU utilization from 90% to 30%"
+            }
+          ]
+        },
+        {
+          "text": "Built server-side WebSocket services with Socket.IO for real-time notifications and live dashboard updates.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built server-side WebSocket services"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built server-side WebSocket services"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built server-side WebSocket services"
+            }
+          ]
+        },
+        {
+          "text": "Introduced GraphQL API with Apollo Server so clients request only the fields they need, reducing over-fetching by 30%.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "reducing over-fetching by 30%"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "reducing over-fetching by 30%"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "reducing over-fetching by 30%"
+            }
+          ]
+        },
+        {
+          "text": "Designed MongoDB collections for analytics data and optimized queries with indexing, reducing server load and improving query response times.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Designed MongoDB collections"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Designed MongoDB collections"
+            }
+          ]
+        },
+        {
+          "text": "Implemented centralized structured JSON logging with Pino across backend services, with request-level audit logs and module-level event and error logs that sped up debugging.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "centralized structured JSON logging with Pino"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "centralized structured JSON logging with Pino"
+            }
+          ]
+        },
+        {
+          "text": "Reached 90%+ test coverage on critical business logic with Jest and TDD, contributing to a 40% reduction in production bugs.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "90%+ test coverage"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "90%+ unit and integration test coverage"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Reached 90%+ test coverage"
+            }
+          ]
+        },
+        {
+          "text": "Automated application builds with AWS CodeBuild and used AWS Secrets Manager to handle secret keys and build-time configuration securely.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Automated application builds with AWS CodeBuild"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Automated React application builds with AWS CodeBuild"
+            }
+          ]
+        },
+        {
+          "text": "Mentored 2 junior engineers through code reviews, pair programming and architectural guidance.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Mentored 2 junior engineers"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Mentored 2 junior engineers"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Mentored 2 junior engineers"
+            }
+          ]
+        },
+        {
+          "text": "Architected and owned the end-to-end frontend of an affiliate link tracking platform — built real-time analytics dashboard and fraud detection UI processing high-volume daily events, directly supporting a new revenue stream.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Architected and owned the end-to-end frontend"
+            }
+          ]
+        },
+        {
+          "text": "Engineered automated lead and deal management workflows with React-Flow visual pipelines, eliminating 60% of manual operations and reducing human error in the sales process.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "eliminating 60% of manual operations"
+            }
+          ]
+        },
+        {
+          "text": "Built and optimized Next.js applications leveraging SSR, SSG, and ISR rendering strategies — achieved Lighthouse scores of 85+ and strong Core Web Vitals (LCP <2.5s, CLS <0.1) through code splitting, lazy loading, and image optimization.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "achieved Lighthouse scores of 85+"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "achieving Lighthouse scores of 85+"
+            }
+          ]
+        },
+        {
+          "text": "Set up and maintained GitHub Actions CI/CD pipelines for automated testing, linting, and deployment across multiple product verticals, reducing manual release effort significantly.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Set up and maintained GitHub Actions CI/CD"
+            }
+          ]
+        },
+        {
+          "text": "Integrated Claude (Anthropic) and OpenAI Codex into daily engineering workflows for AI-assisted code generation, refactoring, and automated documentation.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Integrated Claude (Anthropic) and OpenAI Codex"
+            }
+          ]
+        },
+        {
+          "text": "Built a Chrome Browser Extension for tracking per-domain user time-on-site, delivering granular activity analytics and enriching the platform's user productivity monitoring features.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built a Chrome Browser Extension"
+            }
+          ]
+        },
+        {
+          "text": "Built Next.js applications using SSR, SSG, and ISR, achieving Lighthouse scores of 85+ through code splitting, lazy loading, and image optimization.",
+          "source_refs": [
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built Next.js applications using SSR"
+            }
+          ]
+        },
+        {
+          "text": "Implemented centralized structured JSON logging with Pino across backend services, adding request-level audit logs and module-level event and error logs to speed up debugging.",
+          "source_refs": [
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "adding request-level audit logs"
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "GraphQL",
+        "Socket.IO",
+        "AWS SQS",
+        "AWS EC2",
+        "AWS CloudWatch",
+        "AWS CodeBuild",
+        "AWS Secrets Manager",
+        "Puppeteer",
+        "Pino",
+        "Jest",
+        "Next.js",
+        "React Query",
+        "React-Flow",
+        "GitHub Actions",
+        "Chrome Extension API",
+        "Figma",
+        "Claude",
+        "OpenAI Codex"
+      ],
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Tech: TypeScript, Node.js"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Stack: TypeScript, Next.js"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Tech: TypeScript, Node.js"
+        }
+      ]
+    },
+    {
+      "id": "exp-2",
+      "company": "Magenta Connect Pvt Ltd",
+      "title": "Software Engineer",
+      "location": "Ahmedabad, India",
+      "start_date": "Jul 2021",
+      "end_date": "Sep 2023",
+      "employment_type": null,
+      "responsibilities": [
+        {
+          "text": "Implemented Redis-backed JWT session authentication that validates tokens on every request, giving fast, reliable session management at scale.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Implemented Redis-backed JWT session"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Implemented Redis-backed JWT session"
+            }
+          ]
+        },
+        {
+          "text": "Built backend modules for Role-Based Access Control (RBAC), a Kanban ticketing system and session management, supporting 500+ concurrent users without degradation.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Built backend modules for Role-Based"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Built a Kanban-based ticketing system"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Built a Role-Based Access Control"
+            }
+          ]
+        },
+        {
+          "text": "Wrote MySQL JOIN and aggregation queries to compute sales statistics and enrich records with product data for dashboard APIs.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Wrote MySQL JOIN and aggregation"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Wrote MySQL JOIN and aggregation"
+            }
+          ]
+        },
+        {
+          "text": "Integrated Sentry error monitoring with custom alerting, reducing Mean Time to Detection (MTTD) for critical bugs by 50%.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing Mean Time to Detection"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing Mean Time to Detection"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing Mean Time to Detection"
+            }
+          ]
+        },
+        {
+          "text": "Championed Test-Driven Development with Jest, reducing regression issues by 35%.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing regression issues by 35%"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing regression issues by 35%"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "reducing regression issues by 35%"
+            }
+          ]
+        },
+        {
+          "text": "Served as a core code reviewer, improving code quality and architectural consistency across the team.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Served as a core code reviewer"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Served as core code reviewer"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Served as core code reviewer"
+            }
+          ]
+        },
+        {
+          "text": "Modernized a legacy jQuery/JavaScript codebase to React 16+ with Hooks, Redux Toolkit, and TypeScript — improved overall frontend performance by 40% and significantly reduced bundle size.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "improved overall frontend performance by 40%"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "improving frontend performance by 40%"
+            }
+          ]
+        },
+        {
+          "text": "Designed and implemented a scalable design system of reusable atomic components in collaboration with Figma designs, cutting UI development time for new features by 35% and ensuring visual consistency.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "cutting UI development time by 35%"
+            }
+          ]
+        },
+        {
+          "text": "Handled a data-heavy platform with large record sets; implemented virtual list rendering (windowing) using react-window to display only visible DOM rows, drastically improving scroll performance and reducing initial load times.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "implemented virtual list rendering"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "adding react-window virtualization"
+            }
+          ]
+        },
+        {
+          "text": "Developed interactive KPI dashboards using Nivo Charts; optimized API calls using Intersection Observer-based lazy fetching — chart data loads only when the component enters the viewport, eliminating unnecessary network requests on page load.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Developed interactive KPI dashboards"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Built interactive KPI dashboards"
+            }
+          ]
+        },
+        {
+          "text": "Migrated a legacy jQuery codebase to React with Hooks, Redux Toolkit, and TypeScript, improving frontend performance by 40% and reducing bundle size.",
+          "source_refs": [
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Migrated a legacy jQuery codebase"
+            }
+          ]
+        },
+        {
+          "text": "Fixed an unresponsive, data-heavy screen rendering thousands of DOM elements at once by adding react-window virtualization, improving scroll and initial render performance.",
+          "source_refs": [
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Fixed an unresponsive, data-heavy screen"
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "Express.js",
+        "Redis",
+        "JWT",
+        "MySQL",
+        "Sentry",
+        "Jest",
+        "React",
+        "Redux Toolkit",
+        "Nivo Charts",
+        "react-window",
+        "Figma"
+      ],
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Tech: TypeScript, Node.js"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Stack: TypeScript, React"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Tech: TypeScript, Node.js"
+        }
+      ]
+    },
+    {
+      "id": "exp-3",
+      "company": "Lucent Innovation",
+      "title": "Frontend Engineer",
+      "location": "Ahmedabad, India (Remote)",
+      "start_date": "Aug 2020",
+      "end_date": "Jun 2021",
+      "employment_type": null,
+      "responsibilities": [
+        {
+          "text": "Developed RESTful CRUD APIs with Node.js and Express.js to create, track and update e-commerce orders.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Developed RESTful CRUD APIs"
+            }
+          ]
+        },
+        {
+          "text": "Raised e-commerce Lighthouse scores from 55 to 80+ and improved Core Web Vitals through code splitting, lazy loading and asset optimization.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Raised e-commerce Lighthouse scores"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "improving Lighthouse scores from 55"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Raised e-commerce Lighthouse scores"
+            }
+          ]
+        },
+        {
+          "text": "Reduced redundant network calls with memoization and client-side caching of API responses, and built responsive, mobile-first UIs with debounced search, throttled infinite scroll, and skeleton loading states.",
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Reduced redundant network calls"
+            },
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Reduced redundant network calls"
+            },
+            {
+              "source_file": "fullstack_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Reduced redundant network calls"
+            }
+          ]
+        },
+        {
+          "text": "Implemented advanced UX patterns including debounced search, infinite scroll with throttle, and skeleton loading states — improving perceived performance and user retention.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Implemented advanced UX patterns"
+            }
+          ]
+        },
+        {
+          "text": "Developed fully responsive, mobile-first websites using CSS Media Queries, ensuring pixel-perfect UI adaptation across mobile, tablet, and desktop breakpoints.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Developed fully responsive"
+            }
+          ]
+        },
+        {
+          "text": "Improved cross-browser compatibility (Chrome, Firefox, Safari, Edge), ensuring consistent UI rendering and performance across all major browsers.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Improved cross-browser compatibility"
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "React",
+        "jQuery",
+        "SCSS",
+        "Material UI",
+        "CSS Media Queries"
+      ],
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Tech: JavaScript, Node.js"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Stack: JavaScript, React"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Tech: JavaScript, React"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "User Productivity Chrome Extension",
+      "description": "Built a browser extension tracking per-domain time-on-site with granular analytics. Leveraged Chrome's background service worker and storage APIs to persist session data and surface productivity insights in a React-based popup UI.",
+      "role": null,
+      "url": null,
+      "highlights": [
+        {
+          "text": "Built a browser extension tracking per-domain time-on-site with granular analytics.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Built a browser extension tracking"
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "TypeScript",
+        "Chrome Extension API",
+        "React"
+      ],
+      "source_refs": [
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "TypeScript, Chrome Extension API"
+        }
+      ]
+    },
+    {
+      "id": "proj-2",
+      "name": "Portfolio Website",
+      "description": "Designed and built a personal portfolio website from scratch — therahulyoudontknow.vercel.app — featuring bold editorial design, animated sections, and responsive layout. Deployed on Vercel with Next.js static export.",
+      "role": null,
+      "url": "therahulyoudontknow.vercel.app",
+      "highlights": [
+        {
+          "text": "Designed and built a personal portfolio website from scratch.",
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 2,
+              "excerpt": "Designed and built a personal"
+            }
+          ]
+        }
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vercel"
+      ],
+      "source_refs": [
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Next.js, TypeScript, Tailwind CSS"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        {
+          "name": "TypeScript",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Languages: TypeScript"
+            }
+          ]
+        },
+        {
+          "name": "JavaScript",
+          "aliases_seen": [
+            "JS"
+          ],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "JavaScript (ES6+)"
+            }
+          ]
+        },
+        {
+          "name": "SQL",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Languages: TypeScript, JavaScript, SQL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        {
+          "name": "React",
+          "aliases_seen": [
+            "React.js",
+            "ReactJS"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Frameworks: React.js"
+            }
+          ]
+        },
+        {
+          "name": "Next.js",
+          "aliases_seen": [
+            "NextJS"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Frameworks: React.js, Next.js"
+            }
+          ]
+        },
+        {
+          "name": "HTML5",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "HTML5, CSS3, SCSS"
+            }
+          ]
+        },
+        {
+          "name": "CSS3",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "HTML5, CSS3, SCSS"
+            }
+          ]
+        },
+        {
+          "name": "SCSS",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "HTML5, CSS3, SCSS"
+            }
+          ]
+        },
+        {
+          "name": "Redux Toolkit",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Redux Toolkit"
+            }
+          ]
+        },
+        {
+          "name": "React Query",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "React Query"
+            }
+          ]
+        },
+        {
+          "name": "React-Flow",
+          "aliases_seen": [
+            "React Flow"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "React-Flow"
+            }
+          ]
+        },
+        {
+          "name": "react-window",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "react-window"
+            }
+          ]
+        },
+        {
+          "name": "Material-UI",
+          "aliases_seen": [
+            "Material UI"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Material-UI"
+            }
+          ]
+        },
+        {
+          "name": "Tailwind CSS",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Tailwind CSS"
+            }
+          ]
+        },
+        {
+          "name": "Nivo Charts",
+          "aliases_seen": [
+            "NivoCharts"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Nivo Charts"
+            }
+          ]
+        },
+        {
+          "name": "WebSockets",
+          "aliases_seen": [
+            "WebSocket"
+          ],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "WebSockets, RBAC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        {
+          "name": "Node.js",
+          "aliases_seen": [
+            "NodeJS"
+          ],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Backend: Node.js"
+            }
+          ]
+        },
+        {
+          "name": "Express.js",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Express.js"
+            }
+          ]
+        },
+        {
+          "name": "REST APIs",
+          "aliases_seen": [
+            "RESTful APIs"
+          ],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "REST APIs"
+            }
+          ]
+        },
+        {
+          "name": "GraphQL",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "GraphQL (Apollo Server)"
+            }
+          ]
+        },
+        {
+          "name": "Apollo Server",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "GraphQL (Apollo Server)"
+            }
+          ]
+        },
+        {
+          "name": "Socket.IO",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "WebSockets (Socket.IO)"
+            }
+          ]
+        },
+        {
+          "name": "Puppeteer",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Puppeteer"
+            }
+          ]
+        },
+        {
+          "name": "Cron Jobs",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Cron Jobs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        {
+          "name": "MongoDB",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Databases: MongoDB"
+            }
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "aliases_seen": [
+            "Postgres"
+          ],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "PostgreSQL"
+            }
+          ]
+        },
+        {
+          "name": "MySQL",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "MySQL"
+            }
+          ]
+        },
+        {
+          "name": "Redis",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Redis"
+            }
+          ]
+        },
+        {
+          "name": "Redis Session Management",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Redis Session Management"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "DevOps & Cloud",
+      "items": [
+        {
+          "name": "AWS",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS (SQS, EC2"
+            }
+          ]
+        },
+        {
+          "name": "AWS SQS",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS SQS"
+            }
+          ]
+        },
+        {
+          "name": "AWS EC2",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS EC2"
+            }
+          ]
+        },
+        {
+          "name": "AWS CloudWatch",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS CloudWatch"
+            }
+          ]
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS CodeBuild"
+            }
+          ]
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AWS Secrets Manager"
+            }
+          ]
+        },
+        {
+          "name": "CI/CD",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "CI/CD"
+            }
+          ]
+        },
+        {
+          "name": "Git",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Git"
+            }
+          ]
+        },
+        {
+          "name": "GitHub Actions",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "GitHub Actions"
+            }
+          ]
+        },
+        {
+          "name": "Webpack",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Webpack"
+            }
+          ]
+        },
+        {
+          "name": "Vite",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Vite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Testing",
+      "items": [
+        {
+          "name": "Jest",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Testing: Jest"
+            }
+          ]
+        },
+        {
+          "name": "TDD",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "TDD"
+            }
+          ]
+        },
+        {
+          "name": "Unit Testing",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Unit Testing"
+            }
+          ]
+        },
+        {
+          "name": "Integration Testing",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Integration Testing"
+            }
+          ]
+        },
+        {
+          "name": "React Testing Library",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "frontend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "React Testing Library"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Tools & Practices",
+      "items": [
+        {
+          "name": "Claude",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Claude"
+            }
+          ]
+        },
+        {
+          "name": "OpenAI Codex",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "OpenAI Codex"
+            }
+          ]
+        },
+        {
+          "name": "AI-Assisted Development",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "AI-Assisted Development"
+            }
+          ]
+        },
+        {
+          "name": "Agile",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Agile"
+            }
+          ]
+        },
+        {
+          "name": "Scrum",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Scrum"
+            }
+          ]
+        },
+        {
+          "name": "Code Reviews",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Code Reviews"
+            }
+          ]
+        },
+        {
+          "name": "Technical Mentorship",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Technical Mentorship"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Observability",
+      "items": [
+        {
+          "name": "Pino Structured Logging",
+          "aliases_seen": [
+            "Pino Logging"
+          ],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Pino Structured Logging"
+            }
+          ]
+        },
+        {
+          "name": "Sentry",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Sentry"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "API Design and Security",
+      "items": [
+        {
+          "name": "Swagger / OpenAPI",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Swagger / OpenAPI"
+            }
+          ]
+        },
+        {
+          "name": "Rate Limiting",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Rate Limiting"
+            }
+          ]
+        },
+        {
+          "name": "Request Validation",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "Request Validation"
+            }
+          ]
+        },
+        {
+          "name": "JWT Authentication",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "JWT Authentication"
+            }
+          ]
+        },
+        {
+          "name": "RBAC",
+          "aliases_seen": [],
+          "source_refs": [
+            {
+              "source_file": "backend_resume.pdf",
+              "page_number": 1,
+              "excerpt": "RBAC"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-1",
+      "title": "Reduced production bugs by 40% through TDD",
+      "description": "Reduced production bugs by 40% through TDD.",
+      "date": null,
+      "issuer": null,
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "reduced production bugs by 40%"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "cut production bugs by 40%"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 1,
+          "excerpt": "reduced production bugs by 40%"
+        }
+      ]
+    },
+    {
+      "id": "ach-2",
+      "title": "Cut peak server CPU from 90% to 30%",
+      "description": "Cut peak server CPU from 90% to 30% by moving CPU-heavy work to an AWS SQS event-driven pipeline.",
+      "date": null,
+      "issuer": null,
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "cut peak server CPU from 90% to 30%"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 1,
+          "excerpt": "cut peak server CPU from 90% to 30%"
+        }
+      ]
+    },
+    {
+      "id": "ach-3",
+      "title": "Reduced Mean Time to Detection (MTTD) for critical bugs by 50%",
+      "description": "Integrated Sentry error monitoring with custom alerting, reducing Mean Time to Detection (MTTD) for critical bugs by 50%.",
+      "date": null,
+      "issuer": null,
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "reducing Mean Time to Detection"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "reducing Mean Time to Detection"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "reducing Mean Time to Detection"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "institution": "DA-IICT, Gandhinagar, India",
+      "degree": "MSc (Information Technology)",
+      "field_of_study": "Information Technology",
+      "start_date": "Jul 2018",
+      "end_date": "May 2020",
+      "details": [],
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "MSc (Information Technology)"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "MSc (IT) | DAIICT"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "MSc (Information Technology)"
+        }
+      ]
+    },
+    {
+      "id": "edu-2",
+      "institution": "Gujarat University, Ahmedabad, India",
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "field_of_study": null,
+      "start_date": "Jul 2015",
+      "end_date": "May 2018",
+      "details": [],
+      "source_refs": [
+        {
+          "source_file": "backend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Bachelor of Computer Applications"
+        },
+        {
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "BCA | Gujarat University"
+        },
+        {
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Bachelor of Computer Applications"
+        }
+      ]
+    }
+  ],
+  "normalized_terms": [
+    {
+      "canonical": "JavaScript",
+      "variants_seen": [
+        "JS"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "TypeScript",
+      "variants_seen": [
+        "TS"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "PostgreSQL",
+      "variants_seen": [
+        "Postgres"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "React",
+      "variants_seen": [
+        "ReactJS",
+        "React.js"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Node.js",
+      "variants_seen": [
+        "NodeJS"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Next.js",
+      "variants_seen": [
+        "NextJS"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Kubernetes",
+      "variants_seen": [
+        "k8s"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "REST APIs",
+      "variants_seen": [
+        "RESTful APIs"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "React-Flow",
+      "variants_seen": [
+        "React Flow"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Material-UI",
+      "variants_seen": [
+        "Material UI"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Nivo Charts",
+      "variants_seen": [
+        "NivoCharts"
+      ],
+      "note": ""
+    },
+    {
+      "canonical": "Pino Structured Logging",
+      "variants_seen": [
+        "Pino Logging"
+      ],
+      "note": ""
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-1",
+      "category": "profile",
+      "field_or_entity": "Headline",
+      "description": "Backend resume uses 'Senior Backend Engineer (Node.js)', frontend uses 'Senior Frontend Engineer | React | Next.js | TypeScript', fullstack uses 'Senior Full Stack Software Developer'.",
+      "values": [
+        {
+          "value": "Senior Backend Engineer (Node.js)",
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Senior Backend Engineer (Node.js)"
+        },
+        {
+          "value": "Senior Frontend Engineer | React | Next.js | TypeScript",
+          "source_file": "frontend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Senior Frontend Engineer | React"
+        },
+        {
+          "value": "Senior Full Stack Software Developer",
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Senior Full Stack Software Developer"
+        }
+      ],
+      "needs_manual_review": true
+    },
+    {
+      "id": "conflict-2",
+      "category": "metric",
+      "field_or_entity": "Lighthouse score improvement at Lucent Innovation",
+      "description": "Backend and fullstack resumes state Lighthouse scores from 55 to 80+, frontend states 55 to 85+.",
+      "values": [
+        {
+          "value": "55 to 80+",
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Lighthouse scores from 55 to 80+"
+        },
+        {
+          "value": "55 to 85+",
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Lighthouse scores from 55 to 85+"
+        },
+        {
+          "value": "55 to 80+",
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Lighthouse scores from 55 to 80+"
+        }
+      ],
+      "needs_manual_review": true
+    },
+    {
+      "id": "conflict-3",
+      "category": "experience",
+      "field_or_entity": "Job title at Lucent Innovation",
+      "description": "Backend resume lists 'Junior Software Engineer', frontend and fullstack list 'Frontend Engineer'.",
+      "values": [
+        {
+          "value": "Junior Software Engineer",
+          "source_file": "backend_resume.pdf",
+          "page_number": 1,
+          "excerpt": "Junior Software Engineer, Lucent Innovation"
+        },
+        {
+          "value": "Frontend Engineer",
+          "source_file": "frontend_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Frontend Engineer | Lucent Innovation"
+        },
+        {
+          "value": "Frontend Engineer",
+          "source_file": "fullstack_resume.pdf",
+          "page_number": 2,
+          "excerpt": "Frontend Engineer, Lucent Innovation"
+        }
+      ],
+      "needs_manual_review": true
+    }
+  ],
+  "warnings": [
+    "Phone number formatting varies slightly across resumes (+91 79841 37059 vs +91 7984 137059).",
+    "Portfolio link appears only in frontend resume; backend and fullstack list 'Portfolio' without a URL.",
+    "Excerpt at experience[1].responsibilities[7] not found verbatim in 'frontend_resume.pdf' p.2: \"cutting UI development time by 35%\"",
+    "Excerpt at experience[2] not found verbatim in 'backend_resume.pdf' p.1: \"Tech: JavaScript, Node.js\"",
+    "Excerpt at experience[2].responsibilities[0] not found verbatim in 'backend_resume.pdf' p.1: \"Developed RESTful CRUD APIs\"",
+    "Excerpt at experience[2].responsibilities[1] not found verbatim in 'backend_resume.pdf' p.1: \"Raised e-commerce Lighthouse scores\"",
+    "Excerpt at experience[2].responsibilities[2] not found verbatim in 'backend_resume.pdf' p.1: \"Reduced redundant network calls\"",
+    "Excerpt at skills[0].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"Languages: TypeScript, JavaScript, SQL\"",
+    "Excerpt at skills[4].items[2] not found verbatim in 'backend_resume.pdf' p.1: \"AWS EC2\"",
+    "Excerpt at skills[4].items[3] not found verbatim in 'backend_resume.pdf' p.1: \"AWS CloudWatch\"",
+    "Excerpt at conflicts[1].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Lighthouse scores from 55 to 80+\"",
+    "Excerpt at conflicts[1].values[1] not found verbatim in 'frontend_resume.pdf' p.2: \"Lighthouse scores from 55 to 85+\"",
+    "Excerpt at conflicts[2].values[0] not found verbatim in 'backend_resume.pdf' p.1: \"Junior Software Engineer, Lucent Innovation\""
+  ],
+  "source_references": [
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "RAHUL KHANCHANDANI",
+      "claim_path": "profile"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Rahul Khanchandani",
+      "claim_path": "profile"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "RAHUL KHANCHANDANI",
+      "claim_path": "profile"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "linkedin.com/in/rahul1907",
+      "claim_path": "profile.links[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "github.com/Rahul1907",
+      "claim_path": "profile.links[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "therahulyoudontknow.vercel.app",
+      "claim_path": "profile.links[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Tech: TypeScript, Node.js",
+      "claim_path": "experience[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Stack: TypeScript, Next.js",
+      "claim_path": "experience[0]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Tech: TypeScript, Node.js",
+      "claim_path": "experience[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "cut peak CPU utilization from 90% to 30%",
+      "claim_path": "experience[0].responsibilities[0]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "cutting peak CPU utilization from 90% to 30%",
+      "claim_path": "experience[0].responsibilities[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built server-side WebSocket services",
+      "claim_path": "experience[0].responsibilities[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built server-side WebSocket services",
+      "claim_path": "experience[0].responsibilities[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built server-side WebSocket services",
+      "claim_path": "experience[0].responsibilities[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "reducing over-fetching by 30%",
+      "claim_path": "experience[0].responsibilities[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "reducing over-fetching by 30%",
+      "claim_path": "experience[0].responsibilities[2]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "reducing over-fetching by 30%",
+      "claim_path": "experience[0].responsibilities[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Designed MongoDB collections",
+      "claim_path": "experience[0].responsibilities[3]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Designed MongoDB collections",
+      "claim_path": "experience[0].responsibilities[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "centralized structured JSON logging with Pino",
+      "claim_path": "experience[0].responsibilities[4]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "centralized structured JSON logging with Pino",
+      "claim_path": "experience[0].responsibilities[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "90%+ test coverage",
+      "claim_path": "experience[0].responsibilities[5]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "90%+ unit and integration test coverage",
+      "claim_path": "experience[0].responsibilities[5]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Reached 90%+ test coverage",
+      "claim_path": "experience[0].responsibilities[5]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Automated application builds with AWS CodeBuild",
+      "claim_path": "experience[0].responsibilities[6]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Automated React application builds with AWS CodeBuild",
+      "claim_path": "experience[0].responsibilities[6]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Mentored 2 junior engineers",
+      "claim_path": "experience[0].responsibilities[7]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Mentored 2 junior engineers",
+      "claim_path": "experience[0].responsibilities[7]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Mentored 2 junior engineers",
+      "claim_path": "experience[0].responsibilities[7]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Architected and owned the end-to-end frontend",
+      "claim_path": "experience[0].responsibilities[8]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "eliminating 60% of manual operations",
+      "claim_path": "experience[0].responsibilities[9]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "achieved Lighthouse scores of 85+",
+      "claim_path": "experience[0].responsibilities[10]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "achieving Lighthouse scores of 85+",
+      "claim_path": "experience[0].responsibilities[10]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Set up and maintained GitHub Actions CI/CD",
+      "claim_path": "experience[0].responsibilities[11]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Integrated Claude (Anthropic) and OpenAI Codex",
+      "claim_path": "experience[0].responsibilities[12]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built a Chrome Browser Extension",
+      "claim_path": "experience[0].responsibilities[13]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built Next.js applications using SSR",
+      "claim_path": "experience[0].responsibilities[14]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "adding request-level audit logs",
+      "claim_path": "experience[0].responsibilities[15]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Tech: TypeScript, Node.js",
+      "claim_path": "experience[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Stack: TypeScript, React",
+      "claim_path": "experience[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Tech: TypeScript, Node.js",
+      "claim_path": "experience[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Implemented Redis-backed JWT session",
+      "claim_path": "experience[1].responsibilities[0]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Implemented Redis-backed JWT session",
+      "claim_path": "experience[1].responsibilities[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Built backend modules for Role-Based",
+      "claim_path": "experience[1].responsibilities[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Built a Kanban-based ticketing system",
+      "claim_path": "experience[1].responsibilities[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Built a Role-Based Access Control",
+      "claim_path": "experience[1].responsibilities[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Wrote MySQL JOIN and aggregation",
+      "claim_path": "experience[1].responsibilities[2]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Wrote MySQL JOIN and aggregation",
+      "claim_path": "experience[1].responsibilities[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "experience[1].responsibilities[3]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "experience[1].responsibilities[3]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "experience[1].responsibilities[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing regression issues by 35%",
+      "claim_path": "experience[1].responsibilities[4]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing regression issues by 35%",
+      "claim_path": "experience[1].responsibilities[4]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing regression issues by 35%",
+      "claim_path": "experience[1].responsibilities[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Served as a core code reviewer",
+      "claim_path": "experience[1].responsibilities[5]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Served as core code reviewer",
+      "claim_path": "experience[1].responsibilities[5]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Served as core code reviewer",
+      "claim_path": "experience[1].responsibilities[5]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "improved overall frontend performance by 40%",
+      "claim_path": "experience[1].responsibilities[6]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "improving frontend performance by 40%",
+      "claim_path": "experience[1].responsibilities[6]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "cutting UI development time by 35%",
+      "claim_path": "experience[1].responsibilities[7]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "implemented virtual list rendering",
+      "claim_path": "experience[1].responsibilities[8]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "adding react-window virtualization",
+      "claim_path": "experience[1].responsibilities[8]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Developed interactive KPI dashboards",
+      "claim_path": "experience[1].responsibilities[9]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Built interactive KPI dashboards",
+      "claim_path": "experience[1].responsibilities[9]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Migrated a legacy jQuery codebase",
+      "claim_path": "experience[1].responsibilities[10]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Fixed an unresponsive, data-heavy screen",
+      "claim_path": "experience[1].responsibilities[11]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Tech: JavaScript, Node.js",
+      "claim_path": "experience[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Stack: JavaScript, React",
+      "claim_path": "experience[2]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Tech: JavaScript, React",
+      "claim_path": "experience[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Developed RESTful CRUD APIs",
+      "claim_path": "experience[2].responsibilities[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Raised e-commerce Lighthouse scores",
+      "claim_path": "experience[2].responsibilities[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "improving Lighthouse scores from 55",
+      "claim_path": "experience[2].responsibilities[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Raised e-commerce Lighthouse scores",
+      "claim_path": "experience[2].responsibilities[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Reduced redundant network calls",
+      "claim_path": "experience[2].responsibilities[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Reduced redundant network calls",
+      "claim_path": "experience[2].responsibilities[2]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Reduced redundant network calls",
+      "claim_path": "experience[2].responsibilities[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Implemented advanced UX patterns",
+      "claim_path": "experience[2].responsibilities[3]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Developed fully responsive",
+      "claim_path": "experience[2].responsibilities[4]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Improved cross-browser compatibility",
+      "claim_path": "experience[2].responsibilities[5]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "TypeScript, Chrome Extension API",
+      "claim_path": "projects[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Built a browser extension tracking",
+      "claim_path": "projects[0].highlights[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Next.js, TypeScript, Tailwind CSS",
+      "claim_path": "projects[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Designed and built a personal",
+      "claim_path": "projects[1].highlights[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Languages: TypeScript",
+      "claim_path": "skills[0].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "JavaScript (ES6+)",
+      "claim_path": "skills[0].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Languages: TypeScript, JavaScript, SQL",
+      "claim_path": "skills[0].items[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Frameworks: React.js",
+      "claim_path": "skills[1].items[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Frameworks: React.js, Next.js",
+      "claim_path": "skills[1].items[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "HTML5, CSS3, SCSS",
+      "claim_path": "skills[1].items[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "HTML5, CSS3, SCSS",
+      "claim_path": "skills[1].items[3]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "HTML5, CSS3, SCSS",
+      "claim_path": "skills[1].items[4]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Redux Toolkit",
+      "claim_path": "skills[1].items[5]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "React Query",
+      "claim_path": "skills[1].items[6]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "React-Flow",
+      "claim_path": "skills[1].items[7]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "react-window",
+      "claim_path": "skills[1].items[8]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Material-UI",
+      "claim_path": "skills[1].items[9]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Tailwind CSS",
+      "claim_path": "skills[1].items[10]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Nivo Charts",
+      "claim_path": "skills[1].items[11]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "WebSockets, RBAC",
+      "claim_path": "skills[1].items[12]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Backend: Node.js",
+      "claim_path": "skills[2].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Express.js",
+      "claim_path": "skills[2].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "REST APIs",
+      "claim_path": "skills[2].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "GraphQL (Apollo Server)",
+      "claim_path": "skills[2].items[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "GraphQL (Apollo Server)",
+      "claim_path": "skills[2].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "WebSockets (Socket.IO)",
+      "claim_path": "skills[2].items[5]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Puppeteer",
+      "claim_path": "skills[2].items[6]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Cron Jobs",
+      "claim_path": "skills[2].items[7]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Databases: MongoDB",
+      "claim_path": "skills[3].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "PostgreSQL",
+      "claim_path": "skills[3].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "MySQL",
+      "claim_path": "skills[3].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Redis",
+      "claim_path": "skills[3].items[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Redis Session Management",
+      "claim_path": "skills[3].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS (SQS, EC2",
+      "claim_path": "skills[4].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS SQS",
+      "claim_path": "skills[4].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS EC2",
+      "claim_path": "skills[4].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS CloudWatch",
+      "claim_path": "skills[4].items[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS CodeBuild",
+      "claim_path": "skills[4].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AWS Secrets Manager",
+      "claim_path": "skills[4].items[5]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "CI/CD",
+      "claim_path": "skills[4].items[6]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Git",
+      "claim_path": "skills[4].items[7]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "GitHub Actions",
+      "claim_path": "skills[4].items[8]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Webpack",
+      "claim_path": "skills[4].items[9]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Vite",
+      "claim_path": "skills[4].items[10]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Testing: Jest",
+      "claim_path": "skills[5].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "TDD",
+      "claim_path": "skills[5].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Unit Testing",
+      "claim_path": "skills[5].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Integration Testing",
+      "claim_path": "skills[5].items[3]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "React Testing Library",
+      "claim_path": "skills[5].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Claude",
+      "claim_path": "skills[6].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "OpenAI Codex",
+      "claim_path": "skills[6].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "AI-Assisted Development",
+      "claim_path": "skills[6].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Agile",
+      "claim_path": "skills[6].items[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Scrum",
+      "claim_path": "skills[6].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Code Reviews",
+      "claim_path": "skills[6].items[5]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Technical Mentorship",
+      "claim_path": "skills[6].items[6]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Pino Structured Logging",
+      "claim_path": "skills[7].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Sentry",
+      "claim_path": "skills[7].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Swagger / OpenAPI",
+      "claim_path": "skills[8].items[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Rate Limiting",
+      "claim_path": "skills[8].items[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Request Validation",
+      "claim_path": "skills[8].items[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "JWT Authentication",
+      "claim_path": "skills[8].items[3]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "RBAC",
+      "claim_path": "skills[8].items[4]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "reduced production bugs by 40%",
+      "claim_path": "achievements[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "cut production bugs by 40%",
+      "claim_path": "achievements[0]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "reduced production bugs by 40%",
+      "claim_path": "achievements[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "cut peak server CPU from 90% to 30%",
+      "claim_path": "achievements[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "cut peak server CPU from 90% to 30%",
+      "claim_path": "achievements[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "achievements[2]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "achievements[2]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "reducing Mean Time to Detection",
+      "claim_path": "achievements[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "MSc (Information Technology)",
+      "claim_path": "education[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "MSc (IT) | DAIICT",
+      "claim_path": "education[0]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "MSc (Information Technology)",
+      "claim_path": "education[0]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Bachelor of Computer Applications",
+      "claim_path": "education[1]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "BCA | Gujarat University",
+      "claim_path": "education[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Bachelor of Computer Applications",
+      "claim_path": "education[1]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Senior Backend Engineer (Node.js)",
+      "claim_path": "conflicts[0].values[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Senior Frontend Engineer | React",
+      "claim_path": "conflicts[0].values[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Senior Full Stack Software Developer",
+      "claim_path": "conflicts[0].values[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Lighthouse scores from 55 to 80+",
+      "claim_path": "conflicts[1].values[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Lighthouse scores from 55 to 85+",
+      "claim_path": "conflicts[1].values[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Lighthouse scores from 55 to 80+",
+      "claim_path": "conflicts[1].values[2]"
+    },
+    {
+      "source_file": "backend_resume.pdf",
+      "page_number": 1,
+      "excerpt": "Junior Software Engineer, Lucent Innovation",
+      "claim_path": "conflicts[2].values[0]"
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Frontend Engineer | Lucent Innovation",
+      "claim_path": "conflicts[2].values[1]"
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "page_number": 2,
+      "excerpt": "Frontend Engineer, Lucent Innovation",
+      "claim_path": "conflicts[2].values[2]"
+    }
+  ],
+  "raw_sources": [
+    {
+      "source_file": "backend_resume.pdf",
+      "sha256": "b8b933b4291f4d1bc027842521a94760420058b32ab6f20f5886e8b8fa831f7e",
+      "page_count": 2,
+      "total_chars": 4129,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "RAHUL KHANCHANDANI\n                             Senior Backend Engineer (Node.js)\n                           Node.js | TypeScript | MongoDB | Redis | AWS\n    +91 79841 37059 | rahul.19797@gmail.com | linkedin.com/in/rahul1907 | github.com/Rahul1907 | Portfolio\nAhmedabad, India | Open to Remote, Hybrid, or On-site | Willing to Relocate Anywhere in India | Immediate Joiner\n\nSUMMARY\n\nSenior backend engineer with 6+ years of experience building scalable Node.js and TypeScript services. Built a\nreal-time analytics platform, cut peak server CPU from 90% to 30% by moving CPU-heavy work to an AWS\nSQS event-driven pipeline, and reduced production bugs by 40% through TDD. Strong in API design (REST,\nGraphQL, WebSockets), MongoDB and SQL data modeling, Redis caching and sessions, observability, and\nmentoring engineers. Uses AI-assisted development daily to ship faster.\n\nTECHNICAL SKILLS\n\n•Languages: TypeScript, JavaScript (ES6+), SQL\n•Backend: Node.js, Express.js, REST APIs, GraphQL (Apollo Server), WebSockets (Socket.IO), Puppeteer,\n  Cron Jobs\n•API Design and Security: Swagger / OpenAPI, Rate Limiting, Request Validation, JWT Authentication,\n  Redis Session Management, RBAC\n•Databases: MongoDB (Schema Design, Indexing, Query Optimization), PostgreSQL, MySQL, Redis\n•Cloud and DevOps: AWS (SQS, EC2, CloudWatch, CodeBuild, Secrets Manager), CI/CD, Git\n•Architecture: System Design, Event-Driven Architecture, Queue-Based Processing, Real-Time Systems,\n  Caching Strategies, Monorepo\n•Observability: Pino Structured Logging, Sentry, CloudWatch Monitoring\n•Testing: Jest, TDD, Unit Testing, Integration Testing\n•Tools and Practices: Claude, OpenAI Codex, AI-Assisted Development, Agile, Scrum, Code Reviews,\n  Technical Mentorship\n\nPROFESSIONAL EXPERIENCE\n\nSenior Software Engineer, AppVentory | Sep 2023 to Aug 2026\n•Re-architected synchronous Puppeteer PDF generation, a CPU-heavy step that blocked API responses, into\n  an asynchronous AWS SQS pipeline. This cut peak CPU utilization from 90% to 30% (measured in\n  CloudWatch), kept the API responsive under load and emailed reports to users automatically.\n•Built server-side WebSocket services with Socket.IO for real-time notifications and live dashboard updates.\n•Introduced a GraphQL API with Apollo Server so clients request only the fields they need, reducing\n  over-fetching by 30%.\n•Designed MongoDB collections for analytics data and optimized queries with indexing, reducing server load\n  and improving query response times.\n•Implemented centralized structured JSON logging with Pino across backend services, with request-level\n  audit logs and module-level event and error logs that sped up debugging.\n•Reached 90%+ test coverage on critical business logic with Jest and TDD, contributing to a 40% reduction in\n  production bugs.\n•Automated application builds with AWS CodeBuild and used AWS Secrets Manager to handle secret keys\n  and build-time configuration securely.\n•Mentored 2 junior engineers through code reviews, pair programming and architectural guidance.\nTech: TypeScript, Node.js, Express.js, MongoDB, GraphQL (Apollo Server), Socket.IO, AWS (SQS, EC2,\nCloudWatch, CodeBuild, Secrets Manager), Puppeteer, Pino, Jest\n\nSoftware Engineer, Magenta Connect Pvt Ltd | Jul 2021 to Sep 2023\n•Implemented Redis-backed JWT session authentication that validates tokens on every request, giving fast,\n  reliable session management at scale.\n•Built backend modules for Role-Based Access Control (RBAC), a Kanban ticketing system and session\n  management, supporting 500+ concurrent users without degradation.\n•Wrote MySQL JOIN and aggregation queries to compute sales statistics and enrich records with product\n  data for dashboard APIs.",
+          "char_count": 3129
+        },
+        {
+          "page_number": 2,
+          "text": "•Integrated Sentry error monitoring with custom alerting, reducing Mean Time to Detection (MTTD) for critical\n  bugs by 50%.\n•Championed Test-Driven Development with Jest, reducing regression issues by 35%.\n•Served as a core code reviewer, improving code quality and architectural consistency across the team.\nTech: TypeScript, Node.js, Express.js, Redis, JWT, MySQL, Sentry, Jest\n\nJunior Software Engineer, Lucent Innovation | Aug 2020 to Jun 2021\n•Developed RESTful CRUD APIs with Node.js and Express.js to create, track and update e-commerce\n  orders.\n•Raised e-commerce Lighthouse scores from 55 to 80+ and improved Core Web Vitals through code splitting,\n  lazy loading and asset optimization.\n•Reduced redundant network calls with memoization and client-side caching of API responses, and built\n  responsive, mobile-first UIs with debounced search, throttled infinite scroll and skeleton loading states.\nTech: JavaScript, Node.js, Express.js, React, jQuery, SCSS, Material UI\n\nEDUCATION\n\nMSc (Information Technology) | Jul 2018 to May 2020\nDA-IICT, Gandhinagar, India\nBachelor of Computer Applications (BCA) | Jul 2015 to May 2018\nGujarat University, Ahmedabad, India",
+          "char_count": 1000
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "source_file": "frontend_resume.pdf",
+      "sha256": "f1336c947cc9329fd669a399b9d8a53b45e4b048ec9211ed52ecc3233c250c6e",
+      "page_count": 2,
+      "total_chars": 6124,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "Rahul Khanchandani\n                                 Senior Frontend Engineer  |  React  |  Next.js  |  TypeScript\n      Ahmedabad, IN  |  +91 7984 137059  |  rahul.19797@gmail.com  |  linkedin.com/in/rahul1907  |  github.com/Rahul1907  |\n                                                  therahulyoudontknow.vercel.app\n\nProfessional Summary\n\nSenior Frontend Engineer with 6+ years delivering scalable, high-performance web applications that move business metrics.\nBoosted Core Web Vitals and Lighthouse scores from 55 to 85+, cut production bugs by 40%, and slashed manual operations by\n60% through smart automation. Deep expertise in React, Next.js (SSR/SSG/ISR), TypeScript. Hands-on experience integrating\nAI-assisted development (Claude, OpenAI Codex) into engineering workflows. Proven ability to own complex frontend systems\nend-to-end   — from    architecture decisions and design systems to CI/CD pipelines (GitHub Actions). Comfortable leading,\nmentoring, and shipping across cross-functional teams in Agile environments.\n\nTechnical Skills\n\nLanguages: TypeScript, JavaScript (ES6+), HTML5, CSS3, SCSS\nFrameworks: React.js, Next.js, React Hooks, Redux Toolkit, React Query, React-Flow, react-window\nArchitecture: Monorepo, Frontend System Design, SSR/SSG/ISR, REST APIs, GraphQL\nPerformance: Core Web Vitals (LCP, CLS, INP), Code Splitting, Lazy Loading, Virtual Lists, Intersection Observer, Memoization,\nCaching\nTesting: Jest, React Testing Library, TDD, Integration Testing, 90%+ coverage\nTooling & DevOps: Git, GitHub Actions, CI/CD, Webpack, Vite, Sentry, Chrome Extension API, Figma\nUI & A11y: Material-UI, Tailwind CSS, Nivo Charts, WebSockets, RBAC, WCAG 2.1 AA\nAI Dev Tools: Claude (Anthropic), OpenAI Codex — code generation, debugging, documentation\nMethodologies: Agile, Scrum, Code Reviews, Technical Mentorship\n\nProfessional Experience\n\nSenior Software Engineer | AppVentory, Ahmedabad, India​                                                       Sep 2023 – Aug 2026\n   •​ Architected and owned the end-to-end frontend of an affiliate link tracking platform — built real-time analytics\n      dashboard and fraud detection UI processing high-volume daily events, directly supporting a new revenue stream.\n   •​ Engineered automated lead and deal management workflows with React-Flow visual pipelines, eliminating 60% of\n      manual operations and reducing human error in the sales process.\n   •​ Built and optimized Next.js applications leveraging SSR, SSG, and ISR rendering strategies — achieved Lighthouse scores\n      of 85+ and strong Core Web Vitals (LCP <2.5s, CLS <0.1) through code splitting, lazy loading, and image optimization.\n   •​ Built server-side WebSocket services powering real-time notifications and live dashboard updates.\n   •​ Introduced GraphQL for flexible data fetching, letting clients request only the fields they need and reducing over-fetching\n      by 30%.\n   •​ Achieved 90%+ unit and integration test coverage on critical business logic using Jest and React Testing Library (TDD),\n      resulting in a 40% reduction in production bugs.\n   •​ Set up and maintained GitHub Actions CI/CD pipelines for automated testing, linting, and deployment across multiple\n      product verticals, reducing manual release effort significantly.\n   •​ Integrated Claude (Anthropic) and OpenAI Codex into daily engineering workflows for AI-assisted code generation,\n      refactoring, and automated documentation — measurably reducing boilerplate authoring time across the team.\n   •​ Built a Chrome Browser Extension for tracking per-domain user time-on-site, delivering granular activity analytics and\n      enriching the platform’s user productivity monitoring features.\n   •​ Mentored 2 junior engineers via structured code reviews, pair programming, and architectural guidance, improving team\n      velocity and code quality.\n    Stack: TypeScript, Next.js, React-Flow, React Query, WebSocket, GraphQL, Jest, GitHub Actions, Claude AI, OpenAI Codex, Chrome\n    Extension API, Figma\n\nSoftware Engineer | Magenta Connect Pvt Ltd, Ahmedabad, India​                                                   Jul 2021 – Sep 2023\n   •​ Modernized a legacy jQuery/JavaScript codebase to React 16+ with Hooks, Redux Toolkit, and TypeScript — improved\n      overall frontend performance by 40% and significantly reduced bundle size.",
+          "char_count": 3499
+        },
+        {
+          "page_number": 2,
+          "text": "•​ Built a Kanban-based ticketing system, Role-Based Access Control (RBAC) module, and User Session Management\n      supporting 500+ concurrent users without degradation.\n   •​ Designed and implemented a scalable design system of reusable atomic components in collaboration with Figma designs,\n      cutting UI development time for new features by 35% and ensuring visual consistency.\n   •​ Handled a data-heavy platform with large record sets; implemented virtual list rendering (windowing) using\n      react-window to display only visible DOM rows, drastically improving scroll performance and reducing initial load times.\n   •​ Developed interactive KPI dashboards using Nivo Charts; optimized API calls using Intersection Observer-based lazy\n      fetching — chart data loads only when the component enters the viewport, eliminating unnecessary network requests on\n      page load.\n   •​ Integrated Sentry error monitoring with custom alerting workflows, reducing Mean Time to Detection (MTTD) for critical\n      frontend bugs by 50%.\n   •​ Championed Test-Driven Development (TDD) with Jest across the team, reducing regression issues by 35%.\n   •​ Served as core code reviewer and frontend subject matter expert, raising the bar for code quality and architectural\n      consistency.\n    Stack: TypeScript, React, Redux Toolkit, NivoCharts, Sentry, Jest, react-window, react-intersection-observer, Figma\n\nFrontend Engineer | Lucent Innovation, Ahmedabad, India (Remote)​                                               Aug 2020 – Jun 2021\n   •​ Optimized e-commerce frontend performance, improving Lighthouse scores from 55 to 80+ and Core Web Vitals via code\n      splitting, lazy loading, and asset optimization.\n   •​ Implemented advanced UX patterns including debounced search, infinite scroll with throttle, and skeleton loading states\n      — improving perceived performance and user retention.\n   •​ Developed fully responsive, mobile-first websites using CSS Media Queries, ensuring pixel-perfect UI adaptation across\n      mobile, tablet, and desktop breakpoints.\n   •​ Reduced redundant network calls significantly by introducing memoization and client-side caching strategies for API\n      responses.\n   •​ Improved cross-browser compatibility (Chrome, Firefox, Safari, Edge), ensuring consistent UI rendering and performance\n      across all major browsers.\n    Stack: JavaScript, React, jQuery, SCSS, Material-UI, CSS Media Queries\n\nProjects\n\nUser Productivity Chrome Extension | TypeScript, Chrome Extension API, React​                                                   2024\n   •​ Built a browser extension tracking per-domain time-on-site with granular analytics. Leveraged Chrome’s background\n      service worker and storage APIs to persist session data and surface productivity insights in a React-based popup UI.\n\nPortfolio Website | Next.js, TypeScript, Tailwind CSS, Vercel​                                                                  2025\n   •​ Designed and built a personal portfolio website from scratch — therahulyoudontknow.vercel.app — featuring bold\n      editorial design, animated sections, and responsive layout. Deployed on Vercel with Next.js static export.\n\nEducation\n\nMSc (IT) | DAIICT, Gandhinagar, India​                                                                          Jul 2018 – May 2020\n\nBCA | Gujarat University, Ahmedabad, India​                                                                     Jul 2015 – May 2018",
+          "char_count": 2625
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "source_file": "fullstack_resume.pdf",
+      "sha256": "0acfd5592140878396ae6dd75a8b357deb497d2cc0f31b32540545e203467451",
+      "page_count": 2,
+      "total_chars": 4777,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "RAHUL KHANCHANDANI\n                                  Senior Full Stack Software Developer\n                               Node.js / TypeScript / MongoDB / AWS / React\n\n     +91 79841 37059 | rahul.19797@gmail.com | linkedin.com/in/rahul1907 | github.com/Rahul1907 | Portfolio\n\n  Ahmedabad, India | Open to Remote, Hybrid, or On-site | Willing to Relocate Anywhere in India | Immediate Joiner\n\n\n\nSUMMARY\nSenior full-stack engineer with 6+ years of experience building scalable, high-performance web applications with\nReact, Next.js, TypeScript, and Node.js. Built a real-time analytics platform with under 200 ms latency, cut peak\nserver CPU from 90% to 30% with an AWS SQS event-driven architecture, and reduced production bugs by 40%\nthrough TDD. Experienced in system design, REST, MongoDB, Redis, CI/CD, and mentoring engineers, with daily use\nof AI-assisted development to speed up delivery.\n\n\n\nTECHNICAL SKILLS\n  ●​  Languages: TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3, SCSS\n  ●​  Backend: Node.js, Express.js, REST APIs, JWT Authentication, Redis Session Management, Puppeteer, Cron\n      Jobs, Pino Logging\n  ●​  Databases: MongoDB (Indexing, Query Optimization), MySQL, Redis\n  ●​  Cloud and DevOps: AWS (SQS, EC2, CloudWatch, CodeBuild, Secrets Manager), CI/CD, Git, Webpack, Vite,\n      Sentry\n  ●​  Architecture: System Design, Real-Time Systems, Event-Driven Architecture, Queue-Based Processing,\n      Caching Strategies, RBAC, Monorepo, Micro-Frontends (Module Federation)\n  ●​  Frontend: React.js, Next.js (SSR, SSG, ISR), react-window, Redux Toolkit, React Query, React Flow, Material\n      UI, Tailwind CSS, Nivo Charts, Storybook, Core Web Vitals, Lighthouse Optimization\n  ●​  Testing: Jest, React Testing Library, TDD, Unit Testing, Integration Testing\n  ●​  Security and Accessibility: RBAC, JWT, Redis Authentication, WCAG 2.1 AA\n  ●​  Tools: Chrome Extension API, Figma, Claude, OpenAI Codex, AI-Assisted Development\n  ●​  Practices: Agile, Scrum, Code Reviews, Technical Mentorship\n\n\nPROFESSIONAL EXPERIENCE\n\n\nSenior Software Engineer, AppVentory | Sep 2023 – Aug 2026\n\n  ●​  Re-architected synchronous Puppeteer PDF generation, a CPU-heavy step blocking API responses, into an\n      asynchronous AWS SQS pipeline, cutting peak CPU utilization from 90% to 30% (CloudWatch) and keeping\n      the API responsive under load, with reports emailed automatically.\n  ●​  Built Next.js applications using SSR, SSG, and ISR, achieving Lighthouse scores of 85+ through code\n      splitting, lazy loading, and image optimization.\n  ●​  Built server-side WebSocket services powering real-time notifications and live dashboard updates.\n  ●​  Introduced GraphQL for flexible data fetching, letting clients request only the fields they need and reducing\n      over-fetching by 30%.\n  ●​  Designed MongoDB collections for analytics data and optimized queries with indexing, reducing server load",
+          "char_count": 2358
+        },
+        {
+          "page_number": 2,
+          "text": "and improving query response times.\n    ●​    Reached 90%+ test coverage on critical business logic with Jest, React Testing Library, and TDD, contributing\n          to a 40% reduction in production bugs.\n    ●​    Implemented centralized structured JSON logging with Pino across backend services, adding request-level\n          audit logs and module-level event and error logs to speed up debugging.\n    ●​    Automated React application builds with AWS CodeBuild, using AWS Secrets Manager to handle secret keys\n          and build-time configuration securely.\n    ●​ Mentored 2 junior engineers through code reviews, pair programming, and architectural guidance.\n\nTech: TypeScript, Node.js, Express.js, MongoDB, AWS (SQS, EC2, CloudWatch, CodeBuild, Secrets Manager),\nPuppeteer, Pino, Next.js, React Query, Jest\n\n\nSoftware Engineer, Magenta Connect Pvt Ltd | Jul 2021 – Sep 2023\n\n    ●​    Implemented Redis-backed JWT session authentication, validating tokens on every request for fast, reliable\n          session management at scale.\n    ●​    Built a Role-Based Access Control (RBAC) module, a Kanban ticketing system, and session management\n          supporting 500+ concurrent users without degradation.\n    ●​    Wrote MySQL JOIN and aggregation queries to compute sales statistics and enrich records with product data\n          for dashboard APIs.\n    ●​    Integrated Sentry error monitoring with custom alerting, reducing Mean Time to Detection (MTTD) for critical\n          bugs by 50%.\n    ●​    Championed Test-Driven Development with Jest, reducing regression issues by 35%.\n    ●​    Migrated a legacy jQuery codebase to React with Hooks, Redux Toolkit, and TypeScript, improving frontend\n          performance by 40% and reducing bundle size.\n    ●​    Fixed an unresponsive, data-heavy screen rendering thousands of DOM elements at once by adding\n          react-window virtualization, improving scroll and initial render performance.\n    ●​    Built interactive KPI dashboards with Nivo Charts and Intersection Observer lazy fetching, removing\n          unnecessary network requests on page load.\n    ●​    Served as core code reviewer and frontend subject matter expert, improving code quality and architectural\n          consistency.\nTech: TypeScript, Node.js, Redis, JWT, MySQL, React, Redux Toolkit, Nivo Charts, Sentry, Jest, react-window\n\n\nFrontend Engineer, Lucent Innovation | Aug 2020 – Jun 2021\n\n    ●​    Raised e-commerce Lighthouse scores from 55 to 80+ and improved Core Web Vitals through code splitting,\n          lazy loading, and asset optimization.\n    ●​    Reduced redundant network calls with memoization and client-side caching of API responses, and built\n          responsive, mobile-first UIs with debounced search, throttled infinite scroll, and skeleton loading states.\nTech: JavaScript, React, jQuery, SCSS, Material UI\n\n\nEDUCATION\nMSc (Information Technology) | Jul 2018 – May 2020\nDA-IICT, Gandhinagar, India\nBachelor of Computer Applications (BCA) | Jul 2015 – May 2018\nGujarat University, Ahmedabad, India",
+          "char_count": 2419
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

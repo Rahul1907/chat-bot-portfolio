@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+knowledge_base/.tmp_*
+knowledge_base/last_failed_build_report.json

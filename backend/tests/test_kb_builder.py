@@ -1,0 +1,680 @@
+"""Offline pytest suite for the resume knowledge-base builder and chat API.
+
+Uses PyMuPDF to create small real PDFs in `tmp_path` and a fake LLMProvider so
+every requirement (extraction, conflicts, validation, atomic swap, dry-run,
+chat grounding) can be verified without calling external APIs or spending tokens.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pymupdf
+import pytest
+from fastapi.testclient import TestClient
+
+from app.chat_service import PortfolioChatService
+from app.config import Settings
+from app.kb_builder import build_knowledge_base
+from app.llm.base import LLMProvider, LLMProviderError
+from app.main import create_app
+from app.schemas import (
+    BuildReport,
+    ChatMessage,
+    ConsolidatedResumeKB,
+)
+
+
+def _create_pdf(path: Path, pages: list[str]) -> None:
+    """Generate a real PDF file with the given text per page using PyMuPDF."""
+    doc = pymupdf.open()
+    for page_text in pages:
+        page = doc.new_page()
+        page.insert_text((72, 72), page_text)
+    doc.save(str(path))
+    doc.close()
+
+
+class FakeLLMProvider(LLMProvider):
+    """Minimal mock provider returning preconfigured structured JSON or chat text."""
+
+    provider_name = "fake"
+    model_name = "fake-model-1"
+
+    def __init__(
+        self,
+        *,
+        structured_response: str = "",
+        chat_response: str = "Grounded reply.",
+        raise_on_structured: Exception | None = None,
+    ) -> None:
+        self._structured_response = structured_response
+        self._chat_response = chat_response
+        self._raise_on_structured = raise_on_structured
+        self.structured_called = False
+        self.last_system_prompt = ""
+        self.last_user_prompt = ""
+
+    def generate_structured(
+        self,
+        *,
+        system_prompt: str,
+        user_prompt: str,
+        response_model,
+    ) -> str:
+        self.structured_called = True
+        self.last_system_prompt = system_prompt
+        self.last_user_prompt = user_prompt
+        if self._raise_on_structured is not None:
+            raise self._raise_on_structured
+        return self._structured_response
+
+    def generate_chat(
+        self,
+        *,
+        system_prompt: str,
+        history: list[ChatMessage],
+        user_message: str,
+    ) -> str:
+        self.last_system_prompt = system_prompt
+        self.last_user_prompt = user_message
+        return self._chat_response
+
+
+def _make_settings(tmp_path: Path) -> Settings:
+    backend_root = Path(__file__).resolve().parent.parent
+    resumes_dir = tmp_path / "resumes"
+    kb_dir = tmp_path / "knowledge_base"
+    resumes_dir.mkdir(exist_ok=True)
+    kb_dir.mkdir(exist_ok=True)
+    return Settings(
+        backend_root=backend_root,
+        resumes_dir=resumes_dir,
+        knowledge_base_dir=kb_dir,
+        prompts_dir=backend_root / "prompts",
+        llm_provider="fake",
+    )
+
+
+def _valid_draft_payload() -> dict:
+    return {
+        "profile": {
+            "full_name": "Alex Rivera",
+            "headline": "Full Stack Software Engineer",
+            "summary": "Software engineer with React and FastAPI experience.",
+            "email": "alex@example.com",
+            "phone": None,
+            "location": "Bengaluru",
+            "links": [
+                {
+                    "label": "GitHub",
+                    "url": "https://github.com/alexrivera",
+                    "source_refs": [
+                        {
+                            "source_file": "fullstack_resume.pdf",
+                            "page_number": 1,
+                            "excerpt": "https://github.com/alexrivera",
+                        }
+                    ],
+                }
+            ],
+            "source_refs": [
+                {
+                    "source_file": "frontend_resume.pdf",
+                    "page_number": 1,
+                    "excerpt": "Alex Rivera",
+                }
+            ],
+        },
+        "experience": [
+            {
+                "id": "exp-1",
+                "company": "Acme Corp",
+                "title": "Software Engineer",
+                "location": None,
+                "start_date": "2022",
+                "end_date": "2024",
+                "employment_type": None,
+                "responsibilities": [
+                    {
+                        "text": "Built accessible React dashboards.",
+                        "source_refs": [
+                            {
+                                "source_file": "frontend_resume.pdf",
+                                "page_number": 1,
+                                "excerpt": "Built React dashboards",
+                            }
+                        ],
+                    },
+                    {
+                        "text": "Designed FastAPI microservices backed by PostgreSQL.",
+                        "source_refs": [
+                            {
+                                "source_file": "backend_resume.pdf",
+                                "page_number": 1,
+                                "excerpt": "Built FastAPI services with Postgres",
+                            }
+                        ],
+                    },
+                ],
+                "technologies": ["React", "FastAPI", "PostgreSQL"],
+                "source_refs": [
+                    {
+                        "source_file": "frontend_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "Acme Corp",
+                    },
+                    {
+                        "source_file": "backend_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "Acme Corp",
+                    },
+                ],
+            }
+        ],
+        "projects": [
+            {
+                "id": "proj-1",
+                "name": "DevTrack",
+                "description": "Issue tracker built with React and FastAPI.",
+                "role": None,
+                "url": None,
+                "highlights": [
+                    {
+                        "text": "Reduced API latency by 30%.",
+                        "source_refs": [
+                            {
+                                "source_file": "fullstack_resume.pdf",
+                                "page_number": 1,
+                                "excerpt": "Reduced API latency by 30%",
+                            }
+                        ],
+                    }
+                ],
+                "technologies": ["React", "FastAPI"],
+                "source_refs": [
+                    {
+                        "source_file": "fullstack_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "DevTrack",
+                    }
+                ],
+            }
+        ],
+        "skills": [
+            {
+                "category": "Databases",
+                "items": [
+                    {
+                        "name": "PostgreSQL",
+                        "aliases_seen": ["Postgres"],
+                        "source_refs": [
+                            {
+                                "source_file": "backend_resume.pdf",
+                                "page_number": 1,
+                                "excerpt": "Postgres",
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+        "achievements": [
+            {
+                "id": "ach-1",
+                "title": "Hackathon Winner",
+                "description": "Won first place at CityHack 2023.",
+                "date": "2023",
+                "issuer": "CityHack",
+                "source_refs": [
+                    {
+                        "source_file": "fullstack_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "CityHack 2023",
+                    }
+                ],
+            }
+        ],
+        "education": [
+            {
+                "id": "edu-1",
+                "institution": "State University",
+                "degree": "B.Tech",
+                "field_of_study": "Computer Science",
+                "start_date": "2018",
+                "end_date": "2022",
+                "details": [],
+                "source_refs": [
+                    {
+                        "source_file": "frontend_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "State University",
+                    }
+                ],
+            }
+        ],
+        "normalized_terms": [
+            {
+                "canonical": "PostgreSQL",
+                "variants_seen": ["Postgres"],
+                "note": "Standardized database name.",
+            }
+        ],
+        "conflicts": [
+            {
+                "id": "conflict-1",
+                "category": "date",
+                "field_or_entity": "Acme Corp start date",
+                "description": "Frontend and backend resumes list different start dates.",
+                "values": [
+                    {
+                        "value": "Jan 2022",
+                        "source_file": "frontend_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "Jan 2022 - 2024",
+                    },
+                    {
+                        "value": "Mar 2022",
+                        "source_file": "backend_resume.pdf",
+                        "page_number": 1,
+                        "excerpt": "Mar 2022 - 2024",
+                    },
+                ],
+                "needs_manual_review": True,
+            }
+        ],
+        "warnings": [],
+    }
+
+
+def _populate_three_resumes(resumes_dir: Path) -> None:
+    _create_pdf(
+        resumes_dir / "frontend_resume.pdf",
+        [
+            "Alex Rivera\nAcme Corp (Jan 2022 - 2024)\n"
+            "Built React dashboards\nState University B.Tech CS"
+        ],
+    )
+    _create_pdf(
+        resumes_dir / "backend_resume.pdf",
+        [
+            "Alex Rivera\nAcme Corp (Mar 2022 - 2024)\n"
+            "Built FastAPI services with Postgres"
+        ],
+    )
+    _create_pdf(
+        resumes_dir / "fullstack_resume.pdf",
+        [
+            "Alex Rivera\nhttps://github.com/alexrivera\n"
+            "DevTrack - Reduced API latency by 30%\nCityHack 2023"
+        ],
+    )
+
+
+def test_dry_run_skips_llm_and_does_not_write_outputs(tmp_path: Path) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+    fake_llm = FakeLLMProvider(structured_response="{}")
+
+    report, extraction = build_knowledge_base(
+        settings, dry_run=True, llm_provider=fake_llm
+    )
+
+    assert report.status == "dry_run"
+    assert len(extraction.documents) == 3
+    assert not fake_llm.structured_called
+    assert not settings.kb_json_path.exists()
+    assert not settings.kb_markdown_path.exists()
+    assert not settings.build_report_path.exists()
+
+
+def test_handles_corrupted_and_empty_pdfs_gracefully(tmp_path: Path) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+    # Add a corrupted PDF and an empty-text PDF.
+    (settings.resumes_dir / "corrupted.pdf").write_bytes(b"not a valid pdf")
+    _create_pdf(settings.resumes_dir / "empty.pdf", [""])
+
+    fake_llm = FakeLLMProvider(structured_response=json.dumps(_valid_draft_payload()))
+    report, _ = build_knowledge_base(settings, llm_provider=fake_llm)
+
+    assert report.status == "success"
+    statuses = {item.source_file: item.status for item in report.source_files}
+    assert statuses["corrupted.pdf"] == "error"
+    assert statuses["empty.pdf"] == "empty"
+    assert statuses["frontend_resume.pdf"] == "extracted"
+    assert any("corrupted.pdf" in err for err in report.extraction_errors)
+    assert any("empty.pdf" in warn for warn in report.warnings)
+
+
+def test_successful_build_writes_all_three_artifacts_with_traceability(
+    tmp_path: Path,
+) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+    fake_llm = FakeLLMProvider(structured_response=json.dumps(_valid_draft_payload()))
+
+    report, _ = build_knowledge_base(settings, llm_provider=fake_llm)
+
+    assert report.status == "success"
+    assert settings.kb_json_path.is_file()
+    assert settings.kb_markdown_path.is_file()
+    assert settings.build_report_path.is_file()
+
+    kb = ConsolidatedResumeKB.model_validate_json(
+        settings.kb_json_path.read_text(encoding="utf-8")
+    )
+    assert len(kb.raw_sources) == 3
+    assert len(kb.conflicts) == 1
+    assert kb.conflicts[0].needs_manual_review is True
+    assert len(kb.source_references) > 0
+    assert kb.normalized_terms[0].canonical == "PostgreSQL"
+
+    md = settings.kb_markdown_path.read_text(encoding="utf-8")
+    assert "Conflicts Flagged for Manual Review" in md
+    assert "Jan 2022" in md
+    assert "Mar 2022" in md
+    assert "frontend_resume.pdf p.1" in md
+    assert "backend_resume.pdf p.1" in md
+    assert "fullstack_resume.pdf p.1" in md
+
+    persisted_report = BuildReport.model_validate_json(
+        settings.build_report_path.read_text(encoding="utf-8")
+    )
+    assert persisted_report.counts.conflict_count == 1
+    assert persisted_report.counts.project_count == 1
+
+
+def test_invalid_llm_output_does_not_overwrite_existing_kb(tmp_path: Path) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+
+    # First build succeeds.
+    good_llm = FakeLLMProvider(structured_response=json.dumps(_valid_draft_payload()))
+    first_report, _ = build_knowledge_base(settings, llm_provider=good_llm)
+    assert first_report.status == "success"
+    original_json = settings.kb_json_path.read_text(encoding="utf-8")
+    original_md = settings.kb_markdown_path.read_text(encoding="utf-8")
+    original_report = settings.build_report_path.read_text(encoding="utf-8")
+
+    # Second build returns invalid schema JSON.
+    bad_llm = FakeLLMProvider(structured_response='{"unexpected_field": 123}')
+    second_report, _ = build_knowledge_base(settings, llm_provider=bad_llm)
+    assert second_report.status == "failed"
+    assert second_report.validation_errors
+
+    # Previous valid knowledge base files must be untouched.
+    assert settings.kb_json_path.read_text(encoding="utf-8") == original_json
+    assert settings.kb_markdown_path.read_text(encoding="utf-8") == original_md
+    assert settings.build_report_path.read_text(encoding="utf-8") == original_report
+    assert settings.last_failed_report_path.is_file()
+
+
+def test_unknown_source_reference_and_api_failure_preserve_existing_kb(
+    tmp_path: Path,
+) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+
+    good_llm = FakeLLMProvider(structured_response=json.dumps(_valid_draft_payload()))
+    assert build_knowledge_base(settings, llm_provider=good_llm)[0].status == "success"
+    original_json = settings.kb_json_path.read_text(encoding="utf-8")
+
+    # Hallucinated source filename must fail grounding validation.
+    hallucinated = _valid_draft_payload()
+    hallucinated["profile"]["source_refs"][0]["source_file"] = "nonexistent.pdf"
+    report_hallucinated, _ = build_knowledge_base(
+        settings,
+        llm_provider=FakeLLMProvider(structured_response=json.dumps(hallucinated)),
+    )
+    assert report_hallucinated.status == "failed"
+    assert any("nonexistent.pdf" in e for e in report_hallucinated.validation_errors)
+    assert settings.kb_json_path.read_text(encoding="utf-8") == original_json
+
+    # API failure must also preserve the previous KB.
+    report_api_err, _ = build_knowledge_base(
+        settings,
+        llm_provider=FakeLLMProvider(
+            raise_on_structured=LLMProviderError("Simulated 503 outage")
+        ),
+    )
+    assert report_api_err.status == "failed"
+    assert settings.kb_json_path.read_text(encoding="utf-8") == original_json
+
+
+def test_chat_api_uses_consolidated_kb_without_resume_selector(tmp_path: Path) -> None:
+    settings = _make_settings(tmp_path)
+    _populate_three_resumes(settings.resumes_dir)
+
+    build_llm = FakeLLMProvider(structured_response=json.dumps(_valid_draft_payload()))
+    assert build_knowledge_base(settings, llm_provider=build_llm)[0].status == "success"
+
+    chat_llm = FakeLLMProvider(chat_response="Alex built DevTrack with React and FastAPI.")
+    service = PortfolioChatService(settings, llm_provider=chat_llm)
+    client = TestClient(create_app(settings=settings, chat_service=service))
+
+    status_resp = client.get("/api/knowledge-base/status")
+    assert status_resp.status_code == 200
+    status_data = status_resp.json()
+    assert status_data["loaded"] is True
+    assert status_data["conflict_count"] == 1
+    assert set(status_data["source_files"]) == {
+        "frontend_resume.pdf",
+        "backend_resume.pdf",
+        "fullstack_resume.pdf",
+    }
+
+    chat_resp = client.post("/api/chat", json={"message": "What projects did Alex build?"})
+    assert chat_resp.status_code == 200
+    body = chat_resp.json()
+    assert "DevTrack" in body["reply"]
+    assert "DevTrack" in chat_llm.last_system_prompt
+    assert "Conflicts Flagged for Manual Review" in chat_llm.last_system_prompt
+
+    # Passing a resume selector field must be rejected by strict Pydantic schema (`extra="forbid"`).
+    rejected = client.post(
+        "/api/chat",
+        json={"message": "Tell me about React", "resume_type": "frontend"},
+    )
+    assert rejected.status_code == 422
+
+
+def test_groq_strict_schema_and_auto_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Verify Groq strict schema conversion and automatic fallback to json_object."""
+    from types import SimpleNamespace
+
+    from app.llm.factory import create_llm_provider
+    from app.llm.groq_provider import GroqProvider, to_strict_json_schema
+    from app.schemas import ConsolidatedResumeDraft
+
+    strict = to_strict_json_schema(ConsolidatedResumeDraft.model_json_schema())
+    assert strict["additionalProperties"] is False
+    assert set(strict["required"]) == set(strict["properties"].keys())
+    for def_schema in strict.get("$defs", {}).values():
+        if def_schema.get("type") == "object" and "properties" in def_schema:
+            assert def_schema["additionalProperties"] is False
+            assert set(def_schema["required"]) == set(def_schema["properties"].keys())
+            for prop in def_schema["properties"].values():
+                assert "minimum" not in prop
+                assert "default" not in prop
+
+    calls: list[dict] = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            calls.append(kwargs)
+            if kwargs["response_format"]["type"] == "json_schema":
+                raise RuntimeError("Error code: 400 - model does not support strict json_schema")
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(content=json.dumps(_valid_draft_payload()))
+                    )
+                ]
+            )
+
+    class FakeGroqClient:
+        def __init__(self, **kwargs) -> None:
+            self.chat = SimpleNamespace(completions=FakeCompletions())
+
+    fake_groq_module = SimpleNamespace(Groq=FakeGroqClient)
+    monkeypatch.setitem(__import__("sys").modules, "groq", fake_groq_module)
+
+    settings = Settings(
+        llm_provider="groq",
+        groq_api_key="test-key",
+        groq_model="llama-3.3-70b-versatile",
+        groq_structured_output_mode="auto",
+        llm_max_retries=0,
+    )
+    provider = create_llm_provider(settings)
+    assert isinstance(provider, GroqProvider)
+
+    result = provider.generate_structured(
+        system_prompt="System rules",
+        user_prompt="Resume text",
+        response_model=ConsolidatedResumeDraft,
+    )
+    assert json.loads(result)["profile"]["full_name"] == "Alex Rivera"
+    assert [c["response_format"]["type"] for c in calls] == ["json_schema", "json_object"]
+    assert "ConsolidatedResumeDraft" in calls[1]["messages"][0]["content"]
+
+
+def test_nvidia_provider_base_url_thinking_strip_and_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify NVIDIA Integrate API uses pure httpx, configured base_url, max_tokens, and fallback."""
+    import httpx
+
+    from app.llm.factory import create_llm_provider
+    from app.llm.nvidia_provider import NvidiaProvider
+    from app.schemas import ConsolidatedResumeDraft
+
+    requests_seen: list[tuple[str, dict, dict]] = []
+
+    class FakeResponse:
+        def __init__(self, status_code: int, payload: dict, text: str = "") -> None:
+            self.status_code = status_code
+            self._payload = payload
+            self.text = text or json.dumps(payload)
+            self.reason_phrase = "Bad Request" if status_code >= 400 else "OK"
+
+        def json(self) -> dict:
+            return self._payload
+
+    class FakeHttpxClient:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def post(self, url: str, headers: dict, json: dict) -> FakeResponse:
+            requests_seen.append((url, headers, json))
+            if "response_format" in json:
+                return FakeResponse(
+                    400,
+                    {"error": "response_format json_object not supported"},
+                    text="response_format json_object not supported",
+                )
+            wrapped = f"<think>planning output</think>\n{__import__('json').dumps(_valid_draft_payload())}"
+            return FakeResponse(
+                200,
+                {
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {"content": wrapped},
+                        }
+                    ]
+                },
+            )
+
+    monkeypatch.setattr(httpx, "Client", FakeHttpxClient)
+
+    settings = Settings(
+        llm_provider="nvidia",
+        nvidia_api_key="nvapi-test",
+        nvidia_base_url="https://integrate.api.nvidia.com/v1",
+        nvidia_model="meta/llama-3.3-70b-instruct",
+        nvidia_structured_output_mode="auto",
+        llm_max_tokens=81920,
+        llm_max_retries=0,
+    )
+    provider = create_llm_provider(settings)
+    assert isinstance(provider, NvidiaProvider)
+
+    result = provider.generate_structured(
+        system_prompt="System rules",
+        user_prompt="Resume text",
+        response_model=ConsolidatedResumeDraft,
+    )
+    assert "<think>" not in result
+    assert json.loads(result)["profile"]["full_name"] == "Alex Rivera"
+    assert len(requests_seen) == 2
+    assert requests_seen[0][0] == "https://integrate.api.nvidia.com/v1/chat/completions"
+    assert requests_seen[0][1]["Authorization"] == "Bearer nvapi-test"
+    assert requests_seen[0][2]["max_tokens"] == 8192
+    assert requests_seen[0][2]["response_format"] == {"type": "json_object"}
+    assert requests_seen[0][2]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert "response_format" not in requests_seen[1][2]
+
+
+def test_nvidia_reports_reasoning_token_exhaustion(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When a Nemotron thinking model spends max_tokens on reasoning_content, report it clearly."""
+    import httpx
+
+    from app.llm.nvidia_provider import NvidiaProvider
+    from app.schemas import ConsolidatedResumeDraft
+
+    class FakeResponse:
+        status_code = 200
+        text = ""
+        reason_phrase = "OK"
+
+        def json(self) -> dict:
+            return {
+                "usage": {"prompt_tokens": 2000, "completion_tokens": 8192},
+                "choices": [
+                    {
+                        "finish_reason": "length",
+                        "message": {"content": None, "reasoning_content": "thinking..."},
+                    }
+                ],
+            }
+
+    class FakeHttpxClient:
+        def __init__(self, **kwargs) -> None:
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            pass
+
+        def post(self, url: str, headers: dict, json: dict) -> FakeResponse:
+            return FakeResponse()
+
+    monkeypatch.setattr(httpx, "Client", FakeHttpxClient)
+
+    provider = NvidiaProvider(
+        api_key="nvapi-test",
+        model="nvidia/nemotron-3.5-super-vl-120b-a12b",
+        # max_tokens=8192,
+        max_retries=0,
+    )
+    with pytest.raises(LLMProviderError, match="reasoning/thinking"):
+        provider.generate_structured(
+            system_prompt="System rules",
+            user_prompt="Resume text",
+            response_model=ConsolidatedResumeDraft,
+        )
+
+

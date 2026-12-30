@@ -1,0 +1,130 @@
+/** Shared TypeScript contracts for Rahul Khanchandani's portfolio & backend API. */
+
+export interface SourceReference {
+  source_file: string;
+  page_number?: number;
+  excerpt?: string;
+  claim_path?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  duration: string;
+  location?: string | null;
+  achievements: string[];
+  technologies?: string[];
+  source_refs?: SourceReference[];
+}
+
+export interface SkillGroup {
+  category:
+    | "Frontend"
+    | "Backend"
+    | "Databases"
+    | "Cloud and DevOps"
+    | "Testing and tools"
+    | string;
+  skills: string[];
+  isPlaceholder?: boolean;
+}
+
+export interface ProjectItem {
+  id: string;
+  name: string;
+  role?: string | null;
+  description: string;
+  technologies: string[];
+  impact: string;
+  url?: string | null;
+  source_refs?: SourceReference[];
+  isPlaceholder?: boolean;
+}
+
+export interface ProfileSummary {
+  name: string;
+  title: string;
+  introduction: string;
+  location?: string | null;
+  email?: string | null;
+  links?: Array<{ label: string; url: string }>;
+}
+
+export interface PortfolioData {
+  profile: ProfileSummary;
+  experience: ExperienceItem[];
+  skills: SkillGroup[];
+  projects: ProjectItem[];
+  sourceFiles?: string[];
+  generatedAt?: string | null;
+  isPlaceholder: boolean;
+}
+
+export interface HealthStatus {
+  status: string;
+  knowledgeBaseReady?: boolean;
+  generatedAt?: string | null;
+}
+
+/* -------------------------------------------------------------------------- */
+/* AI Resume Chatbot (always uses the single consolidated knowledge base)     */
+/* -------------------------------------------------------------------------- */
+
+export interface ConversationTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatMessageItem extends ConversationTurn {
+  id: string;
+  timestamp: string;
+  evidence?: string[];
+  sources?: SourceReference[];
+  error?: boolean;
+}
+
+export interface ChatApiRequest {
+  message: string;
+  conversation_history: ConversationTurn[];
+}
+
+export interface ChatApiResponse {
+  reply: string;
+  evidence?: string[];
+  sources?: SourceReference[];
+  sources_used?: string[];
+  knowledge_base_generated_at?: string;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Job Description Analyzer                                                   */
+/* -------------------------------------------------------------------------- */
+
+export interface ResumeVariantComparison {
+  resume_name: string;
+  match_score: number;
+  strengths: string[];
+  gaps: string[];
+  notes?: string;
+}
+
+export interface RelevantItemMatch {
+  title: string;
+  type: "experience" | "project";
+  relevance: string;
+}
+
+export interface JobAnalysisResult {
+  overall_match_score: number;
+  summary?: string;
+  matching_skills: string[];
+  partial_matches: string[];
+  missing_or_unverified: string[];
+  relevant_experience_and_projects: RelevantItemMatch[];
+  improvement_suggestions: string[];
+  resume_comparisons?: ResumeVariantComparison[];
+  source_title?: string;
+}
+
+export type AnalyzeInputMode = "text" | "url" | "pdf";
