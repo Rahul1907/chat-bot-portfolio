@@ -1,126 +1,90 @@
-# Portfolio Backend — Resume Knowledge-Base Builder & Chat API
+# Portfolio Backend (`backend/`)
 
-A lightweight, local FastAPI backend for a personal portfolio chatbot. It consolidates multiple PDF resumes (e.g., Frontend, Backend, Full Stack) into **one** verified knowledge base and serves a grounded chat API with no resume selector.
+FastAPI backend powered by a single editable source of truth ([`data/master_profile.md`](data/master_profile.md)), direct LLM API calls (default: **NVIDIA Integrate API** over pure-Python `httpx`), real-time SSE token streaming, a Job Description Analyzer, and a pure-Python **ReportLab** PDF resume generator.
 
-## Folder Structure
+> Personal learning project — no PostgreSQL, Redis, auth, LangChain, or LangGraph.
+
+## Key Files
 
 ```text
 backend/
-├── resumes/                  # Drop your Frontend, Backend, Full Stack PDFs here
-├── knowledge_base/           # Generated outputs (written atomically)
-│   ├── consolidated_resume.md
-│   ├── consolidated_resume.json
-│   └── build_report.json
-├── prompts/                  # External prompt templates (easy to tweak!)
-│   ├── consolidate_resumes_system.txt
-│   ├── consolidate_resumes_user.txt
-│   └── chat_system.txt
+├── Dockerfile                # python:3.12-slim Docker image for Render
+├── requirements.txt
+├── .env.example
+├── data/
+│   └── master_profile.md     # Single source of truth (auto-reloaded on change)
+├── prompts/                  # External prompt templates (.txt)
+│   ├── chat_system.txt
+│   ├── chat_structured_system.txt
+│   ├── analyze_jd_system.txt
+│   ├── analyze_jd_user.txt
+│   ├── tailor_resume_system.txt
+│   └── tailor_resume_user.txt
 ├── app/
-│   ├── config.py             # Env-based settings (LLM_PROVIDER, keys, paths)
-│   ├── schemas.py            # Pydantic v2 models for extraction, KB, report, chat
-│   ├── pdf_extractor.py      # Pure PyMuPDF discovery & text extraction
-│   ├── llm/                  # Direct SDK providers (google-genai / openai)
-│   ├── kb_builder.py         # Consolidation pipeline, validation & atomic swap
-│   ├── markdown_renderer.py  # Deterministic JSON -> Markdown renderer
-│   ├── kb_loader.py          # Auto-reloading loader for the chat API
-│   ├── chat_service.py       # Grounded chatbot logic using ONLY the KB
-│   └── main.py               # FastAPI app (/health, /api/knowledge-base/status, /api/chat)
-├── scripts/
-│   └── build_knowledge_base.py
+│   ├── config.py             # Env-based settings (LLM_PROVIDER, keys, AUTO_RESUME_THRESHOLD)
+│   ├── schemas.py            # Pydantic v2 models
+│   ├── profile_loader.py     # Parses master_profile.md (falls back to legacy KB if absent)
+│   ├── chat_service.py       # SSE streaming, structured fallback & role-resume intent detection
+│   ├── jd_analyzer.py        # Text, public URL (SSRF-guarded) & PyMuPDF PDF analyzer
+│   ├── resume_generator.py   # LLM resume tailoring + bounded in-memory PDF LRU cache
+│   ├── pdf_renderer.py       # ReportLab ATS-friendly PDF renderer
+│   ├── llm/                  # nvidia (httpx), groq, gemini, openai providers
+│   └── main.py               # FastAPI app & endpoints
+├── knowledge_base/           # Legacy PDF-consolidated artifacts (kept as fallback)
 └── tests/
-    └── test_kb_builder.py
+    └── test_kb_builder.py    # 12 offline pytest tests
 ```
 
 ## Setup
 
 From inside `backend/`:
 
-```bash
+```powershell
 python -m venv .venv
-# Windows PowerShell:
 .venv\Scripts\Activate.ps1
-# Install dependencies:
 pip install -r requirements.txt
-# Configure environment variables:
 copy .env.example .env
 ```
 
-Edit `.env` and set your LLM provider and API key:
-- For **NVIDIA Integrate API** (default — free models via OpenAI-compatible `https://integrate.api.nvidia.com/v1` using pure-Python `httpx`, avoiding Windows `jiter` DLL blocks):
+Edit `backend/.env` with your API key:
+- **NVIDIA Integrate API (default — pure-Python `httpx`, avoids Windows `jiter` DLL blocks):**
   ```env
   LLM_PROVIDER=nvidia
   NVIDIA_API_KEY=nvapi-your-key-here
   NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
-  NVIDIA_MODEL=meta/llama-3.3-70b-instruct
+  NVIDIA_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
   NVIDIA_STRUCTURED_OUTPUT_MODE=auto
-  LLM_MAX_TOKENS=8192
+  NVIDIA_ENABLE_THINKING=false
+  LLM_MAX_TOKENS=16384
+  LLM_TIMEOUT_SECONDS=240
+  AUTO_RESUME_THRESHOLD=75
   ```
-  > `NVIDIA_STRUCTURED_OUTPUT_MODE=auto` requests `json_object` with the Pydantic JSON Schema in the system prompt and automatically retries without `response_format` if a free model rejects it. Reasoning `<think>...</think>` blocks are also stripped before validation.
-- For **Groq** (optional, direct `groq` SDK):
-  ```env
-  LLM_PROVIDER=groq
-  GROQ_API_KEY=your-groq-api-key-here
-  GROQ_MODEL=openai/gpt-oss-120b
-  GROQ_STRUCTURED_OUTPUT_MODE=auto
-  LLM_MAX_TOKENS=8192
-  ```
-- For **Gemini** (optional, direct `google-genai` SDK):
-  ```env
-  LLM_PROVIDER=gemini
-  GEMINI_API_KEY=your-key-here
-  GEMINI_MODEL=gemini-helium
-  ```
-- For **OpenAI** (optional, direct `openai` SDK):
-  ```env
-  LLM_PROVIDER=openai
-  OPENAI_API_KEY=your-key-here
-  OPENAI_MODEL=gpt-4o-mini
-  ```
+- **Optional alternatives:** `LLM_PROVIDER=groq`, `gemini`, or `openai` (see `.env.example`).
 
-## Usage
+## Run & Test
 
-### 1. Place your PDF resumes
-Add your `.pdf` files inside `backend/resumes/`, for example:
-- `frontend_resume.pdf`
-- `backend_resume.pdf`
-- `fullstack_resume.pdf`
+```powershell
+# Start dev server
+.\.venv\Scripts\uvicorn.exe app.main:app --reload
 
-### 2. Inspect PDF text without calling the LLM (`--dry-run`)
-```bash
-python -m scripts.build_knowledge_base --dry-run
-```
-Pass `--preview-chars 0` to print the full extracted text for every page.
+# Interactive Swagger docs
+# http://127.0.0.1:8000/docs
 
-### 3. Build the consolidated knowledge base
-```bash
-python -m scripts.build_knowledge_base
+# Offline test suite
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Generated files in `knowledge_base/`:
-- `consolidated_resume.md`: Human-readable unified profile with inline `[source: file.pdf p.N]` citations and flagged conflicts.
-- `consolidated_resume.json`: Full structured data (`profile`, `experience`, `projects`, `skills`, `achievements`, `education`, `normalized_terms`, `conflicts`, `source_references`, and untouched `raw_sources`).
-- `build_report.json`: Processing status, per-file extraction details, errors, conflicts, and warnings.
+## Endpoints
 
-If a build fails validation, extraction, or an API call, your **previous valid knowledge base is never overwritten** and failure diagnostics are saved to `knowledge_base/last_failed_build_report.json`.
-
-### 4. Run the FastAPI chat server
-```bash
-uvicorn app.main:app --reload
-```
-
-Endpoints:
 - `GET /health`
 - `GET /api/knowledge-base/status`
-- `POST /api/chat` with body `{"message": "...", "history": []}` (no resume selector)
-- `GET /api/v1/health`
-- `GET /api/v1/resume` (returns consolidated resume KB for the frontend)
-- `POST /api/v1/chat/message` with body `{"message": "...", "conversation_history": []}` (returns `reply`, `evidence`, `sources`)
-- `POST /api/v1/analyze/text` with `{"job_description": "...", "include_resume_comparison": false}`
-- `POST /api/v1/analyze/url` with `{"url": "https://...", "include_resume_comparison": false}`
-- `POST /api/v1/analyze/pdf` (`multipart/form-data` with `file` and `include_resume_comparison`)
-
-## Running Tests (offline)
-
-```bash
-pytest
-```
+- `POST /api/chat`
+- `GET /api/v1/health` — reports `knowledge_base_ready`, `source_mode`, `auto_resume_threshold`
+- `GET /api/v1/resume` — structured profile parsed from `master_profile.md` (zero LLM call)
+- `POST /api/v1/chat/stream` — SSE streaming chat (`token`, `done`, `error` events)
+- `POST /api/v1/chat/message` — non-streaming structured chat fallback (`reply`, `evidence`, `sources`, `resume_role_request`)
+- `POST /api/v1/analyze/text` — analyze pasted job description
+- `POST /api/v1/analyze/url` — fetch & analyze public job URL
+- `POST /api/v1/analyze/pdf` — upload & analyze job description PDF (`multipart/form-data`)
+- `POST /api/v1/resume/generate` — generate tailored JSON + ReportLab PDF (accepts `target_role`, optional `job_description` or `analysis_id`)
+- `GET /api/v1/resume/download/{resume_id}` — download generated `application/pdf`
