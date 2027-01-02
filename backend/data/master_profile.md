@@ -35,14 +35,15 @@ Senior full-stack engineer with 6+ years of experience building scalable, high-p
 - Senior Software Engineer (MERN Stack)
 
 ## Skills
-- **Languages:** TypeScript, JavaScript (ES6+), SQL, HTML5, CSS3, SCSS
-- **Frontend:** React, Next.js (SSR, SSG, ISR), React Hooks, Redux Toolkit, React Query, React-Flow, react-window, Material-UI, Tailwind CSS, Nivo Charts, Storybook, Core Web Vitals (LCP, CLS, INP), Lighthouse Optimization
-- **Backend:** Node.js, Express.js, REST APIs, GraphQL, Apollo Server, WebSockets, Socket.IO, Puppeteer, Cron Jobs
-- **API Design and Security:** Swagger / OpenAPI, Rate Limiting, Request Validation, JWT Authentication, Redis Session Management, RBAC, WCAG 2.1 AA
+- **Languages:** TypeScript, JavaScript (ES6+), Python, SQL, HTML5, CSS3, SCSS
+- **Frontend:** React, Next.js (App Router, SSR, SSG, ISR), React Hooks, Redux Toolkit, React Query, React-Flow, react-window, Material-UI, Tailwind CSS, Radix UI, Lucide React, Nivo Charts, Storybook, Web Speech API (Browser Voice Input), Server-Sent Events (SSE Client), Core Web Vitals (LCP, CLS, INP), Lighthouse Optimization
+- **Backend:** Node.js, Express.js, FastAPI, Uvicorn, Pydantic v2, REST APIs, GraphQL, Apollo Server, WebSockets, Socket.IO, Server-Sent Events (SSE), httpx, ReportLab (PDF Generation), PyMuPDF (PDF Extraction), Puppeteer, Cron Jobs
+- **AI and LLM Engineering:** NVIDIA Integrate API (Nemotron), Groq, Google Gemini (`google-genai`), OpenAI API, Prompt Engineering (System/User Separation, XML Tag Isolation), Full-Context Grounding, Structured Outputs (JSON Schema + Pydantic Validation), Anti-Hallucination Guardrails, Conditional Prompt Chaining, Thinking-Model Handling (`<think>` stripping), Real-Time Token Streaming, Stateless Multi-Turn Memory, Google Stitch
+- **API Design and Security:** Swagger / OpenAPI, Rate Limiting, Request Validation, SSRF Protection, JWT Authentication, Redis Session Management, RBAC, WCAG 2.1 AA
 - **Databases:** MongoDB (Schema Design, Indexing, Query Optimization), PostgreSQL, MySQL, Redis
 - **Architecture and Performance:** System Design, Frontend System Design, Event-Driven Architecture, Queue-Based Processing, Real-Time Systems, Caching Strategies, Monorepo, Micro-Frontends (Module Federation), Code Splitting, Lazy Loading, Virtual Lists, Intersection Observer, Memoization
-- **Cloud and DevOps:** AWS (SQS, EC2, CloudWatch, CodeBuild, Secrets Manager), GitHub Actions, CI/CD, Git, Webpack, Vite
-- **Testing and tools:** Jest, React Testing Library, TDD, Unit Testing, Integration Testing, 90%+ Coverage, Pino Structured Logging, Sentry, CloudWatch Monitoring, Chrome Extension API, Figma, Claude (Anthropic), OpenAI Codex, AI-Assisted Development, Agile, Scrum, Code Reviews, Technical Mentorship
+- **Cloud and DevOps:** AWS (SQS, EC2, CloudWatch, CodeBuild, Secrets Manager), Docker, Render, Vercel, GitHub Actions, CI/CD, Git, Webpack, Vite
+- **Testing and tools:** Jest, React Testing Library, pytest, TDD, Unit Testing, Integration Testing, 90%+ Coverage, Pino Structured Logging, Sentry, CloudWatch Monitoring, Chrome Extension API, Figma, Claude (Anthropic), OpenAI Codex, AI-Assisted Development, Agile, Scrum, Code Reviews, Technical Mentorship
 
 ## Experience
 
@@ -97,6 +98,13 @@ Senior full-stack engineer with 6+ years of experience building scalable, high-p
 - **Technologies:** TypeScript, Chrome Extension API, React
 - **Description:** Built a browser extension tracking per-domain time-on-site with granular analytics, leveraging Chrome's background service worker and storage APIs to persist session data and surface productivity insights in a React-based popup UI.
 - **Impact:** Delivered granular per-domain activity analytics and enriched user productivity monitoring features.
+
+### AI Resume Chatbot Portfolio — Rahul.AI (2025–2026)
+- **Role:** Full Stack & AI Engineer
+- **Link:** https://github.com/Rahul1907
+- **Technologies:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Radix UI, Lucide React, Web Speech API, FastAPI, Python, Pydantic v2, Uvicorn, httpx, Server-Sent Events (SSE), ReportLab, PyMuPDF, NVIDIA Integrate API (Nemotron), Groq, Google Gemini, OpenAI API, Google Stitch, pytest, Docker, Render, Vercel
+- **Description:** Built a database-free, full-stack AI resume chatbot and interactive portfolio powered by a single auto-reloading Markdown source of truth (`master_profile.md`). Features a dual-polarity (Night/Light Mode) UI designed via Google Stitch with a custom neon `R` logo and animated neural trace, real-time SSE token streaming chat with browser voice dictation, deterministic portfolio views (`/about`, `/projects`, `/skills`, `/experience`, `/contact`) requiring zero LLM calls on page load, a Job Description Analyzer supporting pasted text, public URLs (with SSRF protection), and PDF uploads (PyMuPDF), and a role-specific ATS-friendly Resume Builder generating downloadable PDFs via ReportLab. Implements full-context grounding (~3k tokens, intentionally avoiding unnecessary vector RAG overhead), XML-delimited prompt separation, strict anti-hallucination guardrails, Pydantic v2 structured JSON outputs, thinking-model `<think>` tag stripping across SSE chunk boundaries, conditional prompt chaining (auto-building a tailored PDF when JD match score >= 75%), stateless multi-turn conversation memory, configurable multi-provider LLM routing (NVIDIA via pure-Python `httpx`, plus Groq, Gemini, and OpenAI), and offline pytest unit tests.
+- **Impact:** Delivers grounded, instant conversational answers, calibrated role-fit analysis, and tailored ATS PDF downloads from a single maintainable file — deployed as a non-root Docker container on Render (FastAPI) and on Vercel (Next.js).
 
 ### Portfolio Website (2025)
 - **Role:** Designer & Developer

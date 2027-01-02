@@ -9,6 +9,7 @@ import {
   LayoutGrid,
   Server,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
 
 import { usePortfolio } from "@/components/portfolio-provider";
@@ -22,6 +23,7 @@ const FILTER_TABS = [
   { id: "all", label: "All Categories", shortLabel: "All" },
   { id: "frontend", label: "Frontend", shortLabel: "Frontend" },
   { id: "backend", label: "Backend", shortLabel: "Backend" },
+  { id: "ai", label: "AI & LLM", shortLabel: "AI & LLM" },
   { id: "database", label: "Database", shortLabel: "Database" },
   { id: "cloud", label: "Cloud & DevOps", shortLabel: "Cloud" },
   { id: "testing", label: "Testing Tools", shortLabel: "Tools" },
@@ -35,6 +37,8 @@ function renderCategoryIcon(icon: StackCategoryItem["icon"]) {
       return <LayoutGrid className={cls} aria-hidden="true" />;
     case "backend":
       return <Server className={cls} aria-hidden="true" />;
+    case "ai":
+      return <Sparkles className={cls} aria-hidden="true" />;
     case "database":
       return <Database className={cls} aria-hidden="true" />;
     case "cloud":
@@ -62,6 +66,7 @@ export default function SkillsPage() {
       let target = "";
       if (lower.includes("front")) target = "frontend";
       else if (lower.includes("back")) target = "backend";
+      else if (lower.includes("ai") || lower.includes("llm")) target = "ai";
       else if (lower.includes("data")) target = "database";
       else if (lower.includes("cloud") || lower.includes("devops")) target = "cloud";
       else if (lower.includes("test") || lower.includes("tool")) target = "testing";
