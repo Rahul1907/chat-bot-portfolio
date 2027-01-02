@@ -5,24 +5,26 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[6px] font-display text-sm font-semibold transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans text-sm font-medium transition-all duration-150 cursor-pointer disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-[#58a6ff] text-[#080c10] hover:bg-[#79b8ff]",
+          "bg-primary text-[var(--on-primary)] hover:opacity-90",
+        inverse:
+          "bg-[var(--inverse-bg)] text-[var(--inverse-fg)] hover:opacity-90",
         outline:
-          "border border-[#21262d] bg-[#0d1117] text-[#e6edf3] hover:border-[#58a6ff]/60 hover:bg-[#161b22]",
+          "border border-[var(--hairline)] bg-[var(--surface-container)] text-ink hover:bg-[var(--surface-high)] hover:border-[var(--primary-border)]",
         secondary:
-          "border border-[#21262d] bg-[#161b22] text-[#e6edf3] hover:bg-[#21262d]",
+          "border border-[var(--hairline)] bg-[var(--surface-high)] text-ink hover:bg-[var(--surface-highest)]",
         ghost:
-          "text-[#8b949e] hover:bg-[#161b22] hover:text-[#e6edf3]",
-        link: "text-[#58a6ff] underline-offset-4 hover:underline",
+          "text-ink-variant hover:bg-[var(--surface-high)] hover:text-ink",
+        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-[4px] px-3 text-xs",
-        lg: "h-11 rounded-[6px] px-6 text-sm",
+        default: "h-10 px-5 py-2",
+        sm: "h-8 px-3.5 text-xs",
+        lg: "h-11 px-6 text-sm font-semibold",
         icon: "h-9 w-9",
       },
     },

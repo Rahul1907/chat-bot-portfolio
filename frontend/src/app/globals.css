@@ -1,126 +1,256 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette matched to https://therahulyoudontknow.vercel.app/ */
-  --bg: #080c10;
-  --bg-2: #0d1117;
-  --bg-3: #161b22;
-  --border: #21262d;
-  --text-primary: #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted: #484f58;
-  --accent: #58a6ff;
-  --accent-2: #3fb950;
-  --accent-coral: #f78166;
-  --accent-purple: #d2a8ff;
-  --accent-glow: #58a6ff26;
+  /* Default: Night Mode — matched to Rahul AI Portfolio Stitch design system */
+  color-scheme: dark;
 
-  /* Map to shadcn/ui semantic variables */
-  --background: var(--bg);
-  --foreground: var(--text-primary);
-  --card: var(--bg-2);
-  --card-foreground: var(--text-primary);
-  --popover: var(--bg-2);
-  --popover-foreground: var(--text-primary);
-  --primary: var(--accent);
-  --primary-foreground: #080c10;
-  --secondary: var(--bg-3);
-  --secondary-foreground: var(--text-primary);
-  --muted: var(--bg-3);
-  --muted-foreground: var(--text-secondary);
-  --accent-bg: var(--bg-3);
-  --accent-fg: var(--text-primary);
-  --destructive: #f85149;
-  --destructive-foreground: #080c10;
-  --input: var(--border);
-  --ring: var(--accent);
-  --radius: 0.5rem;
+  --surface-lowest: #0b0e14;
+  --surface: #11131a;
+  --surface-low: #191c22;
+  --surface-container: #1d2026;
+  --surface-high: #272a31;
+  --surface-highest: #32353c;
+  --surface-bright: #373940;
+
+  --ink: #e1e2eb;
+  --ink-variant: #c2c6d5;
+  --ink-muted: #8c909e;
+  --outline: #8c909e;
+  --outline-variant: #424753;
+  --hairline: rgba(66, 71, 83, 0.72);
+  --hairline-soft: rgba(66, 71, 83, 0.42);
+
+  --primary: #acc7ff;
+  --on-primary: #002f67;
+  --primary-container: #4f8ff7;
+  --on-primary-container: #00285a;
+  --primary-soft: rgba(172, 199, 255, 0.12);
+  --primary-border: rgba(172, 199, 255, 0.35);
+
+  --secondary: #b2c7f4;
+  --secondary-container: #344970;
+  --on-secondary-container: #a4b9e6;
+
+  --tertiary: #ffb870;
+  --on-tertiary: #4a2800;
+  --tertiary-soft: rgba(255, 184, 112, 0.12);
+
+  --success: #5fd68d;
+  --success-soft: rgba(95, 214, 141, 0.12);
+  --coral: #e79d95;
+  --error: #ffb4ab;
+  --error-soft: rgba(255, 180, 171, 0.1);
+
+  --grid-line: rgba(140, 144, 158, 0.08);
+  --grid-glow: rgba(79, 143, 247, 0.14);
+  --inverse-bg: #e1e2eb;
+  --inverse-fg: #11131a;
+  --glass-bg: rgba(11, 14, 20, 0.88);
+  --backdrop-scrim: rgba(0, 0, 0, 0.65);
+
+  /* Compatibility mappings for existing shadcn/ui primitives */
+  --background: var(--surface);
+  --foreground: var(--ink);
+  --card: var(--surface-container);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-container);
+  --popover-foreground: var(--ink);
+  --secondary-bg: var(--surface-high);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-low);
+  --muted-foreground: var(--ink-muted);
+  --accent-bg: var(--surface-high);
+  --accent-fg: var(--ink);
+  --destructive: var(--error);
+  --destructive-foreground: #690005;
+  --border: var(--outline-variant);
+  --input: var(--outline-variant);
+  --ring: var(--primary);
+  --radius: 0.75rem;
+}
+
+html.light {
+  color-scheme: light;
+
+  --surface-lowest: #ffffff;
+  --surface: #f6f7fb;
+  --surface-low: #eef1f7;
+  --surface-container: #ffffff;
+  --surface-high: #e7ecf5;
+  --surface-highest: #dce3f0;
+  --surface-bright: #d2daea;
+
+  --ink: #11131a;
+  --ink-variant: #3d4454;
+  --ink-muted: #576074;
+  --outline: #576074;
+  --outline-variant: #d0d7e5;
+  --hairline: rgba(208, 215, 229, 0.95);
+  --hairline-soft: rgba(208, 215, 229, 0.65);
+
+  --primary: #005bbd;
+  --on-primary: #ffffff;
+  --primary-container: #2e75d6;
+  --on-primary-container: #ffffff;
+  --primary-soft: rgba(0, 91, 189, 0.09);
+  --primary-border: rgba(0, 91, 189, 0.32);
+
+  --secondary: #1e4e8c;
+  --secondary-container: #dce7fa;
+  --on-secondary-container: #002f67;
+
+  --tertiary: #9a4a00;
+  --on-tertiary: #ffffff;
+  --tertiary-soft: rgba(154, 74, 0, 0.09);
+
+  --success: #0d7a3c;
+  --success-soft: rgba(13, 122, 60, 0.09);
+  --coral: #b34237;
+  --error: #ba1a1a;
+  --error-soft: rgba(186, 26, 26, 0.08);
+
+  --grid-line: rgba(87, 96, 116, 0.09);
+  --grid-glow: rgba(0, 91, 189, 0.09);
+  --inverse-bg: #11131a;
+  --inverse-fg: #f6f7fb;
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --backdrop-scrim: rgba(17, 19, 26, 0.4);
+}
+
+/* Also mirror <meta name="color-scheme"> directly so CSS tracks overrides */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  --color-background: var(--surface);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface-container);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface-container);
+  --color-popover-foreground: var(--ink);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground: var(--on-primary);
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent-bg);
-  --color-accent-foreground: var(--accent-fg);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface-low);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--surface-high);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--error);
+  --color-destructive-foreground: #690005;
+  --color-border: var(--outline-variant);
+  --color-input: var(--outline-variant);
+  --color-ring: var(--primary);
+
+  /* Named Stitch surface & token helpers */
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface: var(--surface);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-ink: var(--ink);
+  --color-ink-variant: var(--ink-variant);
+  --color-ink-muted: var(--ink-muted);
+  --color-outline-variant: var(--outline-variant);
+  --color-tertiary: var(--tertiary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-success: var(--success);
+  --color-coral: var(--coral);
+
+  --font-display: var(--font-red-hat-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-spline-sans-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
-  color-scheme: dark;
-  background-color: var(--bg);
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-commissioner), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-/* Subtle engineering grid background inspired by therahulyoudontknow.vercel.app */
-.bg-terminal-grid {
-  background-color: var(--bg);
+/* Smooth theme polarity transitions on chrome & cards */
+header,
+aside,
+main,
+section,
+article,
+footer,
+nav {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+/* Subtle architectural grid background (Landing hero, Editorial, Resume Builder) */
+.bg-architect-grid {
   background-image:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(88, 166, 255, 0.08), transparent 70%),
-    linear-gradient(rgba(33, 38, 45, 0.4) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(33, 38, 45, 0.4) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(ellipse 68% 58% at 50% 0%, var(--grid-glow), transparent 72%),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
-/* Selection colors */
+/* Subtle top cobalt glow for centered chat landing hero */
+.bg-hero-glow {
+  background-image: radial-gradient(
+    ellipse 55% 42% at 50% 12%,
+    var(--grid-glow),
+    transparent 72%
+  );
+}
+
+/* Text selection */
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
-/* Slim 4px dark scrollbars */
+/* Slim dual-mode scrollbars */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--outline-variant);
   border-radius: 9999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--ink-muted);
 }
 
-/* Terminal cursor blink */
+/* Hide horizontal scrollbar on mobile pill scrollers while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Streaming cursor blink */
 @keyframes rk-blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
-
 .terminal-cursor {
   display: inline-block;
-  width: 0.55ch;
+  width: 0.45ch;
   height: 1.05em;
   vertical-align: -0.15em;
-  background: var(--accent);
+  background: var(--primary);
   animation: rk-blink 1s step-end infinite;
 }
 
@@ -128,46 +258,52 @@ body {
   .terminal-cursor {
     animation: none;
   }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
-/* Native accessible match-score progress bar (dark mode) */
+/* Native accessible match-score progress bar */
 progress.match-progress {
   appearance: none;
   border: 0 solid;
   overflow: clip;
   border-radius: 9999px;
-  background: var(--bg-3);
+  background: var(--surface-high);
   height: 0.5rem;
   width: 100%;
-  container-type: inline-size;
 }
-
 progress.match-progress::-webkit-progress-bar {
   background: transparent;
 }
-
 progress.match-progress::-webkit-progress-value {
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 9999px;
   transition: inline-size 0.35s ease;
 }
-
 progress.match-progress::-moz-progress-bar {
-  background: var(--accent);
+  background: var(--primary);
   border-radius: 9999px;
   transition: inline-size 0.35s ease;
 }
 
-/* Accessible tab underline driven by aria-selected (never color alone) */
+/* Accessible tab underline indicator driven by aria-selected (WCAG 1.4.1) */
 [role="tab"][aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 2px solid var(--accent);
+  border-block-end: 2px solid var(--primary);
 }
 
 /* Keyboard focus visibility */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Architecture diagram adapts cleanly in Light Mode */
+html.light .arch-diagram-frame {
+  background-color: #0e1218;
+  border-color: var(--hairline);
 }

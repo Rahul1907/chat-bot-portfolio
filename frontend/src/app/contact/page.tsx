@@ -1,114 +1,103 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Globe, Mail, MapPin, Phone } from "lucide-react";
 
 import { usePortfolio } from "@/components/portfolio-provider";
-
-interface ContactRow {
-  glyph: string;
-  label: string;
-  value: string;
-  href: string;
-  external?: boolean;
-}
+import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
+import { SOCIAL_LINKS } from "@/lib/portfolio-content";
 
 export default function ContactPage() {
   const { portfolio } = usePortfolio();
   const { profile } = portfolio;
 
-  const rows: ContactRow[] = [];
+  const email = profile.email ?? SOCIAL_LINKS.email;
+  const phone = profile.phone ?? SOCIAL_LINKS.phone;
+  const location = profile.location ?? SOCIAL_LINKS.location;
 
-  if (profile.email) {
-    rows.push({
-      glyph: "@",
-      label: "email",
-      value: profile.email,
-      href: `mailto:${profile.email}`,
-    });
-  }
-  if (profile.phone) {
-    rows.push({
-      glyph: "#",
-      label: "phone",
-      value: profile.phone,
-      href: `tel:${profile.phone.replace(/\s+/g, "")}`,
-    });
-  }
-  if (profile.links) {
-    for (const link of profile.links) {
-      const url = link.url.trim();
-      const href = url.startsWith("http")
-        ? url
-        : url.includes(".")
-          ? `https://${url}`
-          : "";
-      if (!href) continue;
-      const lower = link.label.toLowerCase();
-      rows.push({
-        glyph: lower.includes("linkedin")
-          ? "in"
-          : lower.includes("git")
-            ? "gh"
-            : "↗",
-        label: lower,
-        value: url,
-        href,
-        external: true,
-      });
-    }
-  }
+  const rows = [
+    {
+      label: "Email",
+      value: email,
+      href: `mailto:${email}`,
+      icon: Mail,
+      external: false,
+    },
+    {
+      label: "Phone",
+      value: phone,
+      href: `tel:${phone.replace(/\s+/g, "")}`,
+      icon: Phone,
+      external: false,
+    },
+    {
+      label: "LinkedIn",
+      value: SOCIAL_LINKS.linkedin,
+      href: SOCIAL_LINKS.linkedin,
+      icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      label: "GitHub",
+      value: SOCIAL_LINKS.github,
+      href: SOCIAL_LINKS.github,
+      icon: GitHubIcon,
+      external: true,
+    },
+    {
+      label: "Portfolio",
+      value: SOCIAL_LINKS.portfolio,
+      href: SOCIAL_LINKS.portfolio,
+      icon: Globe,
+      external: true,
+    },
+  ];
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-      <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#58a6ff]">
-        {"// contact"}
-      </p>
-      <h1 className="mt-2 font-display text-[clamp(26px,4vw,40px)] font-bold leading-[1.15] tracking-[-0.02em] text-[#e6edf3]">
+    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--primary-border)] bg-[var(--primary-soft)] px-3 py-1 text-xs font-medium text-primary">
+        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+        {location} · Open to Remote &amp; Hybrid
+      </div>
+
+      <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
         Get in touch
       </h1>
-      <p className="mt-2 font-mono text-xs leading-6 text-[#8b949e]">
+      <p className="mt-2.5 text-sm leading-relaxed text-ink-variant sm:text-[15px]">
         Direct contact details sourced from Rahul&apos;s consolidated resume
-        knowledge base.
+        knowledge base. Immediate joiner · willing to relocate anywhere in India.
       </p>
 
-      <div className="mt-10 space-y-3">
-        {rows.length === 0 ? (
-          <div className="rounded-[8px] border border-dashed border-[#21262d] bg-[#0d1117] p-6 font-mono text-xs text-[#8b949e]">
-            Connect the FastAPI backend to load contact links from{" "}
-            <code className="text-[#58a6ff]">GET /api/v1/resume</code>.
-          </div>
-        ) : (
-          rows.map((row) => (
+      <div className="mt-8 space-y-3">
+        {rows.map((row) => {
+          const Icon = row.icon;
+          return (
             <a
-              key={`${row.label}-${row.value}`}
+              key={row.label}
               href={row.href}
               target={row.external ? "_blank" : undefined}
               rel={row.external ? "noreferrer" : undefined}
-              className="group flex items-center justify-between gap-4 rounded-[8px] border border-[#21262d] bg-[#0d1117] px-5 py-4 transition-colors hover:border-[#58a6ff]/50 hover:bg-[#161b22]"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-container)] px-5 py-4 transition-colors duration-150 hover:border-[var(--primary-border)] hover:bg-[var(--surface-high)]/60"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[#21262d] bg-[#161b22] font-mono text-xs text-[#58a6ff]"
-                  aria-hidden="true"
-                >
-                  {row.glyph}
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-low)] text-primary">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#484f58]">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                     {row.label}
                   </p>
-                  <p className="truncate font-mono text-sm text-[#e6edf3] group-hover:text-[#58a6ff]">
+                  <p className="truncate text-sm font-medium text-ink transition-colors group-hover:text-primary">
                     {row.value}
                   </p>
                 </div>
               </div>
               <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-[#484f58] transition-colors group-hover:text-[#58a6ff]"
+                className="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover:text-primary"
                 aria-hidden="true"
               />
             </a>
-          ))
-        )}
+          );
+        })}
       </div>
     </div>
   );
