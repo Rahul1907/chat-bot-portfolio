@@ -307,3 +307,70 @@ html.light .arch-diagram-frame {
   background-color: #0e1218;
   border-color: var(--hairline);
 }
+
+/* Neon 'R' brand logo badge & animated neural network trace */
+.neon-r-badge {
+  box-shadow: 0 0 14px rgba(79, 143, 247, 0.42), inset 0 0 8px rgba(172, 199, 255, 0.16);
+}
+.neon-r-glyph {
+  filter: drop-shadow(0 0 5px rgba(172, 199, 255, 0.85));
+}
+.neon-wordmark-accent {
+  text-shadow: 0 0 12px rgba(79, 143, 247, 0.55);
+}
+
+html.light .neon-r-badge {
+  box-shadow: 0 0 10px rgba(0, 91, 189, 0.22), inset 0 0 6px rgba(0, 91, 189, 0.08);
+}
+html.light .neon-r-glyph {
+  filter: drop-shadow(0 0 3px rgba(0, 91, 189, 0.35));
+}
+html.light .neon-wordmark-accent {
+  text-shadow: none;
+}
+
+@keyframes neuralTrace {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.neural-trace-line {
+  stroke-dasharray: 64 116;
+  stroke-dashoffset: 180;
+  animation: neuralTrace 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.neural-node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-trace-line,
+  .neural-node-pulse {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

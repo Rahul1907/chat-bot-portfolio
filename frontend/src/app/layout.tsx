@@ -24,7 +24,7 @@ const splineSansMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rahul AI — Software & AI Portfolio",
+  title: "Rahul — Software & AI Engineering Portfolio",
   description:
     "Interactive AI chat portfolio, case studies, JD analyzer, and resume builder for Rahul Khanchandani, Senior Full Stack Software Developer.",
 };

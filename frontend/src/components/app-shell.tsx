@@ -14,11 +14,11 @@ import {
   Menu,
   MessageSquare,
   Plus,
-  TerminalSquare,
   User,
   X,
 } from "lucide-react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { usePortfolio } from "@/components/portfolio-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { GitHubIcon, LinkedInIcon } from "@/components/social-icons";
@@ -115,14 +115,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/"
                 onClick={() => setDrawerOpen(false)}
-                className="flex items-center gap-2.5"
+                className="flex items-center"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--primary-border)] bg-[var(--primary-soft)] text-primary">
-                  <TerminalSquare className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="font-display text-sm font-semibold text-ink">
-                  Rahul AI
-                </span>
+                <BrandLogo />
               </Link>
               <button
                 type="button"
@@ -225,23 +220,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Persistent Stitch-Matched Top Header */}
       <header className="sticky top-0 z-40 h-16 shrink-0 border-b border-[var(--hairline-soft)] bg-[var(--glass-bg)] backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left region */}
           <div className="flex min-w-0 items-center gap-2.5">
             {isHome && !isChatActive ? (
               <Link
                 href="/"
-                className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-primary"
+                className="flex shrink-0 items-center rounded-lg focus-visible:outline-primary"
+                aria-label="Rahul.AI — Software & AI Home"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--hairline)] bg-[var(--surface-container)] text-ink">
-                  <TerminalSquare className="h-4 w-4 text-primary" aria-hidden="true" />
-                </span>
-                <span className="font-display text-sm font-semibold tracking-tight text-ink">
-                  Rahul AI
-                </span>
-                <span className="hidden text-xs text-ink-muted sm:inline">
-                  Software &amp; AI
-                </span>
+                <BrandLogo showSubtitle showNeuralTrace />
               </Link>
             ) : isChatActive ? (
               <>
@@ -256,9 +244,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={handleBackToPortfolio}
-                  className="flex items-center gap-2 truncate text-sm font-semibold text-ink hover:text-primary cursor-pointer"
+                  className="flex items-center truncate cursor-pointer"
+                  aria-label="Back to Rahul.AI landing"
                 >
-                  <span>Rahul AI</span>
+                  <BrandLogo />
                 </button>
               </>
             ) : (
@@ -288,7 +277,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {isHome && !isChatActive && (
               <nav
                 aria-label="Primary sections"
-                className="mr-1 hidden items-center gap-5 text-xs font-medium text-ink-variant lg:flex"
+                className="mr-1 hidden items-center gap-4 text-xs font-medium text-ink-variant lg:flex"
               >
                 <a
                   href="#categories"
